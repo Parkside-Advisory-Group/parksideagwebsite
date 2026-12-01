@@ -1,3 +1,40 @@
+export const intakeInterests = ["snapshot", "security-check", "blueprint"] as const;
+export type IntakeInterest = (typeof intakeInterests)[number];
+
+export const intakeReceivedMessages: Record<IntakeInterest, string> = {
+  snapshot: "Got it. Anthony will reply by email to set up your free Snapshot.",
+  "security-check": "Got it. Anthony will reply by email about your Security Check.",
+  blueprint: "Got it. Anthony will reply by email about your Blueprint.",
+};
+
+const interestLabels: Record<IntakeInterest, string> = {
+  snapshot: "Snapshot",
+  "security-check": "Security Check",
+  blueprint: "Blueprint",
+};
+
+/** Reads the intake door. Anything else is a Snapshot. */
+export function readIntakeInterest(value: unknown): IntakeInterest {
+  return value === "security-check" || value === "blueprint" ? value : "snapshot";
+}
+
+/** Stored in the existing source column. The database does not need a new field. */
+export function intakeSourceFor(interest: IntakeInterest): string {
+  return `intake:${interest}`;
+}
+
+/** Subject label for the internal notify email. */
+export function intakeSubjectLabel(interest: IntakeInterest): string {
+  return interestLabels[interest];
+}
+
+export function intakeSubjectLabelFromSource(source: string | undefined): string {
+  if (source === "intake:security-check") return interestLabels["security-check"];
+  if (source === "intake:blueprint") return interestLabels.blueprint;
+  if (source === "intake:snapshot") return interestLabels.snapshot;
+  return interestLabels.snapshot;
+}
+
 export interface IntakeSubmission {
   name: string;
   email: string;
@@ -17,6 +54,8 @@ export interface IntakeSubmission {
   permissionToFollowUp: boolean;
   /** Identifies the intake entry point, such as "intake" or "opportunity-estimator". */
   source?: string;
+  /** Which offer the visitor asked about. */
+  interest?: IntakeInterest;
   /** Team size — captured by the Snapshot form. */
   teamSize?: string;
   /** What prompted the prospect to explore AI or systems now — Snapshot context field. */
@@ -32,10 +71,11 @@ const credentialPattern =
 
 const SHORT_FIELD_LIMIT = 200;
 const LONG_FIELD_LIMIT = 2000;
+const EMAIL_LIMIT = 254;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const shortFields = [
   "name",
-  "email",
   "phone",
   "businessName",
   "website",
@@ -75,6 +115,12 @@ function readString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+/** Removes control characters. Long answers may keep line breaks. */
+export function stripControlCharacters(value: string, keepNewlines = false): string {
+  const pattern = keepNewlines ? /[\u0000-\u0009\u000B-\u001F\u007F]/g : /[\u0000-\u001F\u007F]/g;
+  return value.replace(pattern, "");
+}
+
 /**
  * Validates required intake fields and guardrails before record creation.
  * Malformed payloads return field errors and never throw.
@@ -92,7 +138,7 @@ export function validateIntakeSubmission(submission: unknown): string[] {
   const currentProcess = readString(submission.currentProcess);
 
   if (!name) errors.push("Name is required.");
-  if (!email.includes("@")) errors.push("A valid email is required.");
+  if (email.length > EMAIL_LIMIT || !emailPattern.test(email)) errors.push("A valid email is required.");
   if (!businessName) errors.push("Business name is required.");
   if (!primaryPain) errors.push("Primary workflow pain is required.");
   if (!currentProcess) errors.push("Current process is required.");
@@ -139,13 +185,24 @@ const optionalTextFields = [
 
 /** Fills optional text fields so downstream scoring never reads a missing string. */
 export function normalizeIntakeSubmission(submission: IntakeSubmission): IntakeSubmission {
-  const normalized: IntakeSubmission = { ...submission };
+  const normalized: IntakeSubmission = {
+    ...submission,
+    name: stripControlCharacters(submission.name),
+    email: stripControlCharacters(submission.email),
+    businessName: stripControlCharacters(submission.businessName),
+    primaryPain: stripControlCharacters(submission.primaryPain, true),
+    currentProcess: stripControlCharacters(submission.currentProcess, true),
+    interest: readIntakeInterest(submission.interest),
+  };
 
   for (const field of optionalTextFields) {
     const value = normalized[field];
     if (typeof value !== "string") {
       delete normalized[field];
+      continue;
     }
+    const keepNewlines = (longFields as readonly string[]).includes(field);
+    normalized[field] = stripControlCharacters(value, keepNewlines);
   }
 
   normalized.industry ??= "";
@@ -163,8 +220,8 @@ export function normalizeIntakeSubmission(submission: IntakeSubmission): IntakeS
 export const INTAKE_MAX_BYTES = 20_000;
 export const INTAKE_MIN_ELAPSED_MS = 3_000;
 
-/** A filled honeypot or a too-fast submit is treated as a person who already heard back. */
+/** A filled honeypot, a missing timer, or a too-fast submit skips storage and email. */
 export function isSilentIntake(submission: IntakeSubmission): boolean {
   if (typeof submission.company_website === "string" && submission.company_website.trim() !== "") return true;
-  return typeof submission.elapsedMs === "number" && submission.elapsedMs < INTAKE_MIN_ELAPSED_MS;
+  return typeof submission.elapsedMs !== "number" || !Number.isFinite(submission.elapsedMs) || submission.elapsedMs < INTAKE_MIN_ELAPSED_MS;
 }

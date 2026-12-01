@@ -156,7 +156,7 @@ await check(
     );
     assert.match(
       await page.locator(".estimator-result").innerText(),
-      /Book a Snapshot on your missed calls/,
+      /Book a Snapshot on your missed-call follow-up/,
     );
   },
 );
@@ -330,6 +330,14 @@ await check("Keyboard-only homepage check never leaves focus on the body", async
   await page.keyboard.press("Enter");
   const tag = await page.evaluate(() => document.activeElement?.tagName ?? "BODY");
   assert.notEqual(tag, "BODY");
+});
+await check("Ledger accessible name keeps one owner state", async () => {
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  const name = (await page.locator("figure.ledger").getAttribute("aria-label")) ?? "";
+  const hasUnassigned = /unassigned/i.test(name);
+  const hasOfficeLead = /office lead/i.test(name);
+  assert.equal(hasUnassigned && hasOfficeLead, false);
+  assert.equal(hasUnassigned || hasOfficeLead, true);
 });
 await check("Full estimator result receives focus", async () => {
   await page.goto(base + "/opportunity-estimator", { waitUntil: "networkidle" });

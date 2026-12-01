@@ -15,8 +15,9 @@ import {
 } from "../../lib/structured-data";
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Anthony Mora, founder",
-  description: "Anthony Mora helps owner-led firms give waiting work an owner.",
+  title: "Anthony Mora, founder, for NWI firms",
+  description:
+    "Anthony Mora helps owner-led firms in Northwest Indiana and Chicagoland find the work that waits and give it an owner.",
   path: "/about"
 });
 

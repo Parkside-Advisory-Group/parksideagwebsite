@@ -61,12 +61,20 @@ export function CompactReadiness() {
     }
     setFinished(true);
     const scored = calculateEstimatorResult(nextState);
-    track("opportunity_estimator_result_view", {
-      band: scored.band,
-      score: scored.score,
-      workflowType: nextState.workflowType || "unset",
-      location: "home_compact",
-    });
+    if (scored.band) {
+      track("opportunity_estimator_result_view", {
+        band: scored.band,
+        score: scored.score,
+        workflowType: nextState.workflowType || "unset",
+        location: "home_compact",
+      });
+      track("estimator_result", {
+        band: scored.band,
+        score: scored.score,
+        workflowType: nextState.workflowType || "unset",
+        location: "home_compact",
+      });
+    }
   }
 
   function back(): void {
@@ -77,7 +85,7 @@ export function CompactReadiness() {
     setStep((current) => Math.max(0, current - 1));
   }
 
-  const early = result.band === "early";
+  const early = result.band === "early" || result.band === null;
 
   return (
     <div className="readiness">

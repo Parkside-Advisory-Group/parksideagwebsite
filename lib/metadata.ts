@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { absoluteUrl } from "./structured-data";
 
 const siteName = "Parkside Advisory Group";
+const titleSuffix = "Parkside";
 const defaultImageAlt = "Parkside Advisory Group: Most work isn't lost. It stalls.";
 
 interface RouteMetadataInput {
@@ -12,6 +13,7 @@ interface RouteMetadataInput {
   imageAlt?: string;
   article?: {
     publishedTime: string;
+    modifiedTime?: string;
     author: { name: string; url: string };
     section: string;
   };
@@ -20,8 +22,10 @@ interface RouteMetadataInput {
 /** Builds route-specific metadata for canonical, Open Graph, and Twitter previews. */
 export function createRouteMetadata(input: RouteMetadataInput): Metadata {
   const url = absoluteUrl(input.path);
-  const title =
-    input.path === "/" ? input.title : `${input.title} | ${siteName}`;
+  const title = input.path === "/" ? input.title : `${input.title} | ${titleSuffix}`;
+  const imagePath = ["/services", "/security-check", "/blueprint", "/about"].includes(input.path)
+    ? `${input.path}/opengraph-image`
+    : "/opengraph-image";
   const imageAlt = input.imageAlt ?? defaultImageAlt;
 
   return {
@@ -38,7 +42,7 @@ export function createRouteMetadata(input: RouteMetadataInput): Metadata {
       siteName,
       images: [
         {
-          url: absoluteUrl("/opengraph-image"),
+          url: absoluteUrl(imagePath),
           width: 1200,
           height: 630,
           alt: imageAlt,
@@ -49,6 +53,7 @@ export function createRouteMetadata(input: RouteMetadataInput): Metadata {
         ? {
             type: "article" as const,
             publishedTime: input.article.publishedTime,
+            modifiedTime: input.article.modifiedTime,
             authors: [input.article.author.url],
             section: input.article.section,
           }
@@ -58,7 +63,7 @@ export function createRouteMetadata(input: RouteMetadataInput): Metadata {
       card: "summary_large_image",
       title,
       description: input.description,
-      images: [{ url: absoluteUrl("/opengraph-image"), alt: imageAlt }],
+      images: [{ url: absoluteUrl(imagePath), alt: imageAlt }],
     },
   };
 }

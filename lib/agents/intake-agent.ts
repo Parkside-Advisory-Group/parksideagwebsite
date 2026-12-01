@@ -1,4 +1,4 @@
-import { IntakeSubmission } from "../schemas/intake.schema";
+import { IntakeSubmission, intakeSourceFor, readIntakeInterest } from "../schemas/intake.schema";
 import { IntakeRecord, LeadSummary } from "../schemas/lead.schema";
 import { getLeadScore, getLeadTier, scoreLead } from "./lead-scorer";
 
@@ -60,7 +60,8 @@ export async function generateIntakeGuidance(submission: IntakeSubmission): Prom
 export function buildLeadSummary(submission: IntakeSubmission): LeadSummary {
   const breakdown = scoreLead(submission);
   const leadScore = getLeadScore(breakdown);
-  const leadTier = getLeadTier(leadScore);
+  const interest = readIntakeInterest(submission.interest);
+  const leadTier = interest === "snapshot" ? getLeadTier(leadScore) : "paid-interest";
   const workflowCategory = categorizeWorkflow(submission);
   const recommendedFollowUp =
     leadTier === "high priority" || leadTier === "good fit"
@@ -88,7 +89,7 @@ export function buildLeadSummary(submission: IntakeSubmission): LeadSummary {
       "Do not quote final pricing until discovery confirms scope.",
       "Do not request passwords or private credentials during intake."
     ],
-    source: submission.source,
+    source: intakeSourceFor(readIntakeInterest(submission.interest)),
     teamSize: submission.teamSize,
     growthContext: submission.growthContext
   };
@@ -154,7 +155,7 @@ export async function createIntakeRecord(submission: IntakeSubmission): Promise<
     internal_summary: formatInternalSummary(guidance.summary, correlationId),
     status: "new",
     follow_up_notes: recommendedFollowUp,
-    source: submission.source,
+    source: intakeSourceFor(readIntakeInterest(submission.interest)),
     team_size: submission.teamSize,
     growth_context: submission.growthContext
   };

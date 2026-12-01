@@ -1,4 +1,4 @@
-export type LeadTier = "high priority" | "good fit" | "nurture" | "not ready";
+export type LeadTier = "high priority" | "good fit" | "nurture" | "not ready" | "paid-interest";
 
 export type LeadStatus = "new" | "reviewed" | "contacted" | "closed";
 

@@ -9,7 +9,7 @@ import { WorkflowExplorer } from "../components/experience/WorkflowExplorer";
 import { WorkflowTeardown } from "../components/WorkflowTeardown";
 import { CompactReadiness } from "../components/CompactReadiness";
 import { goodFit, heroCta, heroHeadline, notYet, primaryCta, securityCheckDisclaimer } from "../lib/content";
-import { fieldNotes } from "../lib/field-notes";
+import { publishedFieldNotes } from "../lib/field-notes";
 import { createRouteMetadata } from "../lib/metadata";
 import {
   createHomeBreadcrumbItems,
@@ -51,14 +51,6 @@ const steps = [
   },
   {
     number: "02",
-    title: "Check the risk.",
-    body: "Security Check, $500.",
-    detail: "SECURITY CHECK",
-    link: "/security-check",
-    cta: "See the Security Check",
-  },
-  {
-    number: "03",
     title: "Plan the work.",
     body: "Blueprint from $1,500.",
     detail: "BLUEPRINT",
@@ -66,7 +58,7 @@ const steps = [
     cta: "See the Blueprint",
   },
   {
-    number: "04",
+    number: "03",
     title: "Build and stay.",
     body: "Quoted after the Blueprint.",
     detail: "BUILD",
@@ -115,7 +107,7 @@ export default function HomePage() {
                 eventName="estimator_cta_click"
                 eventProperties={{ location: "home_hero", href: "#workflow-readiness" }}
               >
-                Find your stall: 2 minutes <span aria-hidden="true"><LineArrow /></span>
+                Find your stall (2 min) <span aria-hidden="true"><LineArrow /></span>
               </TrackedLink>
             </div>
             <span className="hero-cta-note">One workflow. No passwords. A straight answer, even if it isn&apos;t us.</span>
@@ -133,9 +125,7 @@ export default function HomePage() {
         </div>
         <div className="atelier-section-heading" data-reveal>
           <h2 id="teardown-title">
-            Where an estimate
-            <br />
-            <em>goes quiet.</em>
+            Where an estimate <em>goes quiet.</em>
           </h2>
           <p>One job, four steps, and the day it stopped moving.</p>
         </div>
@@ -149,9 +139,7 @@ export default function HomePage() {
         <div className="readiness-layout">
           <div className="atelier-section-heading" data-reveal>
             <h2 id="readiness-title">
-              Where does your
-              <br />
-              <em>work stall?</em>
+              Where does your <em>work stall?</em>
             </h2>
             <p>Four questions. Two minutes. Your answer in plain words.</p>
           </div>
@@ -162,9 +150,7 @@ export default function HomePage() {
       <section className="atelier-capabilities atelier-pad" id="capabilities">
         <div className="atelier-section-heading" data-reveal>
           <h2>
-            One owner.
-            <br />
-            <em>One next step.</em>
+            One owner. <em>One next step.</em>
           </h2>
           <p>We start with the workflow that costs you the most.</p>
         </div>
@@ -175,11 +161,9 @@ export default function HomePage() {
         <div className="approach-layout">
           <div className="approach-intro" data-reveal>
             <h2>
-              Start free.
-              <br />
-              <em>Spend when it&apos;s worth it.</em>
+              Start free. <em>Spend when it&apos;s worth it.</em>
             </h2>
-            <p>Snapshot, Security Check, Blueprint, Build. Stop at any step.</p>
+            <p>Snapshot, Blueprint, Build. Stop at any step. The Security Check is its own door.</p>
             <p>Scope and price in writing before you pay.</p>
             <Link href="/services" className="atelier-text-link">
               How we work <span aria-hidden="true"><LineArrow /></span>
@@ -210,9 +194,7 @@ export default function HomePage() {
         <div className="security-layout">
           <div data-reveal>
             <h2 id="security-title">
-              Check the risk
-              <br />
-              <em>before you automate.</em>
+              Check the risk <em>before you automate.</em>
             </h2>
             <p className="security-fee">Security Check, $500.</p>
             <Link className="atelier-text-link" href="/security-check">
@@ -232,7 +214,7 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="journal-list">
-          {[...fieldNotes]
+          {[...publishedFieldNotes()]
             .sort((left, right) => right.date.localeCompare(left.date))
             .slice(0, 3)
             .map((note, index) => (
@@ -285,9 +267,7 @@ export default function HomePage() {
 
       <section className="atelier-invitation atelier-pad">
         <h2 data-reveal>
-          What should
-          <br />
-          <em>work better?</em>
+          What should <em>work better?</em>
         </h2>
         <div className="invitation-bottom">
           <TrackedLink

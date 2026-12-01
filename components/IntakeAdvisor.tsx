@@ -1,11 +1,16 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { BookingLink } from "./BookingLink";
 import { contactEmail } from "../lib/content";
 import { STRONG_STARTING_SCORE, frequencyPhrase, readEstimatorContext } from "../lib/opportunity/estimator";
+import { intakeReceivedMessages, readIntakeInterest } from "../lib/schemas/intake.schema";
+
+interface IntakeQuery {
+  [key: string]: string | string[] | undefined;
+}
 
 interface IntakeFormState {
   name: string;
@@ -47,13 +52,22 @@ const initialState: IntakeFormState = {
 
 type IntakePhase = "idle" | "sending" | "received" | "error";
 
-export function IntakeAdvisor() {
-  const searchParams = useSearchParams();
-  const estimatorContext = useMemo(() => readEstimatorContext(searchParams), [searchParams]);
+function querySource(query: IntakeQuery): { get(name: string): string | null } {
+  return {
+    get(name: string): string | null {
+      const value = query[name];
+      if (Array.isArray(value)) return value[0] ?? null;
+      return value ?? null;
+    },
+  };
+}
+
+export function IntakeAdvisor({ query }: { query: IntakeQuery }) {
+  const interest = readIntakeInterest(query.interest);
+  const estimatorContext = useMemo(() => readEstimatorContext(querySource(query)), [query]);
   const [formState, setFormState] = useState<IntakeFormState>(() => ({
     ...initialState,
     toolsUsed: estimatorContext?.state.tools.join(", ") ?? "",
-    primaryPain: estimatorContext?.state.workflowType ? `${estimatorContext.workflowLabel}: ` : "",
     frequencyOfIssue: estimatorContext ? frequencyPhrase(estimatorContext.state.frequency) : "",
   }));
   const [companyWebsite, setCompanyWebsite] = useState("");
@@ -86,6 +100,7 @@ export function IntakeAdvisor() {
           company_website: companyWebsite,
           elapsedMs: Math.round(performance.now() - mountedAt.current),
           source,
+          interest,
           ...(estimatorContext?.state.teamSize ? { teamSize: estimatorContext.state.teamSize } : {}),
           ...(estimatorContext ? { growthContext: estimatorContext.summary } : {}),
         }),
@@ -106,9 +121,10 @@ export function IntakeAdvisor() {
         return;
       }
 
-      track("snapshot_form_submit_success", { source });
+      track("snapshot_form_submit_success", { source, interest });
+      track("intake_submit", { source, interest });
       setPhase("received");
-      setStatus("Got it. Anthony will reply by email to set up your Snapshot.");
+      setStatus(intakeReceivedMessages[interest]);
     } catch {
       track("snapshot_form_submit_error", { source, reason: "network_or_response" });
       setPhase("error");
@@ -118,14 +134,28 @@ export function IntakeAdvisor() {
     }
   }
 
+  if (phase === "received") {
+    return (
+      <div className="intake-form" role="status">
+        <h2>Sent.</h2>
+        <p>{status}</p>
+        <Link className="atelier-text-link" href="/">
+          Back to home
+        </Link>
+        {estimatorContext && estimatorContext.result.score >= STRONG_STARTING_SCORE ? (
+          <BookingLink className="btn ghost" />
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <form className="intake-form" onSubmit={submitIntake} aria-label="Parkside Intake Advisor">
       <div className="notice">Do not submit passwords or access details.</div>
 
       {estimatorContext ? (
         <div className="estimator-context" role="status">
-          <p>From your answers</p>
-          <p>{estimatorContext.summary}</p>
+          <p>From your estimate: {estimatorContext.result.headline}</p>
           {estimatorContext.result.score >= STRONG_STARTING_SCORE ? <BookingLink className="btn ghost" /> : null}
         </div>
       ) : null}
@@ -174,6 +204,7 @@ export function IntakeAdvisor() {
             id="primary-pain"
             value={formState.primaryPain}
             onChange={(event) => updateField("primaryPain", event.target.value)}
+            placeholder={estimatorContext?.workflowLabel ? `${estimatorContext.workflowLabel}: ` : undefined}
             required
           />
         </Field>
@@ -267,12 +298,11 @@ export function IntakeAdvisor() {
       <button className="btn intake-submit" type="submit" disabled={phase === "sending"}>
         {phase === "sending" ? "Sending…" : "Send to Anthony"}
       </button>
-      {status ? (
+      {status && phase === "error" ? (
         <p className="notice" role="status">
           {status}
         </p>
       ) : null}
-      {phase === "received" ? <BookingLink className="btn ghost" /> : null}
     </form>
   );
 }

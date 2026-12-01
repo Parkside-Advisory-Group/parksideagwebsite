@@ -195,7 +195,7 @@
 
 .founder-note {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 720px);
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
   background: var(--cream);
@@ -314,14 +314,9 @@
   }
 
   .founder-note {
-    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-    align-items: center;
-  }
-
-  .founder-portrait {
-    width: 112px;
-    max-width: 112px;
+    align-items: start;
   }
 
   .founder-copy h2 {
@@ -433,6 +428,28 @@
   .fit-columns {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 640px) {
+  .intake-shell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intake-shell > .intake-form {
+    order: -1;
+  }
+}
+
+.meta,
+main:not(.atelier-home) .eyebrow,
+main:not(.atelier-home) .field-note-meta,
+main:not(.atelier-home) .field-note-meta span,
+.article-meta,
+.article-meta span,
+.article-meta time {
+  color: #3a3430;
+  font-size: 12px;
 }
 
 @media (max-width: 399px) {

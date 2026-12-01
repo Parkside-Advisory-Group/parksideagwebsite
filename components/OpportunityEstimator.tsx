@@ -113,13 +113,21 @@ export function OpportunityEstimator() {
   function viewResult(): void {
     setHasViewedResult(true);
     setFocusToken((current) => current + 1);
-    setStatusLine("Your result is ready.");
+    setStatusLine(result.band ? "Your result is ready." : result.headline);
     track("opportunity_estimator_result_view", {
-      band: result.band,
+      band: result.band ?? "incomplete",
       score: result.score,
       workflowType: state.workflowType || "unset",
       location: "full_estimator",
     });
+    if (result.band) {
+      track("estimator_result", {
+        band: result.band,
+        score: result.score,
+        workflowType: state.workflowType || "unset",
+        location: "full_estimator",
+      });
+    }
   }
 
   function changeAnswer(): void {
@@ -226,6 +234,8 @@ export function OpportunityEstimator() {
             <h2 ref={resultHeading} tabIndex={-1}>
               {result.headline}
             </h2>
+            {result.band ? (
+              <>
             <p>{result.recommendation}</p>
             <ul className="estimator-takeaways">
               <li>
@@ -254,6 +264,8 @@ export function OpportunityEstimator() {
               </button>
               {result.score >= STRONG_STARTING_SCORE ? <BookingLink className="btn ghost" /> : null}
             </div>
+              </>
+            ) : null}
           </>
         ) : (
           <div className="estimator-placeholder">

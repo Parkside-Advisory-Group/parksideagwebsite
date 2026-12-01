@@ -6,7 +6,8 @@ import {
   offers,
   primaryCta,
   securityCheckDeliverables,
-  securityCheckDisclaimer
+  securityCheckDisclaimer,
+  securityCheckTerms
 } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
@@ -24,8 +25,9 @@ const checkFee = SECURITY_CHECK_FEE_USD.toLocaleString("en-US", {
 });
 
 export const metadata: Metadata = createRouteMetadata({
-  title: `AI-Ready Security Check, ${checkFee}`,
-  description: `Security Check, ${checkFee}. A clear list of what to fix first.`,
+  title: `Security Check for NWI, ${checkFee}`,
+  description:
+    "The $500 Security Check takes about two weeks and three short sessions. Firms in Northwest Indiana and Chicagoland get a written list of what to fix first.",
   path: "/security-check"
 });
 
@@ -70,6 +72,7 @@ export default function SecurityCheckPage() {
           <p className="eyebrow">AI-Ready Security Check</p>
           <h1 className="page-title">See the risk before you automate.</h1>
           <p className="lede">Security Check, {checkFee}. A clear list of what to fix first.</p>
+          <p>{securityCheckTerms}</p>
           <div className="button-row">
             <Link className="btn" href="/intake?interest=security-check">
               Request the Security Check

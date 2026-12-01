@@ -4,7 +4,7 @@ import { join } from "node:path";
 import test from "node:test";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
-import { fieldNotes } from "../lib/field-notes";
+import { fieldNotes, publishedFieldNotes } from "../lib/field-notes";
 import { createRouteMetadata } from "../lib/metadata";
 import {
   absoluteUrl,
@@ -25,7 +25,7 @@ function nodeOfType(graph: JsonValue[], type: string): JsonObject {
   return node;
 }
 
-test("sitemap covers every public page and article without invented last-modified dates", () => {
+test("sitemap covers every public page and published article, with a last-modified date", () => {
   const appDirectory = join(process.cwd(), "app");
   const routes: string[] = [];
   function visit(directory: string, route: string) {
@@ -39,10 +39,11 @@ test("sitemap covers every public page and article without invented last-modifie
   }
   visit(appDirectory, "");
   const entries = sitemap();
-  const expected = [...routes, ...fieldNotes.map((note) => absoluteUrl(`/field-notes/${note.slug}`))].sort();
+  const expected = [...routes, ...publishedFieldNotes().map((note) => absoluteUrl(`/field-notes/${note.slug}`))].sort();
   assert.deepEqual(entries.map((entry) => entry.url).sort(), expected);
   assert.equal(new Set(entries.map((entry) => entry.url)).size, entries.length);
-  assert.ok(entries.every((entry) => entry.lastModified === undefined));
+  assert.ok(entries.every((entry) => entry.lastModified instanceof Date));
+  assert.equal(entries.some((entry) => entry.url.endsWith("indiana-ai-readiness-small-business-starting-point")), false);
   assert.equal(robots().sitemap, absoluteUrl("/sitemap.xml"));
 });
 
@@ -52,13 +53,18 @@ test("article metadata identifies the author, publication date, canonical and ac
       title: note.title,
       description: note.description,
       path: `/field-notes/${note.slug}`,
-      article: { publishedTime: note.date, author: fieldNoteAuthor, section: note.category },
+      article: {
+        publishedTime: note.date,
+        modifiedTime: note.updated ?? note.date,
+        author: fieldNoteAuthor,
+        section: note.category,
+      },
     });
     assert.equal(metadata.alternates?.canonical, absoluteUrl(`/field-notes/${note.slug}`));
     const openGraph = metadata.openGraph;
     assert.ok(openGraph && "type" in openGraph && openGraph.type === "article");
     assert.equal(openGraph.publishedTime, note.date);
-    assert.equal(openGraph.modifiedTime, undefined);
+    assert.equal(openGraph.modifiedTime, note.updated ?? note.date);
     assert.deepEqual(openGraph.authors, [fieldNoteAuthor.url]);
     assert.equal(openGraph.section, note.category);
     assert.ok(JSON.stringify(metadata.twitter).includes('"alt":'));
@@ -78,7 +84,8 @@ test("article graph joins the visible author, page and complete breadcrumb witho
     const breadcrumbs = nodeOfType(graph, "BreadcrumbList");
     assert.equal(article.headline, note.title);
     assert.equal(article.datePublished, note.date);
-    assert.equal(article.dateModified, undefined);
+    assert.equal(article.dateModified, note.updated ?? note.date);
+    assert.equal(article.image, absoluteUrl("/opengraph-image"));
     assert.deepEqual(article.author, { "@id": person["@id"] });
     assert.equal(person.name, fieldNoteAuthor.name);
     assert.equal(person.url, fieldNoteAuthor.url);

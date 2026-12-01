@@ -6,12 +6,12 @@ import { saveIntakeRecord } from "../../../lib/integrations/storage";
 import {
   INTAKE_MAX_BYTES,
   type IntakeSubmission,
+  intakeReceivedMessages,
   isSilentIntake,
   normalizeIntakeSubmission,
+  readIntakeInterest,
   validateIntakeSubmission,
 } from "../../../lib/schemas/intake.schema";
-
-const receivedMessage = "Got it. Anthony will reply by email to set up your Snapshot.";
 
 export async function POST(request: Request): Promise<NextResponse> {
   const raw = await request.text();
@@ -32,6 +32,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const submission = normalizeIntakeSubmission(payload as IntakeSubmission);
+  const receivedMessage = intakeReceivedMessages[readIntakeInterest(submission.interest)];
   if (isSilentIntake(payload as IntakeSubmission)) {
     return NextResponse.json({ message: receivedMessage });
   }

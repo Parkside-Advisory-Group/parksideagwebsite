@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
-import { WorkflowTeardown } from "../../components/WorkflowTeardown";
 import { primaryCta, useCases } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
@@ -36,8 +35,8 @@ export default function UseCasesPage() {
       <section className="page-hero">
         <div className="container">
           <p className="eyebrow">Use cases</p>
-          <h1 className="page-title">They repeat. They stall. They have an owner.</h1>
-          <p className="lede">Start with the work the team already feels.</p>
+          <h1 className="page-title">Six places work stalls.</h1>
+          <p className="lede">Pick the one your team feels most.</p>
         </div>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
@@ -45,7 +44,7 @@ export default function UseCasesPage() {
           {useCases.map((useCase) => (
             <article className="card" key={useCase.title}>
               <span className="meta">{useCase.category}</span>
-              <h3>{useCase.title}</h3>
+              <h2>{useCase.title}</h2>
               <p>{useCase.description}</p>
               <ul className="plain-list">
                 {useCase.signals.map((signal) => (
@@ -58,10 +57,11 @@ export default function UseCasesPage() {
       </section>
       <section className="section">
         <div className="container">
-          <p className="eyebrow">Illustrative</p>
-          <h2 className="section-title">An estimate goes quiet.</h2>
-          <p className="lede">Not a client result.</p>
-          <WorkflowTeardown />
+          <h2 className="section-title">See one job go quiet.</h2>
+          <p className="lede">The full example lives on the homepage. Illustrative example. Not a client result.</p>
+          <Link className="atelier-text-link" href="/#teardown">
+            Where an estimate goes quiet
+          </Link>
         </div>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>

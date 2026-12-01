@@ -11,7 +11,7 @@ import { createSitewideStructuredData } from "../lib/structured-data";
 export const metadata: Metadata = {
   title: {
     default: "AI & Workflow Help for NWI & Chicagoland Firms | Parkside",
-    template: "%s | Parkside Advisory Group",
+    template: "%s | Parkside",
   },
   description:
     "Most work isn't lost. It stalls. Parkside finds where estimates, follow-ups and handoffs stall for 5–75 person firms in Northwest Indiana and Chicagoland.",

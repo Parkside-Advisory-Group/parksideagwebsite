@@ -23,7 +23,7 @@ export interface EstimatorTakeaways {
 
 export interface EstimatorResult {
   score: number;
-  band: "ready" | "close" | "early";
+  band: "ready" | "close" | "early" | null;
   headline: string;
   recommendation: string;
   nextStep: string;
@@ -174,11 +174,35 @@ const ownerPhrases: Record<string, string> = {
   "no-owner": "no one owns the next step",
 };
 
-const costClauses: Record<string, string> = {
-  "high-impact": "when it slips it costs you jobs and slow replies",
-  "medium-impact": "when it slips nobody can see where things stand",
-  "low-impact": "when it slips it's mostly an inconvenience",
-};
+function slipPronoun(work: WorkflowPhrase | null): "they" | "it" {
+  return work?.plural ? "they" : "it";
+}
+
+function costClause(work: WorkflowPhrase | null, impact: string): string | null {
+  const pronoun = slipPronoun(work);
+  const slip = work?.plural ? "slip" : "slips";
+  if (impact === "high-impact") return `when ${pronoun} ${slip} it costs you jobs and slow replies`;
+  if (impact === "medium-impact") return `when ${pronoun} ${slip} nobody can see where things stand`;
+  if (impact === "low-impact") return `when ${pronoun} ${slip} it's mostly an inconvenience`;
+  return null;
+}
+
+const CORE_ANSWER_MINIMUM = 3;
+
+/** How many of workflow, frequency, ownership, and impact are still needed before a band. */
+export function coreAnswersRemaining(state: EstimatorState): number {
+  const answered = [state.workflowType, state.frequency, state.ownership, state.impact].filter(Boolean).length;
+  return Math.max(0, CORE_ANSWER_MINIMUM - answered);
+}
+
+export function canShowVerdict(state: EstimatorState): boolean {
+  return coreAnswersRemaining(state) === 0;
+}
+
+function verdictPrompt(state: EstimatorState): string {
+  const remaining = coreAnswersRemaining(state);
+  return remaining === 1 ? "Answer 1 more to see your result." : `Answer ${remaining} more to see your result.`;
+}
 
 /** In-sentence frequency, used when an intake form is prefilled from the check. */
 export function frequencyPhrase(value: string): string {
@@ -233,7 +257,7 @@ function joinClauses(clauses: string[]): string {
 function readyEcho(state: EstimatorState, work: WorkflowPhrase | null): string {
   const often = oftenPhrases[state.frequency] ?? null;
   const owner = ownerPhrases[state.ownership] ?? null;
-  const cost = costClauses[state.impact] ?? null;
+  const cost = costClause(work, state.impact);
   const clauses: string[] = [];
   if (often) clauses.push(`${subject(work)} ${verb(work)} ${often}`);
   if (owner) clauses.push(owner);
@@ -281,7 +305,7 @@ function closeHeadline(work: WorkflowPhrase | null): string {
 
 function frequencyCostSentence(state: EstimatorState, work: WorkflowPhrase | null): string | null {
   const often = oftenPhrases[state.frequency] ?? null;
-  const cost = costClauses[state.impact] ?? null;
+  const cost = costClause(work, state.impact);
   if (often && cost) return `${subject(work)} ${verb(work)} ${often}, and ${cost}.`;
   if (often) return `${subject(work)} ${verb(work)} ${often}.`;
   if (cost) return `${capitalize(cost)}.`;
@@ -329,7 +353,9 @@ function earlyEcho(state: EstimatorState, work: WorkflowPhrase | null): string {
     return `${capitalize(work.sentence)} ${verb(work)} ${often}, so automating it may not pay back yet.`;
   }
   if (state.impact === "low-impact") {
-    return "When it slips it's mostly an inconvenience. It's worth fixing, but it isn't urgent.";
+    const clause = costClause(work, state.impact);
+    const lead = clause ? `${capitalize(clause)}.` : "When it slips it's mostly an inconvenience.";
+    return `${lead} It's worth fixing, but it isn't urgent.`;
   }
   if (often) {
     return `${capitalize(work.sentence)} ${verb(work)} ${often}. It's real, but a few pieces need to be in place first.`;
@@ -413,14 +439,26 @@ function bandFor(state: EstimatorState): EstimatorResult["band"] {
 
 function snapshotCta(work: WorkflowPhrase | null): string {
   if (!work) return "Book a free Snapshot";
-  return `Book a Snapshot on your ${work.sentence}`;
+  return `Book a Snapshot on your ${work.headline}`;
 }
 
 /** Scores a workflow the same way on the homepage check and the full estimator. */
 export function calculateEstimatorResult(state: EstimatorState): EstimatorResult {
   const { score } = scoreParts(state);
-  const band = bandFor(state);
   const work = workflowPhrase(state);
+  if (!canShowVerdict(state)) {
+    return {
+      score,
+      band: null,
+      headline: verdictPrompt(state),
+      recommendation: "",
+      nextStep: "",
+      takeaways: { working: "", leak: null, next: "" },
+      limitNote: "",
+      honesty: null,
+    };
+  }
+  const band = bandFor(state);
   const takeaways = takeawaysFor(state, band, work);
   const shared = {
     score,
@@ -541,6 +579,6 @@ export function readEstimatorContext(params: ParamSource): EstimatorContext | nu
     state,
     result,
     workflowLabel,
-    summary: [workflowLabel, result.headline].filter(Boolean).join(". "),
+    summary: result.headline,
   };
 }

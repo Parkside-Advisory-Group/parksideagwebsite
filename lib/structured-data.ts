@@ -83,7 +83,7 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
         url: siteUrl,
         email: contactEmail,
         logo: `${siteUrl}/brand/icons/apple-touch-icon.png`,
-        founder: { "@id": `${siteUrl}/about#anthony-mora` },
+        founder: { "@id": fieldNoteAuthor.id },
         hasOfferCatalog: { "@id": offerCatalogId },
         areaServed: [
           { "@type": "Country", name: "United States" },
@@ -133,6 +133,14 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
           },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Build" } }
         ]
+      },
+      {
+        "@type": "Person",
+        "@id": fieldNoteAuthor.id,
+        name: fieldNoteAuthor.name,
+        jobTitle: fieldNoteAuthor.jobTitle,
+        url: fieldNoteAuthor.url,
+        worksFor: { "@id": organizationId },
       },
       {
         "@type": "WebSite",
@@ -266,6 +274,8 @@ export function createFieldNoteStructuredData(note: FieldNote): StructuredDataGr
         headline: note.title,
         description: note.description,
         datePublished: note.date,
+        dateModified: note.updated ?? note.date,
+        image: absoluteUrl("/opengraph-image"),
         author: referenceNode(fieldNoteAuthor.id),
         publisher: referenceNode(organizationId),
         mainEntityOfPage: referenceNode(pageId),

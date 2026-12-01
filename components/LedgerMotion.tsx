@@ -7,7 +7,7 @@ export function LedgerMotion() {
   return (
     <figure
       className="ledger"
-      aria-label="Illustrative example, not a client result. Estimate EST-1842 for a commercial roof repair moves from quiet and unassigned to a job that has an owner, the office lead, with the next action to call the customer today."
+      aria-label="Illustrative example, not a client result. Estimate EST-1842 for a commercial roof repair has an owner, the office lead, and the next action is to call the customer today."
     >
       <figcaption className="ledger-caption">
         <span>Illustrative example</span>
@@ -24,21 +24,21 @@ export function LedgerMotion() {
           <div>
             <dt>Status</dt>
             <dd className="ledger-line">
-              <span className="ledger-before">Quiet · 11 days</span>
+              <span className="ledger-before" aria-hidden="true">Quiet · 11 days</span>
               <span className="ledger-after">Has an owner</span>
             </dd>
           </div>
           <div>
             <dt>Owner</dt>
             <dd className="ledger-line">
-              <span className="ledger-before">Unassigned</span>
+              <span className="ledger-before" aria-hidden="true">Unassigned</span>
               <span className="ledger-after">Office lead</span>
             </dd>
           </div>
           <div>
             <dt>Next action</dt>
             <dd className="ledger-line">
-              <span className="ledger-before">None</span>
+              <span className="ledger-before" aria-hidden="true">None</span>
               <span className="ledger-after">Call the customer today</span>
             </dd>
           </div>

@@ -48,10 +48,17 @@ export const securityCheckAudience = "Owner-led firms that want a clear view of 
 export const securityCheckDeliverables = [
   "Systems and vendors",
   "Who has access",
+  "Where customer data lives",
   "Where AI is used",
+  "What a person still approves",
   "Rules for automation",
-  "What to fix first"
+  "What to fix first",
 ];
+
+export const securityCheckTerms =
+  "About two weeks. Three short sessions. $500 is credited to a Blueprint signed within 30 days.";
+
+export const blueprintTerms = "About 30 days. Two sessions.";
 
 export const offers: Offer[] = [
   {
@@ -97,36 +104,36 @@ export const useCases: UseCase[] = [
     title: "Client intake",
     category: "Front office",
     description: "Every request gets an owner.",
-    signals: ["Missing details", "Slow replies", "Unclear routing"]
+    signals: ["Details get left out", "Replies sit too long", "Nobody knows who should answer"]
   },
   {
     title: "Follow-up",
     category: "Revenue",
     description: "Open estimates stay visible.",
-    signals: ["Missed callbacks", "Quiet estimates", "No owner"]
+    signals: ["Callbacks get missed", "Estimates go quiet", "No one owns the next call"]
   },
   {
     title: "Reporting",
     category: "Operations",
     description: "One view of open work.",
-    signals: ["Rebuilt reports", "Status meetings", "Hidden delays"]
+    signals: ["The same report, rebuilt", "Meetings just to learn the status", "Delays stay hidden"]
   },
   {
     title: "Handoffs",
     category: "Delivery",
     description: "The next person has the context.",
-    signals: ["Missing context", "Repeated questions", "Late starts"]
+    signals: ["The note never arrives", "The same questions, again", "The job starts late"]
   },
   {
     title: "Drafting",
     category: "Admin",
     description: "A draft. A person sends it.",
-    signals: ["Manual summaries", "Late updates", "Uneven tone"]
+    signals: ["Summaries typed by hand", "Updates go out late", "Updates sound different every time"]
   },
   {
     title: "Triage",
     category: "Management",
     description: "The urgent work stays on top.",
-    signals: ["A crowded queue", "Buried urgency", "Unclear priority"]
+    signals: ["Too much in one inbox", "Urgent calls get buried", "Nobody can say what is first"]
   }
 ];

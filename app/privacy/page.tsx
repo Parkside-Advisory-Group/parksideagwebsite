@@ -4,18 +4,21 @@ import { contactEmail } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
 
+const description =
+  "Draft. Parkside keeps your name, email, and workflow notes for 24 months so we can reply. We do not sell them. Questions go to info@parksideag.com.";
+
 export const metadata: Metadata = createRouteMetadata({
-  title: "Privacy Policy",
-  description: "Privacy Policy for Parkside Advisory Group.",
-  path: "/privacy"
+  title: "Privacy, a draft",
+  description,
+  path: "/privacy",
 });
 
 const structuredData = createPageStructuredData({
   id: `${siteUrl}/privacy#webpage`,
   path: "/privacy",
-  name: "Privacy Policy",
-  description: "Privacy Policy for Parkside Advisory Group intake information and contact handling.",
-  breadcrumbItems: createPageBreadcrumbItems("Privacy Policy", "/privacy")
+  name: "Privacy, a draft",
+  description,
+  breadcrumbItems: createPageBreadcrumbItems("Privacy", "/privacy"),
 });
 
 export default function PrivacyPage() {
@@ -24,31 +27,28 @@ export default function PrivacyPage() {
       <JsonLd data={structuredData} />
       <section className="page-hero">
         <div className="container" style={{ maxWidth: 850 }}>
-          <p className="eyebrow">Privacy Policy</p>
-          <h1 className="page-title">Privacy Policy</h1>
+          <p className="eyebrow">Draft</p>
+          <h1 className="page-title">Privacy</h1>
           <p className="lede">
-            Parkside Advisory Group collects information submitted through the intake form so we can understand workflow
-            needs, respond to inquiries, and recommend appropriate next steps.
+            This page is a draft. It says what we collect on this site and how long we keep it. It is not a finished
+            policy.
           </p>
           <div className="panel" style={{ marginTop: 34 }}>
-            <h2>Information collected</h2>
+            <h2>What you send</h2>
             <p>
-              Intake may collect name, email, phone, business name, website, industry, workflow details, tools used,
-              estimated impact, urgency, and follow-up permission.
+              The intake form asks for your name, email, phone if you add it, business name, and a description of one
+              workflow. Extra fields are optional. Do not send passwords, keys, or login details.
             </p>
-            <h2>How information is used</h2>
+            <h2>Why we keep it</h2>
             <p>
-              Information is used to evaluate fit, prepare internal lead summaries, respond to inquiries, and improve
-              Parkside services. Parkside does not sell submitted intake information.
+              We use it to reply, to see whether the work is a fit, and to prepare for a conversation. We do not sell
+              it.
             </p>
-            <h2>Credentials</h2>
+            <h2>How long</h2>
+            <p>We keep intake records for 24 months, then delete them.</p>
+            <h2>Questions</h2>
             <p>
-              Do not submit passwords, private API keys, login credentials, or sensitive access details through the
-              website intake flow.
-            </p>
-            <h2>Contact</h2>
-            <p>
-              Questions can be sent to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+              Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
             </p>
           </div>
         </div>

@@ -116,9 +116,45 @@ test("calculateEstimatorResult echoes the visitor's answers", () => {
   assert.doesNotMatch(`${early.headline} ${early.recommendation} ${early.takeaways.next}`, /\{|undefined|null/);
 
   const unnamed = calculateEstimatorResult(initialEstimatorState);
-  assert.equal(unnamed.headline, "Start with one workflow.");
-  assert.equal(unnamed.nextStep, "Book a free Snapshot");
+  assert.equal(unnamed.band, null);
+  assert.equal(unnamed.headline, "Answer 3 more to see your result.");
+  assert.equal(unnamed.nextStep, "");
   assert.equal(unnamed.takeaways.leak, null);
+});
+
+test("a single workflow answer does not show a band", () => {
+  const result = calculateEstimatorResult({
+    ...initialEstimatorState,
+    workflowType: "estimate-follow-up",
+  });
+  assert.equal(result.band, null);
+  assert.equal(result.headline, "Answer 2 more to see your result.");
+  assert.equal(result.recommendation, "");
+});
+
+test("slip pronouns agree with the workflow across the answer matrix", () => {
+  const workflows = workflowOptions.map((option) => option.value);
+  const frequencies = frequencyOptions.map((option) => option.value);
+  const owners = ownershipOptions.map((option) => option.value);
+  const impacts = impactOptions.map((option) => option.value);
+  for (const workflowType of workflows) {
+    for (const frequency of frequencies) {
+      for (const ownership of owners) {
+        for (const impact of impacts) {
+          const result = calculateEstimatorResult({
+            ...initialEstimatorState,
+            workflowType,
+            frequency,
+            ownership,
+            impact,
+          });
+          const text = `${result.headline} ${result.recommendation} ${result.takeaways.next}`;
+          assert.doesNotMatch(text, /They[^.]{0,80}it slips/);
+          assert.doesNotMatch(text, /It[^.]{0,80}they slip/);
+        }
+      }
+    }
+  }
 });
 
 test("result copy stays grammatical across the answer matrix", () => {
@@ -176,7 +212,7 @@ test("estimator links carry whitelisted answers into intake", () => {
 
   assert.equal(context?.result.band, "ready");
   assert.equal(context?.result.score, 23);
-  assert.match(context?.summary ?? "", /Estimate follow-up/);
+  assert.match(context?.summary ?? "", /estimate follow-up/i);
   assert.doesNotMatch(context?.summary ?? "", /\d+ of \d+/);
   assert.equal(buildEstimatorHref(strongState).startsWith("/opportunity-estimator?"), true);
 });

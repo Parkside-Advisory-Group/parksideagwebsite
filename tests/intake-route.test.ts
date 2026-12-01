@@ -143,6 +143,149 @@ test("POST /api/intake ignores a filled honeypot without storage or email", asyn
   }
 });
 
+test("each interest sets the source, subject, and message", async () => {
+  const cases = [
+    {
+      interest: "snapshot",
+      source: "intake:snapshot",
+      subject: "[Snapshot] New request: Prospect Co",
+      message: "Got it. Anthony will reply by email to set up your free Snapshot.",
+      tier: "not-paid"
+    },
+    {
+      interest: "security-check",
+      source: "intake:security-check",
+      subject: "[Security Check] New request: Prospect Co",
+      message: "Got it. Anthony will reply by email about your Security Check.",
+      tier: "paid-interest"
+    },
+    {
+      interest: "blueprint",
+      source: "intake:blueprint",
+      subject: "[Blueprint] New request: Prospect Co",
+      message: "Got it. Anthony will reply by email about your Blueprint.",
+      tier: "paid-interest"
+    }
+  ] as const;
+
+  for (const item of cases) {
+    const originalFetch = globalThis.fetch;
+    const calls: Array<{ url: string; body: string }> = [];
+    const previous = {
+      url: process.env.SUPABASE_URL,
+      key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+      resend: process.env.RESEND_API_KEY,
+      notify: process.env.PARKSIDE_NOTIFY_EMAIL
+    };
+    process.env.SUPABASE_URL = "https://example.supabase.co";
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role";
+    process.env.RESEND_API_KEY = "re_test";
+    process.env.PARKSIDE_NOTIFY_EMAIL = "notify@example.com";
+    globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+      calls.push({ url: String(input), body: String(init?.body ?? "") });
+      return new Response("{}", { status: 201 });
+    }) as typeof fetch;
+
+    try {
+      const response = await post(JSON.stringify({ ...completeBody, interest: item.interest, elapsedMs: 4000 }));
+      const payload = await response.json();
+      assert.equal(response.status, 200);
+      assert.equal(payload.message, item.message);
+      const stored = calls.find((call) => call.url.includes("supabase"));
+      const emailed = calls.find((call) => call.url.includes("resend"));
+      assert.ok(stored && emailed);
+      const record = JSON.parse(stored.body) as { source: string; lead_tier: string };
+      const email = JSON.parse(emailed.body) as { subject: string };
+      assert.equal(record.source, item.source);
+      assert.equal(email.subject, item.subject);
+      if (item.tier === "paid-interest") {
+        assert.equal(record.lead_tier, "paid-interest");
+        assert.notEqual(record.lead_tier, "not ready");
+      } else {
+        assert.notEqual(record.lead_tier, "paid-interest");
+      }
+    } finally {
+      globalThis.fetch = originalFetch;
+      restoreEnv(previous);
+    }
+  }
+});
+
+test("POST /api/intake stays silent when elapsedMs is missing", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls: string[] = [];
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    resend: process.env.RESEND_API_KEY,
+    notify: process.env.PARKSIDE_NOTIFY_EMAIL
+  };
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role";
+  process.env.RESEND_API_KEY = "re_test";
+  process.env.PARKSIDE_NOTIFY_EMAIL = "notify@example.com";
+  globalThis.fetch = async (input) => {
+    calls.push(String(input));
+    return new Response("{}", { status: 201 });
+  };
+
+  try {
+    const response = await post(JSON.stringify(completeBody));
+    const payload = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal("correlationId" in payload, false);
+    assert.equal(calls.length, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+    restoreEnv(previous);
+  }
+});
+
+test("POST /api/intake rejects an @ as the email", async () => {
+  const response = await post(JSON.stringify({ ...completeBody, email: "@", elapsedMs: 4000 }));
+  const payload = await response.json();
+  assert.equal(response.status, 400);
+  assert.ok(payload.errors.includes("A valid email is required."));
+});
+
+test("POST /api/intake strips CRLF from the business name before email", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls: Array<{ url: string; body: string }> = [];
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    resend: process.env.RESEND_API_KEY,
+    notify: process.env.PARKSIDE_NOTIFY_EMAIL
+  };
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role";
+  process.env.RESEND_API_KEY = "re_test";
+  process.env.PARKSIDE_NOTIFY_EMAIL = "notify@example.com";
+  globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    calls.push({ url: String(input), body: String(init?.body ?? "") });
+    return new Response("{}", { status: 201 });
+  }) as typeof fetch;
+
+  try {
+    const response = await post(
+      JSON.stringify({
+        ...completeBody,
+        businessName: "Prospect Co\r\nBcc: evil@example.com",
+        elapsedMs: 4000
+      })
+    );
+    assert.equal(response.status, 200);
+    const emailed = calls.find((call) => call.url.includes("resend"));
+    assert.ok(emailed);
+    const email = JSON.parse(emailed.body) as { subject: string };
+    assert.equal(email.subject.includes("\r") || email.subject.includes("\n"), false);
+    assert.equal(email.subject, "[Snapshot] New request: Prospect CoBcc: evil@example.com");
+  } finally {
+    globalThis.fetch = originalFetch;
+    restoreEnv(previous);
+  }
+});
+
 function restoreEnv(previous: { url?: string; key?: string; resend?: string; notify?: string }): void {
   if (previous.url === undefined) delete process.env.SUPABASE_URL;
   else process.env.SUPABASE_URL = previous.url;

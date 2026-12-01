@@ -148,7 +148,7 @@ export function WorkflowTeardown() {
             <dd>{copy.accountable}</dd>
           </div>
           <div>
-            <dt>What stays human</dt>
+            <dt>Who decides</dt>
             <dd>{copy.human}</dd>
           </div>
         </dl>

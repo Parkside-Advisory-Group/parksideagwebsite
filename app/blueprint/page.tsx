@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
-import { BLUEPRINT_FROM_USD, primaryCta } from "../../lib/content";
+import { BLUEPRINT_FROM_USD, blueprintTerms, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
   createPageBreadcrumbItems,
@@ -18,8 +18,8 @@ const blueprintFee = BLUEPRINT_FROM_USD.toLocaleString("en-US", {
 });
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Blueprint: a plan for one workflow, from $1,500",
-  description: `The Blueprint is a plan for one workflow. From ${blueprintFee}. Build is quoted after.`,
+  title: "Blueprint from $1,500 for NWI firms",
+  description: `A Blueprint from ${blueprintFee} for one workflow, for firms in Northwest Indiana and Chicagoland. Build is quoted after. You keep the plan.`,
   path: "/blueprint"
 });
 
@@ -69,6 +69,7 @@ export default function BlueprintPage() {
           <p className="eyebrow light">Blueprint</p>
           <h1 className="page-title">A plan for one workflow.</h1>
           <p className="lede">Blueprint from {blueprintFee}. Build is quoted after.</p>
+          <p>{blueprintTerms}</p>
           <p className="lede">You keep the plan, whether we build it or not.</p>
           <div className="button-row">
             <Link className="btn" href="/intake?interest=blueprint">
