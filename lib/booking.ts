@@ -4,7 +4,7 @@ const BOOKING_ENV = "NEXT_PUBLIC_BOOKING_URL";
  * Public scheduling URL for a 20-minute conversation.
  * Set NEXT_PUBLIC_BOOKING_URL to a Cal.com, Calendly, or similar https link.
  * Returns null when the variable is empty or not an http(s) URL, so the site
- * can hide the booking action until Anthony configures it.
+ * can hide the booking action until a booking link is configured.
  */
 export function getBookingUrl(): string | null {
   const raw = process.env[BOOKING_ENV]?.trim();

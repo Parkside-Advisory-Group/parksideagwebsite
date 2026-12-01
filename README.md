@@ -8,7 +8,6 @@ The public site keeps the burgundy, cream, and gold palette. The homepage hero i
 
 - `components/experience/` owns the workflow explorer. The homepage ledger is `components/LedgerMotion.tsx`.
 - `app/styles/atelier.css` and `atelier-pages.css` define the new visual system.
-- `public/images/anthony-mora.jpg` is the founder portrait slot. Replace that file with Anthony's photograph. Do not use a generated portrait.
 - `public/assets/atelier/` contains optimized local artwork and the social-sharing image.
 - `tasks/astra-iterations.md` records the three design passes and final navigation fixes.
 

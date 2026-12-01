@@ -2,30 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
 import { BookingLink } from "../../components/BookingLink";
-import { goodFit, notYet } from "../../lib/content";
+import { goodFit, notYet, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
   createPageBreadcrumbItems,
   createPageStructuredData,
-  createPersonNode,
   organizationId,
   referenceNode,
   siteUrl
 } from "../../lib/structured-data";
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Anthony Mora, founder, for NWI firms",
+  title: "How we work",
   description:
-    "Anthony Mora helps owner-led firms in Northwest Indiana and Chicagoland find the work that waits and give it an owner.",
+    "Parkside helps owner-led trades and service businesses in Northwest Indiana and Chicagoland find the work that waits and give it an owner.",
   path: "/about"
-});
-
-const anthonyMoraPerson = createPersonNode({
-  id: `${siteUrl}/about#anthony-mora`,
-  name: "Anthony Mora",
-  jobTitle: "Founder",
-  url: `${siteUrl}/about`,
-  knowsAbout: ["Workflow automation", "Project controls", "Reporting", "Follow-up"]
 });
 
 const structuredData = createPageStructuredData({
@@ -33,34 +24,47 @@ const structuredData = createPageStructuredData({
   id: `${siteUrl}/about#aboutpage`,
   path: "/about",
   name: "About Parkside Advisory Group",
-  description: "Anthony Mora helps owner-led firms give waiting work an owner.",
+  description:
+    "How Parkside works with owner-led trades and service businesses in Northwest Indiana and Chicagoland.",
   breadcrumbItems: createPageBreadcrumbItems("About", "/about"),
-  about: [referenceNode(organizationId), referenceNode(`${siteUrl}/about#anthony-mora`)],
-  mainEntity: referenceNode(`${siteUrl}/about#anthony-mora`),
-  extraNodes: [anthonyMoraPerson]
+  about: referenceNode(organizationId),
+  mainEntity: referenceNode(organizationId)
 });
+
+const beliefs = [
+  {
+    title: "How we work",
+    body: "A free Snapshot on one workflow. A Blueprint when you want it written down. A Build inside the tools you already use. Stop at any step."
+  },
+  {
+    title: "Who we work with",
+    body: "Owner-led trades and service businesses in Northwest Indiana and Chicagoland."
+  },
+  {
+    title: "What we believe",
+    body: "Work goes quiet when nobody owns the next step. We put a name on it. A person still decides."
+  }
+];
 
 export default function AboutPage() {
   return (
     <main>
       <JsonLd data={structuredData} />
-      <section className="page-hero">
+      <section className="page-hero dark-band">
         <div className="container split">
           <div>
             <p className="eyebrow">About</p>
-            <h1 className="page-title">Anthony Mora.</h1>
+            <h1 className="page-title">How we work.</h1>
           </div>
           <div>
-            <p className="lede">I help owner-led firms find the work that waits, and give it an owner.</p>
-            <p>I come from operations: schedules, costs, and handoffs that have to keep moving.</p>
-            <p>
-              Parkside is a young firm. The examples here are illustrations and are labeled that way. Early clients work
-              with me directly.
+            <p className="lede">
+              We help owner-led trades and service businesses in Northwest Indiana and Chicagoland find the work that
+              waits, and give it an owner.
             </p>
             <p>Based in Crown Point, Indiana. Northwest Indiana, Chicagoland, and remote.</p>
             <div className="button-row">
               <Link className="btn" href="/intake">
-                Talk to Anthony
+                {primaryCta}
               </Link>
               <BookingLink className="btn ghost" />
             </div>
@@ -69,6 +73,16 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="section">
+        <div className="container belief-grid">
+          {beliefs.map((item) => (
+            <article className="card" key={item.title}>
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="section section-follow">
         <div className="container guardrail-layout">
           <div>
             <h2 className="section-title">A good fit</h2>

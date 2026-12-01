@@ -12,9 +12,8 @@ export const professionalServiceId = `${siteUrl}/#service`;
 export const offerCatalogId = `${siteUrl}/#offers`;
 export const websiteId = `${siteUrl}/#website`;
 export const fieldNoteAuthor = {
-  id: `${siteUrl}/about#anthony-mora`,
-  name: "Anthony Mora",
-  jobTitle: "Founder",
+  id: organizationId,
+  name: "Parkside Advisory Group",
   url: `${siteUrl}/about`,
 };
 
@@ -50,14 +49,6 @@ interface PageStructuredDataInput {
   about?: ReferenceNode | JsonValue | JsonValue[];
   potentialAction?: JsonValue;
   extraNodes?: JsonValue[];
-}
-
-interface PersonStructuredDataInput {
-  id: string;
-  name: string;
-  jobTitle: string;
-  url: string;
-  knowsAbout: string[];
 }
 
 const serviceAreaName = "Northwest Indiana and Chicagoland";
@@ -96,7 +87,6 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
         url: siteUrl,
         email: contactEmail,
         logo: `${siteUrl}/brand/icons/apple-touch-icon.png`,
-        founder: { "@id": fieldNoteAuthor.id },
         hasOfferCatalog: { "@id": offerCatalogId },
         areaServed: serviceAreaPlace(),
       },
@@ -134,14 +124,6 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
           },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Build" } }
         ]
-      },
-      {
-        "@type": "Person",
-        "@id": fieldNoteAuthor.id,
-        name: fieldNoteAuthor.name,
-        jobTitle: fieldNoteAuthor.jobTitle,
-        url: fieldNoteAuthor.url,
-        worksFor: { "@id": organizationId },
       },
       {
         "@type": "WebSite",
@@ -212,19 +194,6 @@ export function createOfferServiceId(offer: Offer, path: string): string {
   return `${absoluteUrl(path)}#${slugify(offer.name)}`;
 }
 
-/** Creates the Person node used by the About page authority graph. */
-export function createPersonNode(input: PersonStructuredDataInput): JsonValue {
-  return {
-    "@type": "Person",
-    "@id": input.id,
-    name: input.name,
-    jobTitle: input.jobTitle,
-    url: input.url,
-    worksFor: { "@id": organizationId },
-    knowsAbout: input.knowsAbout
-  };
-}
-
 /** Creates an ItemList from visible use-case content. */
 export function createUseCaseItemList(useCases: UseCase[]): JsonValue {
   return {
@@ -271,19 +240,11 @@ export function createFieldNoteStructuredData(note: FieldNote): StructuredDataGr
         datePublished: note.date,
         dateModified: note.updated ?? note.date,
         image: absoluteUrl("/opengraph-image"),
-        author: referenceNode(fieldNoteAuthor.id),
+        author: referenceNode(organizationId),
         publisher: referenceNode(organizationId),
         mainEntityOfPage: referenceNode(pageId),
         articleSection: note.category,
         inLanguage: "en-US",
-      },
-      {
-        "@type": "Person",
-        "@id": fieldNoteAuthor.id,
-        name: fieldNoteAuthor.name,
-        jobTitle: fieldNoteAuthor.jobTitle,
-        url: fieldNoteAuthor.url,
-        worksFor: referenceNode(organizationId),
       },
     ],
   });

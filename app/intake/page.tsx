@@ -8,7 +8,7 @@ import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "..
 export const metadata: Metadata = createRouteMetadata({
   title: "Book a free Snapshot",
   description:
-    "Tell us one workflow and how it is handled today. Anthony replies by email to set up a free Snapshot for firms in Northwest Indiana and Chicagoland.",
+    "Tell us one workflow and how it is handled today. We reply by email to set up a free Snapshot for firms in Northwest Indiana and Chicagoland.",
   path: "/intake"
 });
 
@@ -36,7 +36,7 @@ const introductions = {
     lede: "Tell us one workflow.",
     next: [
       "You tell us one workflow.",
-      "Anthony replies to set up 20 minutes.",
+      "We reply to set up 20 minutes.",
       "You get where it stalls, the first fix, and a straight answer, even if it's 'not yet.'"
     ]
   },
@@ -46,7 +46,7 @@ const introductions = {
     lede: "Security Check, $500.",
     next: [
       "Tell us your systems at a high level. No passwords.",
-      "Anthony replies to book a 30-minute kickoff.",
+      "We reply to book a 30-minute kickoff.",
       "You get a written list of what to fix first."
     ],
     disclaimer: securityCheckDisclaimer

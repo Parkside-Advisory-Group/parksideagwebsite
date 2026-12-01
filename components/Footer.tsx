@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LineArrow } from "./LineArrow";
-import { contactEmail } from "../lib/content";
+import { contactEmail, primaryCta } from "../lib/content";
 
 export function Footer() {
   return (
@@ -18,7 +18,7 @@ export function Footer() {
         </div>
         <div>
           <span className="atelier-label">Start here</span>
-          <Link href="/intake">Book a free Snapshot with Anthony</Link>
+          <Link href="/intake">{primaryCta}</Link>
           <Link href="/opportunity-estimator">Find your stall</Link>
           <Link href="/security-check">Security Check</Link>
           <Link href="/blueprint">The Blueprint</Link>

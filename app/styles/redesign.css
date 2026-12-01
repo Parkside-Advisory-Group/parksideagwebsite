@@ -1,0 +1,350 @@
+/* A firmer editorial layer. Burgundy, warm paper, one brass accent, and dark bands. */
+
+.section-follow {
+  padding-top: 0;
+}
+
+.ledger-hero.atelier-hero {
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(176, 138, 62, 0.16), transparent 46%),
+    linear-gradient(180deg, #4c121c 0%, var(--burgundy) 42%, #5e1721 100%);
+}
+
+@media (min-width: 901px) {
+  .ledger-hero.atelier-hero {
+    min-height: 100svh;
+    padding-bottom: 80px;
+  }
+
+  .ledger-hero h1 {
+    max-width: 100%;
+    font-size: clamp(64px, 6.2vw, 96px);
+    letter-spacing: -0.05em;
+  }
+}
+
+.ledger-sheet {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 28%),
+    var(--cream);
+  border: 1px solid rgba(122, 31, 43, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 28px 60px rgba(20, 18, 16, 0.32);
+}
+
+.ledger-sheet::before,
+.ledger-sheet::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--burgundy);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.ledger-sheet::before {
+  top: 10px;
+  left: 10px;
+  border-width: 1px 0 0 1px;
+}
+
+.ledger-sheet::after {
+  right: 10px;
+  bottom: 10px;
+  border-width: 0 1px 1px 0;
+}
+
+.ledger-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ledger-pip {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+}
+
+.firm-band {
+  background:
+    linear-gradient(180deg, #241816 0%, #1a1412 100%);
+  color: var(--cream);
+}
+
+.firm-copy {
+  max-width: 920px;
+}
+
+.firm-band .atelier-label,
+.firm-band h2,
+.firm-band p {
+  color: var(--cream);
+}
+
+.firm-band h2 {
+  max-width: 16ch;
+  margin: 16px 0 18px;
+  font-size: clamp(44px, 5.4vw, 80px);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.firm-band p {
+  max-width: 36ch;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.firm-band .atelier-text-link {
+  margin-top: 22px;
+  color: var(--cream);
+  border-color: rgba(246, 241, 232, 0.45);
+}
+
+.firm-band .atelier-text-link:hover {
+  border-color: var(--cream);
+}
+
+.atelier-approach {
+  background: var(--cream-deep);
+}
+
+.approach-step {
+  margin-bottom: 14px;
+  padding: 28px 24px 32px;
+  background: var(--paper);
+  border: 1px solid rgba(122, 31, 43, 0.16);
+  border-top: 3px solid var(--burgundy);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.approach-step:hover {
+  border-color: var(--burgundy);
+  transform: translateY(-2px);
+}
+
+.approach-step .atelier-label,
+.approach-step a,
+.atelier-footer-bottom,
+.atelier-footer-location,
+.atelier-footer-top a {
+  font-size: 13px;
+}
+
+.security-fee {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-transform: none;
+}
+
+main:not(.atelier-home) .page-hero.dark-band .eyebrow,
+main:not(.atelier-home) .page-hero.dark-band .lede,
+main:not(.atelier-home) .page-hero.dark-band p {
+  color: var(--cream);
+}
+
+main:not(.atelier-home) .dark-band .btn.ghost {
+  background: transparent;
+  border-color: rgba(246, 241, 232, 0.72);
+  color: var(--cream);
+}
+
+main:not(.atelier-home) .dark-band .btn.ghost:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--burgundy);
+}
+
+.belief-grid,
+.offer-ladder {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.belief-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.offer-section {
+  padding-top: 28px;
+}
+
+.belief-grid .card,
+.offer-ladder .card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid rgba(122, 31, 43, 0.18);
+  box-shadow: 0 16px 40px rgba(26, 22, 19, 0.04);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.belief-grid .card::before,
+.offer-ladder .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--burgundy);
+}
+
+.belief-grid .card:hover,
+.offer-ladder .card:hover {
+  border-color: var(--burgundy);
+  transform: translateY(-3px);
+}
+
+.offer-ladder .offer-fee {
+  margin: 10px 0 18px;
+  color: var(--burgundy);
+  font-family: var(--serif);
+  font-size: clamp(36px, 3.4vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-transform: none;
+}
+
+.offer-ladder .card h2 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.belief-grid .card h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.4vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+main:not(.atelier-home) .intake-form {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(122, 31, 43, 0.18);
+  padding: clamp(22px, 3vw, 36px);
+  box-shadow: 0 18px 44px rgba(26, 22, 19, 0.06);
+}
+
+main:not(.atelier-home) .intake-form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--burgundy);
+}
+
+.atelier-button,
+.btn,
+.atelier-text-link,
+.journal-entry {
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.journal-entry:hover {
+  border-color: var(--burgundy);
+}
+
+.atelier-footer {
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(176, 138, 62, 0.14), transparent 42%),
+    var(--burgundy);
+  color: var(--cream);
+  padding-top: 88px;
+}
+
+.atelier-footer-top > p {
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.atelier-footer-top .atelier-label,
+.atelier-footer-location,
+.atelier-footer-bottom {
+  color: rgba(246, 241, 232, 0.78);
+}
+
+.atelier-footer-top .atelier-label {
+  font-size: 12px;
+}
+
+.atelier-footer-top a {
+  color: var(--cream);
+  font-size: 15px;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.atelier-footer-top a:hover {
+  color: var(--cream);
+  text-decoration: underline;
+}
+
+.atelier-footer-wordmark {
+  color: var(--cream);
+}
+
+.atelier-footer-bottom {
+  border-top-color: rgba(246, 241, 232, 0.24);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .belief-grid,
+  .offer-ladder {
+    grid-template-columns: 1fr;
+  }
+
+  .firm-band h2 {
+    font-size: clamp(40px, 11vw, 56px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ledger-pip {
+    animation: ledger-arrive 400ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-pip {
+    opacity: 1;
+    animation: none;
+  }
+
+  .approach-step:hover,
+  .belief-grid .card:hover,
+  .offer-ladder .card:hover,
+  .btn:hover,
+  .atelier-button:hover {
+    transform: none;
+  }
+}

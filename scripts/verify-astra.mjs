@@ -375,13 +375,13 @@ await check("Intake success shows no lead score", async () => {
   await page.locator("#primary-pain").fill("Estimate follow-up goes quiet.");
   await page.locator("#current-process").fill("The office checks email when someone remembers.");
   await page.getByRole("checkbox", { name: /permission/i }).check();
-  await page.getByRole("button", { name: "Send to Anthony" }).click();
-  await page.getByText("Got it. Anthony will reply by email").waitFor();
+  await page.getByRole("button", { name: "Send the request" }).click();
+  await page.getByText("Got it. We will reply by email").waitFor();
   assert.equal((await page.locator("main").innerText()).includes("Lead score"), false);
   assert.equal(await page.getByRole("heading", { name: "Book a free Snapshot." }).count(), 0);
   assert.equal(await page.getByRole("heading", { name: "Sent." }).count(), 1);
   assert.equal((await page.locator("main").innerText()).includes("What happens next"), false);
-  assert.match(await page.locator("main").innerText(), /Anthony replies within 2 business days/);
+  assert.match(await page.locator("main").innerText(), /We reply within 2 business days/);
   await page.unroute("**/api/intake");
 });
 await check("Intake success puts the header above the message and hides the skip link", async () => {
@@ -403,7 +403,7 @@ await check("Intake success puts the header above the message and hides the skip
       await visitor.locator("#primary-pain").fill("Estimate follow-up goes quiet.");
       await visitor.locator("#current-process").fill("The office checks email when someone remembers.");
       await visitor.getByRole("checkbox", { name: /permission/i }).check();
-      await visitor.getByRole("button", { name: "Send to Anthony" }).click();
+      await visitor.getByRole("button", { name: "Send the request" }).click();
       const sent = visitor.getByRole("heading", { name: "Sent." });
       await sent.waitFor();
       await visitor.waitForFunction(() => {

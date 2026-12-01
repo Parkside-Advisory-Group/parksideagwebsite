@@ -17,7 +17,10 @@ export function LedgerMotion() {
         <div className="ledger-rule" />
         <div className="ledger-head">
           <span>Job ledger</span>
-          <span>EST-1842</span>
+          <span className="ledger-id">
+            <i className="ledger-pip" />
+            EST-1842
+          </span>
         </div>
         <p className="ledger-job">Commercial roof repair</p>
         <dl className="ledger-rows">

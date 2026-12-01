@@ -9,7 +9,7 @@ Findings and changes:
 - Replaced unrelated legacy landscape photography with a second commissioned abstract artwork, keeping the original palette throughout.
 - Refined physical gold material/lighting to explicit source palette values; scroll now opens the ribbon sculpture.
 - Added an explicit visitor motion control alongside the operating-system reduced-motion preference.
-- Kept career evidence clearly attributed to Anthony rather than presenting it as client outcomes.
+- Kept operating examples labeled as illustrations rather than presenting them as client outcomes.
 
 ## Pass 2 — responsive composition and useful interactions
 Inspected full desktop, 390px phone and 820px tablet compositions. Separately reviewed services, about, field notes, intake and estimator at 1440px and 390px.

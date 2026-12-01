@@ -1,21 +1,16 @@
 import { LineArrow } from "./LineArrow";
 import Link from "next/link";
 
-/**
- * Founder note. The photograph slot stays out until a real photo is supplied.
- * Do not use a generated image of Anthony. The site logo is unchanged.
- */
+/** A firm statement. No personal bio and no portrait. */
 export function FounderNote() {
   return (
-    <section className="founder-note atelier-pad" aria-labelledby="founder-note-title">
-      <div className="founder-copy">
-        <span className="atelier-label">Founder</span>
-        <h2 id="founder-note-title">Anthony Mora.</h2>
-        <p>
-          Work goes quiet when nobody owns the next step. I fix that, one workflow at a time.
-        </p>
+    <section className="firm-band atelier-pad" aria-labelledby="firm-title">
+      <div className="firm-copy">
+        <span className="atelier-label">The firm</span>
+        <h2 id="firm-title">Work goes quiet when nobody owns the next step.</h2>
+        <p>We put a name on it. Simple AI does the chasing. A person still decides.</p>
         <Link className="atelier-text-link" href="/about">
-          About Anthony Mora <span aria-hidden="true"><LineArrow /></span>
+          How we work <span aria-hidden="true"><LineArrow /></span>
         </Link>
       </div>
     </section>

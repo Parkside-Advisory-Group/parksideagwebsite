@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             <h2>Who handles it</h2>
             <p>
               The site runs on Vercel. Vercel Web Analytics and Speed Insights count page views and load times without
-              cookies or personal profiles. Form submissions are stored in Supabase and sent to Anthony by email
+              cookies or personal profiles. Form submissions are stored in Supabase and sent to us by email
               through Resend.
             </p>
             <h2>The estimator</h2>

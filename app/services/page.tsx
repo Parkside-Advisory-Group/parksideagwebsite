@@ -35,7 +35,7 @@ export default function ServicesPage() {
   return (
     <main>
       <JsonLd data={structuredData} />
-      <section className="page-hero">
+      <section className="page-hero dark-band">
         <div className="container">
           <p className="eyebrow">Services</p>
           <h1 className="page-title">Three steps. Stop at any one.</h1>
@@ -44,8 +44,8 @@ export default function ServicesPage() {
           </p>
         </div>
       </section>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container grid-2">
+      <section className="section offer-section">
+        <div className="container offer-ladder">
           {offers
             .filter((offer) => offer.id !== "security-check")
             .map((offer) => (
@@ -86,7 +86,7 @@ export default function ServicesPage() {
             ))}
         </div>
       </section>
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-follow">
         <div className="container">
           <p className="lede">Scope and price in writing before you pay.</p>
           <Link className="btn" href="/intake">

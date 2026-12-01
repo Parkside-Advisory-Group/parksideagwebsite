@@ -340,7 +340,7 @@ export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: Int
 
       <p>{intakeReplyWindow}</p>
       <button className="btn intake-submit" type="submit" disabled={phase === "sending"}>
-        {phase === "sending" ? "Sending…" : "Send to Anthony"}
+        {phase === "sending" ? "Sending…" : "Send the request"}
       </button>
       {status && phase === "error" ? (
         <p className="notice" role="status">
