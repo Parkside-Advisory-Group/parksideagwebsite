@@ -258,6 +258,13 @@ main:not(.atelier-home) .intake-form::before {
 
 .atelier-button,
 .btn,
+.atelier-text-link {
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+
 .atelier-text-link,
 .journal-entry {
   transition:
@@ -345,6 +352,499 @@ main:not(.atelier-home) .intake-form::before {
   .offer-ladder .card:hover,
   .btn:hover,
   .atelier-button:hover {
+    transform: none;
+  }
+}
+
+/* Pass 2. Paper ground, graphite bands, Instrument Serif, one pill, one radius. */
+
+body {
+  background: var(--paper);
+  color: var(--graphite);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.ledger-hero.atelier-hero {
+  background: var(--paper);
+  color: var(--graphite);
+}
+
+.ledger-hero h1 {
+  color: var(--graphite);
+  font-weight: 400;
+  font-size: clamp(46px, 12vw, 58px);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.ledger-hero .hero-description > p {
+  color: var(--graphite);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.ledger-caption {
+  color: var(--slate);
+}
+
+.ledger-sheet {
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.ledger-pip {
+  background: var(--burgundy);
+}
+
+.hero-actions .atelier-button,
+.atelier-button,
+.btn,
+main:not(.atelier-home) .btn,
+.atelier-header-cta {
+  border-radius: var(--radius-pill);
+  background: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 12px 22px;
+}
+
+.btn::before,
+.btn::after {
+  display: none;
+}
+
+.atelier-button {
+  justify-content: center;
+  gap: 0;
+  min-height: 48px;
+  padding: 12px 22px;
+}
+
+.atelier-button:hover,
+.btn:hover,
+.atelier-header-cta:hover {
+  background: var(--burgundy-dark);
+  border-color: var(--burgundy-dark);
+  color: var(--paper);
+  box-shadow: none;
+  transform: none;
+}
+
+.atelier-button:active,
+.btn:active,
+.atelier-header-cta:active {
+  transform: translateY(1px);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--graphite);
+  border-color: var(--graphite);
+}
+
+.btn.ghost:hover {
+  background: var(--graphite);
+  color: var(--paper);
+}
+
+.atelier-header,
+.atelier-header.on-home,
+.atelier-header.on-page,
+.atelier-header.is-scrolled,
+.atelier-header.menu-is-open,
+.atelier-header.on-home.menu-is-open,
+.atelier-header.on-page.menu-is-open {
+  background: var(--paper);
+  color: var(--graphite);
+}
+
+.atelier-header-inner {
+  border-bottom-color: var(--stone);
+}
+
+.atelier-brand > span:last-child {
+  font-weight: 400;
+}
+
+.atelier-mark {
+  border-bottom-color: var(--burgundy);
+}
+
+.atelier-header-cta {
+  min-width: 0;
+  padding: 10px 18px;
+  border: 0;
+}
+
+.atelier-header-cta:hover {
+  background: var(--burgundy-dark);
+}
+
+.atelier-menu-panel {
+  background: var(--graphite);
+  color: var(--paper);
+}
+
+.atelier-menu-panel > .atelier-label,
+.atelier-menu-number,
+.atelier-menu-panel > p {
+  color: var(--stone);
+}
+
+.atelier-menu-panel > a {
+  border-bottom-color: rgba(243, 241, 236, 0.18);
+}
+
+.page-hero {
+  background: var(--paper);
+  background-image: none;
+}
+
+main:not(.atelier-home) .page-title,
+main:not(.atelier-home) .section-title,
+.page-title,
+.section-title {
+  color: var(--graphite);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+main:not(.atelier-home) :is(.dark-band, .page-hero.dark-band) {
+  background: var(--graphite);
+  color: var(--paper);
+}
+
+main:not(.atelier-home) .dark-band .eyebrow,
+.atelier-menu-panel > .atelier-label {
+  color: var(--stone);
+}
+
+main:not(.atelier-home) .dark-band .btn:not(.ghost) {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--graphite);
+}
+
+main:not(.atelier-home) .dark-band .btn:not(.ghost):hover {
+  background: var(--stone);
+  border-color: var(--stone);
+  color: var(--graphite);
+}
+
+main:not(.atelier-home) .dark-band .btn.ghost {
+  background: transparent;
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+main:not(.atelier-home) .dark-band .btn.ghost:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--graphite);
+}
+
+.atelier-home h2 {
+  max-width: 16ch;
+  margin-bottom: 28px;
+  color: var(--graphite);
+  font-size: clamp(40px, 4.6vw, 56px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.price-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.price-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--stone);
+}
+
+.price-figure {
+  margin: 0;
+  color: var(--graphite);
+  font-family: var(--serif);
+  font-size: clamp(44px, 4vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.price-list h3 {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.price-list p,
+.price-list .atelier-text-link {
+  max-width: 28ch;
+}
+
+.home-photo,
+.services-photo {
+  margin: 0 var(--gutter) 8px;
+}
+
+.trade-photo {
+  margin: 0;
+}
+
+.trade-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.contractors-photo img {
+  border-radius: 0;
+}
+
+.card,
+.approach-step,
+main:not(.atelier-home) .intake-form,
+input,
+textarea,
+select {
+  border-radius: var(--radius);
+}
+
+.card {
+  border-color: var(--stone);
+}
+
+.card::before {
+  display: none;
+}
+
+.belief-grid .card::before,
+.offer-ladder .card::before,
+main:not(.atelier-home) .intake-form::before {
+  display: block;
+}
+
+.atelier-footer {
+  background: var(--graphite);
+  color: var(--paper);
+}
+
+.atelier-footer-top > p {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.atelier-footer-top .atelier-label,
+.atelier-footer-location,
+.atelier-footer-bottom {
+  color: var(--stone);
+  font-size: 14px;
+}
+
+.atelier-footer-top a,
+.atelier-footer-wordmark {
+  color: var(--paper);
+}
+
+.atelier-footer-bottom {
+  border-top-color: rgba(243, 241, 236, 0.2);
+  font-size: 14px;
+}
+
+.atelier-label,
+.eyebrow,
+.atelier-hero-topline .atelier-label,
+.workflow-detail > .atelier-label,
+.approach-step .atelier-label {
+  font-size: 12px;
+}
+
+.contractors-hero,
+.contractors-stalls,
+.contractors-path {
+  padding: clamp(72px, 9vw, 120px) var(--gutter);
+  background: var(--paper);
+}
+
+.contractors-hero {
+  padding-top: calc(var(--nav-height) + 48px);
+}
+
+.contractors-hero h1,
+.contractors-stalls h2,
+.contractors-path h2 {
+  max-width: 12ch;
+  margin: 0 0 18px;
+  color: var(--graphite);
+  font-family: var(--serif);
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.contractors-hero .lede,
+.contractors-stalls > p,
+.contractors-path > p {
+  max-width: 42ch;
+  color: var(--graphite);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.contractors-hero .btn,
+.contractors-path .btn {
+  margin-top: 28px;
+}
+
+.contractors-stalls {
+  background: var(--cream-deep);
+}
+
+.contractors-stalls ol,
+.contractors-path ol {
+  display: grid;
+  gap: 28px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contractors-stalls li,
+.contractors-path li {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.contractors-stalls li span,
+.contractors-path li span {
+  color: var(--burgundy);
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 0.9;
+}
+
+.contractors-stalls h3,
+.contractors-path h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.contractors-photo {
+  background: var(--graphite);
+}
+
+.workflow-options button {
+  color: var(--graphite);
+  border-color: var(--stone);
+}
+
+.workflow-options button.is-active {
+  color: var(--burgundy);
+}
+
+.card p,
+.card li,
+.offer-best-for,
+.notice,
+main:not(.atelier-home) .notice {
+  color: var(--graphite);
+}
+
+.card,
+.panel,
+.blueprint-card,
+.intake-form,
+.field-note-card,
+.reveal-on-scroll,
+.workflow-column,
+.use-case-column {
+  animation: none;
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+.dark-band :focus-visible,
+.atelier-footer :focus-visible,
+.atelier-menu-panel :focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (min-width: 901px) {
+  .ledger-hero.atelier-hero {
+    min-height: 100svh;
+    align-items: end;
+  }
+
+  .ledger-hero h1 {
+    font-size: clamp(64px, 5.6vw, 88px);
+  }
+}
+
+@media (max-width: 760px) {
+  .atelier-footer-top > p {
+    font-size: 32px;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .price-list,
+  .contractors-stalls ol,
+  .contractors-path ol {
+    grid-template-columns: 1fr;
+  }
+
+  .contractors-stalls li,
+  .contractors-path li {
+    grid-template-columns: 64px 1fr;
+  }
+}
+
+@media (min-width: 761px) {
+  .atelier-desktop-nav a,
+  .atelier-header-cta {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-button:active,
+  .btn:active,
+  .atelier-header-cta:active {
     transform: none;
   }
 }

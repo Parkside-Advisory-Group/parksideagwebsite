@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
 import { LineArrow } from "../../components/LineArrow";
+import { TradePhoto } from "../../components/TradePhoto";
 import { offers, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
@@ -35,7 +36,7 @@ export default function ServicesPage() {
   return (
     <main>
       <JsonLd data={structuredData} />
-      <section className="page-hero dark-band">
+      <section className="page-hero">
         <div className="container">
           <p className="eyebrow">Services</p>
           <h1 className="page-title">Three steps. Stop at any one.</h1>
@@ -86,6 +87,13 @@ export default function ServicesPage() {
             ))}
         </div>
       </section>
+      <TradePhoto
+        className="services-photo"
+        name="wrenches"
+        alt="Wrenches and pliers hanging in a shop rack."
+        width={1200}
+        height={800}
+      />
       <section className="section section-follow">
         <div className="container">
           <p className="lede">Scope and price in writing before you pay.</p>

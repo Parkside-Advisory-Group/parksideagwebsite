@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 const structuredData = createSitewideStructuredData(contactEmail);
 
-const serif = Newsreader({
+const serif = Instrument_Serif({
   subsets: ["latin"],
   style: ["normal", "italic"],
   weight: "400",
@@ -44,18 +44,10 @@ const serif = Newsreader({
   display: "swap",
 });
 
-const sans = Manrope({
+const sans = Geist({
   subsets: ["latin"],
   weight: "variable",
   variable: "--font-inter-tight",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  preload: false,
   display: "swap",
 });
 
@@ -65,7 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
+      className={`${serif.variable} ${sans.variable}`}
     >
       <body>
         <JsonLd data={structuredData} />

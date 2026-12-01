@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="atelier-footer">
       <div className="atelier-footer-top">
         <p>
-          Work that keeps moving.
+          Most work isn&apos;t lost. It stalls.
         </p>
         <div>
           <span className="atelier-label">Explore</span>
