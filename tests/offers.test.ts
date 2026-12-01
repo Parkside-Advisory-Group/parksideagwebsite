@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   heroHeadline,
+  intakeReplyWindow,
   offers,
   primaryCta,
   securityCheckDisclaimer
@@ -19,7 +20,8 @@ test("the offer ladder keeps the approved names, fees, and security disclaimer",
   );
   assert.equal(offers[0].feeLabel, "Free");
   assert.equal(offers[1].feeLabel, "$500");
-  assert.equal(offers[2].feeLabel, "From $1,500");
+  assert.equal(offers[2].feeLabel, "$1,500");
   assert.equal(offers[3].feeLabel, "Quoted after the Blueprint");
   assert.equal(securityCheckDisclaimer, disclaimer);
+  assert.equal(intakeReplyWindow, "Anthony replies within 2 business days.");
 });

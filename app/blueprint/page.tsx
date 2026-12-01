@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
-import { BLUEPRINT_FROM_USD, blueprintTerms, primaryCta } from "../../lib/content";
+import { BLUEPRINT_FEE_USD, blueprintTerms, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
   createPageBreadcrumbItems,
   createPageStructuredData,
   organizationId,
   referenceNode,
+  serviceAreaPlace,
   siteUrl
 } from "../../lib/structured-data";
 
-const blueprintFee = BLUEPRINT_FROM_USD.toLocaleString("en-US", {
+const blueprintFee = BLUEPRINT_FEE_USD.toLocaleString("en-US", {
   style: "currency",
   currency: "USD",
   maximumFractionDigits: 0
 });
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Blueprint from $1,500 for NWI firms",
-  description: `A Blueprint from ${blueprintFee} for one workflow, for firms in Northwest Indiana and Chicagoland. Build is quoted after. You keep the plan.`,
+  title: "Blueprint $1,500 for NWI firms",
+  description: `A ${blueprintFee} Blueprint for one workflow, for firms in Northwest Indiana and Chicagoland. Build is quoted after. You keep the plan.`,
   path: "/blueprint"
 });
 
@@ -30,21 +31,13 @@ const blueprintService = {
   description: "A plan for one workflow, with an owner on every step.",
   provider: { "@id": organizationId },
   serviceType: "Blueprint",
-  areaServed: [
-    { "@type": "Country", name: "United States" },
-    { "@type": "State", name: "Indiana" },
-    { "@type": "AdministrativeArea", name: "Northwest Indiana" },
-    { "@type": "AdministrativeArea", name: "Greater Chicagoland" }
-  ],
+  areaServed: serviceAreaPlace(),
   url: `${siteUrl}/blueprint`,
   offers: {
     "@type": "Offer",
-    priceSpecification: {
-      "@type": "PriceSpecification",
-      minPrice: BLUEPRINT_FROM_USD,
-      priceCurrency: "USD"
-    },
-    description: `Blueprint from ${blueprintFee}.`
+    price: BLUEPRINT_FEE_USD,
+    priceCurrency: "USD",
+    description: `Blueprint, ${blueprintFee}.`
   }
 };
 
@@ -68,7 +61,7 @@ export default function BlueprintPage() {
         <div className="container">
           <p className="eyebrow light">Blueprint</p>
           <h1 className="page-title">A plan for one workflow.</h1>
-          <p className="lede">Blueprint from {blueprintFee}. Build is quoted after.</p>
+          <p className="lede">Blueprint {blueprintFee}. Build is quoted after.</p>
           <p>{blueprintTerms}</p>
           <p className="lede">You keep the plan, whether we build it or not.</p>
           <div className="button-row">

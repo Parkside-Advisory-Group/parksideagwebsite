@@ -4,13 +4,13 @@ Primary site: https://parksideag.com
 
 Most work isn't lost. It stalls.
 
-Parkside helps owner-led firms of 5–75 people put an owner on work that stalls.
+Parkside helps owner-led firms of 5–75 people put an owner on work that stalls. Based in Crown Point, Indiana. Serving Northwest Indiana and Chicagoland.
 
 ## Offers
 
 - Snapshot, free: https://parksideag.com/intake
 - Security Check, $500: https://parksideag.com/security-check
-- Blueprint, from $1,500: https://parksideag.com/blueprint
+- Blueprint, $1,500: https://parksideag.com/blueprint
 - Build, quoted after the Blueprint: https://parksideag.com/services
 
 The AI-Ready Security Check is a practical operations and risk review. It is not a penetration test, audit, or certification. It is not legal, compliance, or insurance advice, and it does not guarantee against a breach. The client's IT provider or a qualified security firm should carry out any IT changes.

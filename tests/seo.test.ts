@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import sitemap from "../app/sitemap";
@@ -96,13 +96,68 @@ test("article graph joins the visible author, page and complete breadcrumb witho
   }
 });
 
-test("service schema uses Service and Audience types and only supported service-area facts", () => {
+test("the business is based in Crown Point, with a fixed Blueprint price and no profile links", () => {
   const graph = createSitewideStructuredData("info@parksideag.com")["@graph"];
-  const service = nodeOfType(graph, "Service");
+  const service = nodeOfType(graph, "ProfessionalService");
+  const serialized = JSON.stringify(graph);
   assert.deepEqual(service.provider, { "@id": organizationId });
-  assert.equal(JSON.stringify(graph).includes("Crown Point"), false);
+  assert.deepEqual(service.address, {
+    "@type": "PostalAddress",
+    addressLocality: "Crown Point",
+    addressRegion: "IN",
+    addressCountry: "US",
+  });
+  assert.equal(serialized.includes("streetAddress"), false);
+  assert.equal(serialized.includes("sameAs"), false);
+  assert.equal(serialized.includes("minPrice"), false);
+  assert.equal(/from \$1,500/i.test(serialized), false);
+  assert.match(serialized, /Northwest Indiana and Chicagoland/);
+  assert.match(serialized, /"price":1500/);
   for (const offer of offers) {
     const node = createOfferServiceNode(offer, "/services") as JsonObject;
     assert.deepEqual(node.audience, { "@type": "Audience", audienceType: offer.bestFor });
+    assert.match(JSON.stringify(node.areaServed), /Northwest Indiana and Chicagoland/);
+  }
+});
+
+test("About and the footer name Crown Point and carry no profile link or years figure", () => {
+  const about = readFileSync(join(process.cwd(), "app/about/page.tsx"), "utf8");
+  const footer = readFileSync(join(process.cwd(), "components/Footer.tsx"), "utf8");
+  assert.match(about, /Based in Crown Point, Indiana/);
+  assert.match(footer, /Crown Point, Indiana/);
+  assert.equal(/linkedin/i.test(about + footer), false);
+  assert.equal(/\d+\+?\s*years/i.test(about), false);
+});
+
+test("privacy page is final and names Vercel, Supabase, and Resend", () => {
+  const source = readFileSync(join(process.cwd(), "app/privacy/page.tsx"), "utf8");
+  assert.equal(/draft/i.test(source), false);
+  assert.match(source, /The site runs on Vercel/);
+  assert.match(source, /stored in Supabase/);
+  assert.match(source, /through Resend/);
+  assert.match(source, /We keep intake records for 24 months, then delete them/);
+  assert.match(source, /within 30 days/);
+  assert.match(source, /title: "Privacy"/);
+  const description = source.match(/const description =\n  "([^"]+)";/);
+  assert.ok(description);
+  assert.equal(description[1].toLowerCase().includes("draft"), false);
+  assert.ok(description[1].length >= 120 && description[1].length <= 155, String(description[1].length));
+});
+
+test("use case and field note titles are sentence case, within 60 characters, and name the place", () => {
+  const useTitle = "Use cases for NWI and Chicagoland firms | Parkside";
+  const noteTitle = "Field notes on follow-up and handoffs | Parkside";
+  assert.ok(useTitle.length <= 60);
+  assert.ok(noteTitle.length <= 60);
+  assert.equal(useTitle, useTitle.charAt(0).toUpperCase() + useTitle.slice(1));
+  const useCases = readFileSync(join(process.cwd(), "app/use-cases/page.tsx"), "utf8");
+  const notes = readFileSync(join(process.cwd(), "app/field-notes/page.tsx"), "utf8");
+  assert.match(useCases, /title: "Use cases for NWI and Chicagoland firms"/);
+  assert.match(notes, /title: "Field notes on follow-up and handoffs"/);
+  for (const source of [useCases, notes]) {
+    const description = source.match(/const description =\n  "([^"]+)";/);
+    assert.ok(description);
+    assert.ok(description[1].length >= 120 && description[1].length <= 155, description[1]);
+    assert.match(description[1], /Northwest Indiana and Chicagoland/);
   }
 });

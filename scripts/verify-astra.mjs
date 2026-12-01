@@ -378,6 +378,10 @@ await check("Intake success shows no lead score", async () => {
   await page.getByRole("button", { name: "Send to Anthony" }).click();
   await page.getByText("Got it. Anthony will reply by email").waitFor();
   assert.equal((await page.locator("main").innerText()).includes("Lead score"), false);
+  assert.equal(await page.getByRole("heading", { name: "Book a free Snapshot." }).count(), 0);
+  assert.equal(await page.getByRole("heading", { name: "Sent." }).count(), 1);
+  assert.equal((await page.locator("main").innerText()).includes("What happens next"), false);
+  assert.match(await page.locator("main").innerText(), /Anthony replies within 2 business days/);
   await page.unroute("**/api/intake");
 });
 await check("Security Check page states the fee and the disclaimer", async () => {

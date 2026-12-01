@@ -248,7 +248,7 @@ test("POST /api/intake rejects an @ as the email", async () => {
   assert.ok(payload.errors.includes("A valid email is required."));
 });
 
-test("POST /api/intake strips CRLF from the business name before email", async () => {
+test("POST /api/intake replaces CRLF in the business name with a space", async () => {
   const originalFetch = globalThis.fetch;
   const calls: Array<{ url: string; body: string }> = [];
   const previous = {
@@ -279,7 +279,7 @@ test("POST /api/intake strips CRLF from the business name before email", async (
     assert.ok(emailed);
     const email = JSON.parse(emailed.body) as { subject: string };
     assert.equal(email.subject.includes("\r") || email.subject.includes("\n"), false);
-    assert.equal(email.subject, "[Snapshot] New request: Prospect CoBcc: evil@example.com");
+    assert.equal(email.subject, "[Snapshot] New request: Prospect Co Bcc: evil@example.com");
   } finally {
     globalThis.fetch = originalFetch;
     restoreEnv(previous);

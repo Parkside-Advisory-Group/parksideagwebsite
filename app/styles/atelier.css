@@ -189,7 +189,7 @@ body {
   margin-left: 6vw;
 }
 .atelier-desktop-nav a {
-  font-size: 11px;
+  font-size: 12px;
   position: relative;
   padding: 16px 0;
 }
@@ -217,7 +217,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  font-size: 11px;
+  font-size: 12px;
   border-radius: 2px;
   transition: background 0.25s;
 }
@@ -1071,7 +1071,7 @@ body {
   color: var(--ink-soft);
 }
 .atelier-footer-top a {
-  font-size: 10px;
+  font-size: 12px;
 }
 .atelier-footer-top a:hover {
   text-decoration: underline;
@@ -1214,7 +1214,7 @@ body {
     padding: 12px 0 12px 12px;
     align-items: center;
     gap: 14px;
-    font-size: 11px;
+    font-size: 12px;
     cursor: pointer;
   }
   .atelier-menu-toggle i {
@@ -1257,7 +1257,7 @@ body {
   }
   .atelier-menu-panel > p {
     margin-top: 34px;
-    font-size: 11px;
+    font-size: 12px;
     color: #f6f1e8ac;
   }
   .on-page.menu-is-open {
@@ -1579,7 +1579,7 @@ body {
     grid-column: 1/-1;
   }
   .atelier-footer-top a {
-    font-size: 11px;
+    font-size: 12px;
   }
   .atelier-footer-top .atelier-label {
     font-size: 7px;

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
-import { LineArrow } from "../../components/LineArrow";
 import { BookingLink } from "../../components/BookingLink";
 import { goodFit, notYet } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
@@ -21,14 +20,11 @@ export const metadata: Metadata = createRouteMetadata({
   path: "/about"
 });
 
-const profileUrl = "https://www.linkedin.com/in/anthonymora1/";
-
 const anthonyMoraPerson = createPersonNode({
   id: `${siteUrl}/about#anthony-mora`,
   name: "Anthony Mora",
   jobTitle: "Founder",
   url: `${siteUrl}/about`,
-  sameAs: [profileUrl],
   knowsAbout: ["Workflow automation", "Project controls", "Reporting", "Follow-up"]
 });
 
@@ -61,7 +57,7 @@ export default function AboutPage() {
               Parkside is a young firm. The examples here are illustrations and are labeled that way. Early clients work
               with me directly.
             </p>
-            <p>Northwest Indiana, Chicagoland, and remote.</p>
+            <p>Based in Crown Point, Indiana. Northwest Indiana, Chicagoland, and remote.</p>
             <div className="button-row">
               <Link className="btn" href="/intake">
                 Talk to Anthony
@@ -90,13 +86,6 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <a className="btn ghost" href={profileUrl} rel="noreferrer" target="_blank">
-            LinkedIn <span aria-hidden="true"><LineArrow /></span>
-          </a>
         </div>
       </section>
     </main>

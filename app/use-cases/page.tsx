@@ -11,9 +11,12 @@ import {
   siteUrl
 } from "../../lib/structured-data";
 
+const description =
+  "Six places work stalls for firms in Northwest Indiana and Chicagoland: intake, follow-up, reporting, handoffs, and who owns the next step.";
+
 export const metadata: Metadata = createRouteMetadata({
-  title: "Use Cases",
-  description: "Repeated work with an owner. Intake, follow-up, reporting, and handoffs.",
+  title: "Use cases for NWI and Chicagoland firms",
+  description,
   path: "/use-cases"
 });
 
@@ -21,8 +24,8 @@ const useCaseList = createUseCaseItemList(useCases);
 const structuredData = createPageStructuredData({
   id: `${siteUrl}/use-cases#webpage`,
   path: "/use-cases",
-  name: "Parkside Advisory Group Use Cases",
-  description: "Repeated work with an owner.",
+  name: "Use cases for NWI and Chicagoland firms",
+  description,
   breadcrumbItems: createPageBreadcrumbItems("Use Cases", "/use-cases"),
   mainEntity: referenceNode(`${siteUrl}/use-cases#use-case-list`),
   extraNodes: [useCaseList]

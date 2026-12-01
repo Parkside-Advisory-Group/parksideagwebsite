@@ -38,7 +38,10 @@ export const contactEmail = "info@parksideag.com";
 export const heroHeadline = "Most work isn't lost. It stalls.";
 
 export const SECURITY_CHECK_FEE_USD = 500;
-export const BLUEPRINT_FROM_USD = 1500;
+export const BLUEPRINT_FEE_USD = 1500;
+
+/** Shown beside the intake submit button and again after a request is sent. */
+export const intakeReplyWindow = "Anthony replies within 2 business days.";
 
 export const securityCheckDisclaimer =
   "The AI-Ready Security Check is a practical operations and risk review. It is not a penetration test, audit, or certification. It is not legal, compliance, or insurance advice, and it does not guarantee against a breach. The client's IT provider or a qualified security firm should carry out any IT changes.";
@@ -82,7 +85,7 @@ export const offers: Offer[] = [
   {
     id: "blueprint",
     name: "Blueprint",
-    feeLabel: "From $1,500",
+    feeLabel: "$1,500",
     href: "/blueprint",
     summary: "A written plan for one workflow: who owns each step, what to build, where a person decides.",
     bestFor: "When you're ready to pick what to build.",

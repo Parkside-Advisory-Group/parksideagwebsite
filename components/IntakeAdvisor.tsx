@@ -4,12 +4,20 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { BookingLink } from "./BookingLink";
-import { contactEmail } from "../lib/content";
+import { contactEmail, intakeReplyWindow } from "../lib/content";
 import { STRONG_STARTING_SCORE, frequencyPhrase, readEstimatorContext } from "../lib/opportunity/estimator";
 import { intakeReceivedMessages, readIntakeInterest } from "../lib/schemas/intake.schema";
 
 interface IntakeQuery {
   [key: string]: string | string[] | undefined;
+}
+
+export interface IntakeIntro {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  next: readonly string[];
+  disclaimer?: string;
 }
 
 interface IntakeFormState {
@@ -62,7 +70,7 @@ function querySource(query: IntakeQuery): { get(name: string): string | null } {
   };
 }
 
-export function IntakeAdvisor({ query }: { query: IntakeQuery }) {
+export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: IntakeIntro }) {
   const interest = readIntakeInterest(query.interest);
   const estimatorContext = useMemo(() => readEstimatorContext(querySource(query)), [query]);
   const [formState, setFormState] = useState<IntakeFormState>(() => ({
@@ -134,22 +142,39 @@ export function IntakeAdvisor({ query }: { query: IntakeQuery }) {
     }
   }
 
-  if (phase === "received") {
-    return (
-      <div className="intake-form" role="status">
-        <h2>Sent.</h2>
-        <p>{status}</p>
-        <Link className="atelier-text-link" href="/">
-          Back to home
-        </Link>
-        {estimatorContext && estimatorContext.result.score >= STRONG_STARTING_SCORE ? (
-          <BookingLink className="btn ghost" />
-        ) : null}
-      </div>
-    );
-  }
+  const sent = phase === "received";
 
   return (
+    <div className={sent ? "container intake-shell is-sent" : "container intake-shell"}>
+      {sent ? null : (
+        <div>
+          <p className="eyebrow">{intro.eyebrow}</p>
+          <h1 className="page-title">{intro.title}</h1>
+          <p className="lede">{intro.lede}</p>
+          {intro.disclaimer ? <p className="security-disclaimer">{intro.disclaimer}</p> : null}
+          <div className="intake-proof-panel" aria-label="What happens after submitting the intake">
+            <p className="eyebrow">What happens next</p>
+            <ul>
+              {intro.next.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+      {sent ? (
+        <div className="intake-form" role="status">
+          <h2>Sent.</h2>
+          <p>{status}</p>
+          <p>{intakeReplyWindow}</p>
+          <Link className="atelier-text-link" href="/">
+            Back to home
+          </Link>
+          {estimatorContext && estimatorContext.result.score >= STRONG_STARTING_SCORE ? (
+            <BookingLink className="btn ghost" />
+          ) : null}
+        </div>
+      ) : (
     <form className="intake-form" onSubmit={submitIntake} aria-label="Parkside Intake Advisor">
       <div className="notice">Do not submit passwords or access details.</div>
 
@@ -295,6 +320,7 @@ export function IntakeAdvisor({ query }: { query: IntakeQuery }) {
         <span>I give Parkside permission to follow up about this workflow.</span>
       </label>
 
+      <p>{intakeReplyWindow}</p>
       <button className="btn intake-submit" type="submit" disabled={phase === "sending"}>
         {phase === "sending" ? "Sending…" : "Send to Anthony"}
       </button>
@@ -304,6 +330,8 @@ export function IntakeAdvisor({ query }: { query: IntakeQuery }) {
         </p>
       ) : null}
     </form>
+      )}
+    </div>
   );
 }
 

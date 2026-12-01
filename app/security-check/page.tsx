@@ -15,6 +15,7 @@ import {
   createPageStructuredData,
   organizationId,
   referenceNode,
+  serviceAreaPlace,
   siteUrl
 } from "../../lib/structured-data";
 
@@ -39,12 +40,7 @@ const service = {
   disambiguatingDescription: securityCheckDisclaimer,
   provider: { "@id": organizationId },
   serviceType: "AI-Ready Security Check",
-  areaServed: [
-    { "@type": "Country", name: "United States" },
-    { "@type": "State", name: "Indiana" },
-    { "@type": "AdministrativeArea", name: "Northwest Indiana" },
-    { "@type": "AdministrativeArea", name: "Greater Chicagoland" }
-  ],
+  areaServed: serviceAreaPlace(),
   url: `${siteUrl}/security-check`,
   offers: {
     "@type": "Offer",

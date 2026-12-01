@@ -115,10 +115,13 @@ function readString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-/** Removes control characters. Long answers may keep line breaks. */
+/**
+ * Removes control characters. Short fields collapse each run to one space.
+ * Long answers may keep line breaks.
+ */
 export function stripControlCharacters(value: string, keepNewlines = false): string {
-  const pattern = keepNewlines ? /[\u0000-\u0009\u000B-\u001F\u007F]/g : /[\u0000-\u001F\u007F]/g;
-  return value.replace(pattern, "");
+  if (keepNewlines) return value.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "");
+  return value.replace(/[\u0000-\u001F\u007F]+/g, " ").trim();
 }
 
 /**

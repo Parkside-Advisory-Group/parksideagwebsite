@@ -40,7 +40,7 @@ export default function ServicesPage() {
           <p className="eyebrow">Services</p>
           <h1 className="page-title">Three steps. Stop at any one.</h1>
           <p className="lede">
-            Snapshot is free. Blueprint from $1,500. Build is quoted after. The Security Check is its own door.
+            Snapshot is free. Blueprint $1,500. Build is quoted after. The Security Check is its own door.
           </p>
         </div>
       </section>

@@ -29,11 +29,8 @@ export function Footer() {
           <a className="footer-mail" href={`mailto:${contactEmail}`}>
             {contactEmail} <span aria-hidden="true"><LineArrow /></span>
           </a>
-          <a href="https://www.linkedin.com/in/anthonymora1/" rel="noreferrer" target="_blank">
-            LinkedIn <span aria-hidden="true"><LineArrow /></span>
-          </a>
           <span className="atelier-footer-location">
-            Northwest Indiana and Chicagoland. Remote when it fits.
+            Crown Point, Indiana. Serving Northwest Indiana and Chicagoland. Remote when it fits.
           </span>
         </div>
       </div>

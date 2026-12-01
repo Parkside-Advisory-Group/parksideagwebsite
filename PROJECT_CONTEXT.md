@@ -6,7 +6,7 @@ The goal is to create a launchable conversion site and intake flow for the basel
 
 1. Snapshot (free)
 2. Security Check ($500)
-3. Blueprint (from $1,500)
+3. Blueprint ($1,500)
 4. Build (quoted after the Blueprint)
 
 Brand source files are located in `/source-docs`.

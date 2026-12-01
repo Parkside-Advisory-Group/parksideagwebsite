@@ -5,10 +5,12 @@ import { publishedFieldNotes } from "../../lib/field-notes";
 import { createRouteMetadata } from "../../lib/metadata";
 import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
 
+const description =
+  "Notes on follow-up, estimates, and handoffs for firms in Northwest Indiana and Chicagoland, and where that work still stalls.";
+
 export const metadata: Metadata = createRouteMetadata({
-  title: "Field Notes",
-  description:
-    "Notes on follow-up, handoffs, and where AI belongs.",
+  title: "Field notes on follow-up and handoffs",
+  description,
   path: "/field-notes"
 });
 
@@ -16,8 +18,8 @@ const notes = publishedFieldNotes();
 const structuredData = createPageStructuredData({
   id: `${siteUrl}/field-notes#webpage`,
   path: "/field-notes",
-  name: "Field notes",
-  description: "Notes on follow-up, handoffs, and where AI belongs.",
+  name: "Field notes on follow-up and handoffs",
+  description,
   breadcrumbItems: createPageBreadcrumbItems("Field notes", "/field-notes"),
 });
 

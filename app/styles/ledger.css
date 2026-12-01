@@ -344,7 +344,7 @@
 
 .atelier-footer-top .atelier-label,
 .atelier-footer-bottom {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .atelier-desktop-nav a,
@@ -439,6 +439,10 @@
   .intake-shell > .intake-form {
     order: -1;
   }
+}
+
+.intake-shell.is-sent {
+  grid-template-columns: minmax(0, 720px);
 }
 
 .meta,

@@ -124,7 +124,7 @@ export function CompactReadiness() {
             {early ? (
               <>
                 <Link className="btn" href={buildEstimatorHref(state)}>
-                  Answer four more
+                  Get the full estimate (4 more questions)
                 </Link>
                 <Link className="btn ghost" href={buildIntakeHref(state)}>
                   {primaryCta}
@@ -136,7 +136,7 @@ export function CompactReadiness() {
                   {result.nextStep}
                 </Link>
                 <Link className="btn ghost" href={buildEstimatorHref(state)}>
-                  Answer four more
+                  Get the full estimate (4 more questions)
                 </Link>
               </>
             )}

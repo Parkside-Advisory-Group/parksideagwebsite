@@ -52,7 +52,7 @@ const steps = [
   {
     number: "02",
     title: "Plan the work.",
-    body: "Blueprint from $1,500.",
+    body: "Blueprint $1,500.",
     detail: "BLUEPRINT",
     link: "/blueprint",
     cta: "See the Blueprint",

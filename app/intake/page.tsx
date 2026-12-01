@@ -54,7 +54,7 @@ const introductions = {
   blueprint: {
     eyebrow: "Blueprint",
     title: "Request the Blueprint.",
-    lede: "Blueprint from $1,500. Build is quoted after.",
+    lede: "Blueprint $1,500. Build is quoted after.",
     next: ["About 30 days. Two sessions.", "You get a written plan for one workflow.", "You keep the plan, whether we build it or not."]
   }
 } as const;
@@ -73,23 +73,7 @@ export default async function IntakePage({
     <main>
       <JsonLd data={structuredData} />
       <section className="page-hero">
-        <div className="container intake-shell">
-          <div>
-            <p className="eyebrow">{intro.eyebrow}</p>
-            <h1 className="page-title">{intro.title}</h1>
-            <p className="lede">{intro.lede}</p>
-            {"disclaimer" in intro ? <p className="security-disclaimer">{intro.disclaimer}</p> : null}
-            <div className="intake-proof-panel" aria-label="What happens after submitting the intake">
-              <p className="eyebrow">What happens next</p>
-              <ul>
-                {intro.next.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <IntakeAdvisor query={query} />
-        </div>
+        <IntakeAdvisor query={query} intro={intro} />
       </section>
     </main>
   );
