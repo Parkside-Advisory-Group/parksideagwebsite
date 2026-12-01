@@ -138,24 +138,25 @@ await check(
     });
     for (const label of [
       "76+",
-      "Lead intake or missed calls",
+      "Missed calls",
       "Several times a day",
-      "One clear owner",
-      "Yes, recent examples are available",
-      "Revenue, response time, or customer trust",
+      "One person",
+      "A recent example",
+      "Lost work or slow replies",
       "This quarter",
     ])
       await page.getByRole("radio", { name: label, exact: true }).check();
     for (const label of ["Email", "Spreadsheets", "CRM"])
       await page.getByRole("checkbox", { name: label, exact: true }).check();
-    await page.getByRole("button", { name: /See the recommendation/ }).click();
-    assert.equal(
-      await page.locator(".estimator-score > span").innerText(),
-      "23",
+    await page.getByRole("button", { name: /See the next step/ }).click();
+    assert.equal(await page.locator(".estimator-score").count(), 0);
+    assert.match(
+      await page.locator(".estimator-result").innerText(),
+      /This work can move/,
     );
     assert.match(
       await page.locator(".estimator-result").innerText(),
-      /Strong starting point/,
+      /Book a free Snapshot/,
     );
   },
 );

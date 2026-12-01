@@ -15,13 +15,19 @@ export interface EstimatorOption {
   score: number;
 }
 
+export interface EstimatorTakeaways {
+  working: string;
+  leak: string;
+  next: string;
+}
+
 export interface EstimatorResult {
   score: number;
-  band: string;
+  band: "ready" | "close" | "early";
   headline: string;
   recommendation: string;
   nextStep: string;
-  signals: string[];
+  takeaways: EstimatorTakeaways;
 }
 
 export const STRONG_STARTING_SCORE = 18;
@@ -47,45 +53,45 @@ export const teamSizeOptions: EstimatorOption[] = [
 ];
 
 export const workflowOptions: EstimatorOption[] = [
-  { label: "Lead intake or missed calls", value: "lead-intake", score: 3 },
-  { label: "Estimate or proposal follow-up", value: "estimate-follow-up", score: 3 },
+  { label: "Missed calls", value: "lead-intake", score: 3 },
+  { label: "Estimate follow-up", value: "estimate-follow-up", score: 3 },
   { label: "Customer updates", value: "customer-updates", score: 2 },
-  { label: "Manual reporting", value: "manual-reporting", score: 2 },
-  { label: "Internal handoffs", value: "internal-handoffs", score: 2 },
-  { label: "Broad AI adoption / not sure yet", value: "broad-ai", score: 0 },
+  { label: "Reports", value: "manual-reporting", score: 2 },
+  { label: "Handoffs", value: "internal-handoffs", score: 2 },
+  { label: "Not sure yet", value: "broad-ai", score: 0 },
 ];
 
 export const frequencyOptions: EstimatorOption[] = [
   { label: "Several times a day", value: "daily-multiple", score: 3 },
   { label: "Daily", value: "daily", score: 3 },
   { label: "Weekly", value: "weekly", score: 2 },
-  { label: "Monthly or occasional", value: "occasional", score: 0 },
+  { label: "Now and then", value: "occasional", score: 0 },
 ];
 
-export const toolOptions = ["Email", "Spreadsheets", "CRM", "Calendar", "Phone/text", "Project or task tool"];
+export const toolOptions = ["Email", "Spreadsheets", "CRM", "Calendar", "Phone or text", "A task list"];
 
 export const ownershipOptions: EstimatorOption[] = [
-  { label: "One clear owner", value: "clear-owner", score: 3 },
-  { label: "Shared ownership", value: "shared-owner", score: 1 },
-  { label: "No clear owner", value: "no-owner", score: 0 },
+  { label: "One person", value: "clear-owner", score: 3 },
+  { label: "A few people", value: "shared-owner", score: 1 },
+  { label: "No one", value: "no-owner", score: 0 },
 ];
 
 export const examplesOptions: EstimatorOption[] = [
-  { label: "Yes, recent examples are available", value: "examples-ready", score: 3 },
-  { label: "Some examples, but scattered", value: "examples-scattered", score: 1 },
+  { label: "A recent example", value: "examples-ready", score: 3 },
+  { label: "Scattered examples", value: "examples-scattered", score: 1 },
   { label: "Not yet", value: "no-examples", score: 0 },
 ];
 
 export const impactOptions: EstimatorOption[] = [
-  { label: "Revenue, response time, or customer trust", value: "high-impact", score: 3 },
-  { label: "Management visibility or team capacity", value: "medium-impact", score: 2 },
+  { label: "Lost work or slow replies", value: "high-impact", score: 3 },
+  { label: "Harder to see the work", value: "medium-impact", score: 2 },
   { label: "Mostly convenience", value: "low-impact", score: 0 },
 ];
 
 export const urgencyOptions: EstimatorOption[] = [
   { label: "This quarter", value: "this-quarter", score: 2 },
-  { label: "Soon, but not urgent", value: "soon", score: 1 },
-  { label: "Exploring", value: "exploring", score: 0 },
+  { label: "Soon", value: "soon", score: 1 },
+  { label: "Just looking", value: "exploring", score: 0 },
 ];
 
 type ParamSource = { get(name: string): string | null };
@@ -103,6 +109,48 @@ function pickOption(params: ParamSource, key: string, options: EstimatorOption[]
   return options.some((option) => option.value === value) ? value : "";
 }
 
+/** Three lines for the owner: what is working, where time leaks, and the one next step. */
+export function estimatorTakeaways(state: EstimatorState): EstimatorTakeaways {
+  const namedWork = state.workflowType !== "" && state.workflowType !== "broad-ai";
+  const repeats = state.frequency !== "" && state.frequency !== "occasional";
+
+  const working = state.ownership === "clear-owner"
+    ? "Someone owns the next step."
+    : repeats
+      ? "The work repeats."
+      : namedWork
+        ? "You named the work."
+        : state.tools.length > 0
+          ? "The work already has a home."
+          : "You can see the stall.";
+
+  const leak = state.ownership === "no-owner"
+    ? "The next step has no owner."
+    : state.ownership === "shared-owner"
+      ? "More than one person owns it."
+      : state.workflowType === "broad-ai"
+        ? "No single workflow is named."
+        : state.frequency === "occasional"
+          ? "It does not repeat often."
+          : state.examples === "no-examples"
+            ? "There is no recent example."
+            : state.examples === "examples-scattered"
+              ? "The examples are hard to find."
+              : state.impact === "low-impact"
+                ? "The cost is still small."
+                : "Time leaks between steps.";
+
+  const next = state.ownership === "no-owner" || state.ownership === "shared-owner"
+    ? "Name one person."
+    : !namedWork
+      ? "Pick one workflow."
+      : state.examples === "no-examples"
+        ? "Pull one recent example."
+        : "Bring one recent job.";
+
+  return { working, leak, next };
+}
+
 /** Scores a workflow the same way on the homepage check and the full estimator. */
 export function calculateEstimatorResult(state: EstimatorState): EstimatorResult {
   const score =
@@ -115,51 +163,38 @@ export function calculateEstimatorResult(state: EstimatorState): EstimatorResult
     getScore(impactOptions, state.impact) +
     getScore(urgencyOptions, state.urgency);
 
-  const signals = [
-    state.workflowType === "broad-ai"
-      ? "The request is still broad; Parkside will need to narrow it to one workflow."
-      : "There is a named workflow to inspect.",
-    state.frequency === "occasional"
-      ? "Low repeat volume may reduce the case for automation."
-      : "The work repeats often enough to study.",
-    state.ownership === "no-owner"
-      ? "Ownership needs to be clarified before implementation."
-      : "There is at least some owner path to validate.",
-    state.examples === "no-examples"
-      ? "Examples should be gathered before a deeper Blueprint."
-      : "Real examples can anchor the review.",
-    state.tools.length > 0 ? `Current tools named: ${state.tools.join(", ")}.` : "Current tools still need to be named.",
-  ];
+  const takeaways = estimatorTakeaways(state);
+  const nextStep = "Book a free Snapshot";
 
   if (score >= STRONG_STARTING_SCORE) {
     return {
       score,
-      band: "Strong starting point",
-      headline: "Ready for a Snapshot.",
-      recommendation: "The work repeats, and someone can own the next step.",
-      nextStep: "Book a free Snapshot",
-      signals,
+      band: "ready",
+      headline: "This work can move.",
+      recommendation: "It repeats, and the next step is clear enough to look at.",
+      nextStep,
+      takeaways,
     };
   }
 
   if (score >= PROMISING_SCORE) {
     return {
       score,
-      band: "Promising but needs focus",
-      headline: "Promising. Narrow it first.",
-      recommendation: "Name the owner and the workflow before you build.",
-      nextStep: "Book a free Snapshot",
-      signals,
+      band: "close",
+      headline: "One thing is loose.",
+      recommendation: "The work is real. The next step is not.",
+      nextStep,
+      takeaways,
     };
   }
 
   return {
     score,
-    band: "Prepare before automating",
-    headline: "Not ready to automate.",
-    recommendation: "Pick one repeated workflow and a named owner.",
-    nextStep: "Book a free Snapshot",
-    signals,
+    band: "early",
+    headline: "Start smaller.",
+    recommendation: "Pick one workflow that repeats.",
+    nextStep,
+    takeaways,
   };
 }
 
@@ -241,18 +276,11 @@ export function readEstimatorContext(params: ParamSource): EstimatorContext | nu
   if (!estimatorStateHasAnswers(state)) return null;
   const result = calculateEstimatorResult(state);
   const workflowLabel = optionLabel(workflowOptions, state.workflowType) || "One workflow";
-  const parts = [
-    workflowLabel,
-    optionLabel(frequencyOptions, state.frequency),
-    optionLabel(ownershipOptions, state.ownership),
-    optionLabel(impactOptions, state.impact),
-    state.tools.length > 0 ? `Tools: ${state.tools.join(", ")}` : "",
-  ].filter(Boolean);
 
   return {
     state,
     result,
     workflowLabel,
-    summary: `${result.band} (${result.score} of ${ESTIMATOR_MAX_SCORE}). ${parts.join(" · ")}`,
+    summary: [workflowLabel, result.headline].filter(Boolean).join(". "),
   };
 }

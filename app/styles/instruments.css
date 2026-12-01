@@ -629,6 +629,20 @@
   text-transform: uppercase;
 }
 
+.readiness-takeaways {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.readiness-takeaways li {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
 .readiness-result h3 {
   font-family: var(--serif);
   font-size: clamp(32px, 4vw, 46px);

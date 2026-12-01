@@ -112,23 +112,23 @@ export function OpportunityEstimator() {
             Some answers are filled in. Finish the rest.
           </p>
         ) : null}
-        <EstimatorSection eyebrow="Business shape" title="How much repeated work is there?">
+        <EstimatorSection eyebrow="01" title="The work">
           <RadioGroup
-            label="Team size"
+            label="How many people?"
             name="team-size"
             options={teamSizeOptions}
             value={state.teamSize}
             onChange={(value) => updateField("teamSize", value)}
           />
           <RadioGroup
-            label="Workflow to inspect first"
+            label="Where does it stall?"
             name="workflow-type"
             options={workflowOptions}
             value={state.workflowType}
             onChange={(value) => updateField("workflowType", value)}
           />
           <RadioGroup
-            label="How often does this happen?"
+            label="How often?"
             name="frequency"
             options={frequencyOptions}
             value={state.frequency}
@@ -136,9 +136,9 @@ export function OpportunityEstimator() {
           />
         </EstimatorSection>
 
-        <EstimatorSection eyebrow="Readiness" title="Can the workflow be mapped?">
+        <EstimatorSection eyebrow="02" title="The owner">
           <fieldset className="estimator-fieldset">
-            <legend>Current tools involved</legend>
+            <legend>Where does the work live?</legend>
             <div className="option-grid checkbox-grid">
               {toolOptions.map((tool) => (
                 <label className="option-card" key={tool}>
@@ -149,14 +149,14 @@ export function OpportunityEstimator() {
             </div>
           </fieldset>
           <RadioGroup
-            label="Who owns the process today?"
+            label="Who owns the next step?"
             name="ownership"
             options={ownershipOptions}
             value={state.ownership}
             onChange={(value) => updateField("ownership", value)}
           />
           <RadioGroup
-            label="Can you provide recent examples?"
+            label="Do you have a recent example?"
             name="examples"
             options={examplesOptions}
             value={state.examples}
@@ -164,16 +164,16 @@ export function OpportunityEstimator() {
           />
         </EstimatorSection>
 
-        <EstimatorSection eyebrow="Business case" title="Is the pain worth a first system?">
+        <EstimatorSection eyebrow="03" title="The cost">
           <RadioGroup
-            label="Main business impact"
+            label="What does the stall cost?"
             name="impact"
             options={impactOptions}
             value={state.impact}
             onChange={(value) => updateField("impact", value)}
           />
           <RadioGroup
-            label="When does this matter?"
+            label="How soon?"
             name="urgency"
             options={urgencyOptions}
             value={state.urgency}
@@ -182,24 +182,28 @@ export function OpportunityEstimator() {
         </EstimatorSection>
 
         <button className="btn" type="button" onClick={viewResult}>
-          See the recommendation
+          See the next step
         </button>
       </form>
 
       <aside className="estimator-result" aria-live="polite">
-        <p className="eyebrow">Estimator Result</p>
         {hasViewedResult ? (
           <>
-            <div className="estimator-score">
-              <span>{result.score}</span>
-              <strong>{result.band}</strong>
-            </div>
             <h2>{result.headline}</h2>
             <p>{result.recommendation}</p>
-            <ul>
-              {result.signals.map((signal) => (
-                <li key={signal}>{signal}</li>
-              ))}
+            <ul className="estimator-takeaways">
+              <li>
+                <span>Working</span>
+                {result.takeaways.working}
+              </li>
+              <li>
+                <span>The leak</span>
+                {result.takeaways.leak}
+              </li>
+              <li>
+                <span>Next</span>
+                {result.takeaways.next}
+              </li>
             </ul>
             <div className="button-row">
               <Link className="btn" href={buildIntakeHref(state)}>
@@ -208,24 +212,12 @@ export function OpportunityEstimator() {
               {result.score >= STRONG_STARTING_SCORE ? (
                 <BookingLink className="btn ghost" />
               ) : null}
-              <Link className="btn ghost" href="/blueprint">
-                Read about the Snapshot
-              </Link>
             </div>
-            <p className="estimator-disclaimer">
-              This is a directional self-check, not a savings guarantee, feasibility promise, or final scope.
-              {result.score >= STRONG_STARTING_SCORE
-                ? " A 20-minute conversation is optional, and only after this result."
-                : ""}
-            </p>
           </>
         ) : (
           <div className="estimator-placeholder">
-            <h2>A few questions. A clear next step.</h2>
-            <p>
-              Parkside is looking for a repeated workflow with business impact, examples, current tools, and a human
-              owner. If those pieces exist, the Snapshot has something real to inspect.
-            </p>
+            <h2>A few questions.</h2>
+            <p>Then see what is working, where time leaks, and the one next step.</p>
           </div>
         )}
       </aside>

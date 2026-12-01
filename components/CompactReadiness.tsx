@@ -26,7 +26,7 @@ interface CompactQuestion {
 const questions: CompactQuestion[] = [
   {
     key: "workflowType",
-    legend: "Which workflow should we look at first?",
+    legend: "Where does it stall?",
     options: workflowOptions,
   },
   {
@@ -87,15 +87,19 @@ export function CompactReadiness() {
       </div>
       {finished ? (
         <div className="readiness-result" aria-live="polite">
-          <p className="readiness-band">{result.band}</p>
           <h3>{result.headline}</h3>
-          <p>Finish the full check for a complete read.</p>
+          <p>{result.recommendation}</p>
+          <ul className="readiness-takeaways">
+            <li>{result.takeaways.working}</li>
+            <li>{result.takeaways.leak}</li>
+            <li>{result.takeaways.next}</li>
+          </ul>
           <div className="readiness-actions">
             <Link className="btn" href={buildEstimatorHref(state)}>
-              Finish the full check <span aria-hidden="true">↗</span>
+              See the full check
             </Link>
             <Link className="btn ghost" href={buildIntakeHref(state)}>
-              {primaryCta} <span aria-hidden="true">↗</span>
+              {primaryCta}
             </Link>
           </div>
           <button className="readiness-back" type="button" onClick={back}>

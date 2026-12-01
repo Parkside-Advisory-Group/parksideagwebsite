@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
+import { LineArrow } from "../../components/LineArrow";
 import { BookingLink } from "../../components/BookingLink";
 import { primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
@@ -92,7 +93,7 @@ export default function AboutPage() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <a className="btn ghost" href={profileUrl} rel="noreferrer" target="_blank">
-            LinkedIn <span aria-hidden="true">↗</span>
+            LinkedIn <span aria-hidden="true"><LineArrow /></span>
           </a>
         </div>
       </section>

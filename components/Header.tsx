@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LineArrow } from "./LineArrow";
 import { track } from "@vercel/analytics";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -124,7 +125,7 @@ export function Header() {
             });
           }}
         >
-          Book a free Snapshot <span aria-hidden="true">↗</span>
+          Book a free Snapshot <span aria-hidden="true"><LineArrow /></span>
         </Link>
         <button
           ref={menuButton}
@@ -162,7 +163,7 @@ export function Header() {
             >
               <span className="atelier-menu-number">0{index + 1}</span>
               {item.label}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true"><LineArrow /></span>
             </Link>
           ))}
           <p>Practical intelligence. Lasting impact.</p>

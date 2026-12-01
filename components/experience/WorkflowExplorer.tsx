@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { LineArrow } from "../LineArrow";
 
 const workflows = [
   {
@@ -79,12 +80,12 @@ export function WorkflowExplorer() {
             <span className="workflow-option-number">0{index + 1}</span>
             <span>{item.name}</span>
             <span className="workflow-option-arrow" aria-hidden="true">
-              ↗
+              <LineArrow />
             </span>
           </button>
         ))}
         <Link className="atelier-text-link" href="/services">
-          See the work <span aria-hidden="true">↗</span>
+          See the work <span aria-hidden="true"><LineArrow /></span>
         </Link>
       </div>
       <div
@@ -123,7 +124,7 @@ export function WorkflowExplorer() {
             <span className="model-particle" aria-hidden="true" />
           </div>
           <p className="workflow-note">
-            <span aria-hidden="true">↳</span> {workflow.note}
+            {workflow.note}
           </p>
         </div>
       </div>

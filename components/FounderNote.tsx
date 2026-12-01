@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LineArrow } from "./LineArrow";
 import Link from "next/link";
 
 /**
@@ -32,7 +33,7 @@ export function FounderNote() {
           When work goes quiet, it lost its owner. I put a name on the next step.
         </p>
         <Link className="atelier-text-link" href="/about">
-          About Anthony Mora <span aria-hidden="true">↗</span>
+          About Anthony Mora <span aria-hidden="true"><LineArrow /></span>
         </Link>
       </div>
     </section>

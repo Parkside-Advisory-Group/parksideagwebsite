@@ -256,7 +256,7 @@ export function IntakeAdvisor() {
 
       {estimatorContext ? (
         <div className="estimator-context" role="status">
-          <p>From your readiness check</p>
+          <p>From your answers</p>
           <p>{estimatorContext.summary}</p>
           {estimatorContext.result.score >= STRONG_STARTING_SCORE ? (
             <BookingLink className="btn ghost" />

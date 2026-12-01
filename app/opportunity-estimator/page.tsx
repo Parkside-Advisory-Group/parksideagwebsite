@@ -8,17 +8,17 @@ import { createRouteMetadata } from "../../lib/metadata";
 import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "AI Workflow Opportunity Estimator",
-  description: "A few questions. A clear next step.",
+  title: "Where the work stalls",
+  description: "A few questions about one workflow. Then one next step.",
   path: "/opportunity-estimator"
 });
 
 const structuredData = createPageStructuredData({
   id: `${siteUrl}/opportunity-estimator#webpage`,
   path: "/opportunity-estimator",
-  name: "AI Workflow Opportunity Estimator",
-  description: "A few questions. A clear next step.",
-  breadcrumbItems: createPageBreadcrumbItems("Opportunity Estimator", "/opportunity-estimator"),
+  name: "Where the work stalls",
+  description: "A few questions about one workflow.",
+  breadcrumbItems: createPageBreadcrumbItems("Your workflow", "/opportunity-estimator"),
   potentialAction: {
     "@type": "AssessAction",
     name: "Estimate the workflow automation opportunity",
@@ -29,8 +29,6 @@ const structuredData = createPageStructuredData({
   }
 });
 
-const estimatorInputs = ["A repeated workflow", "A named owner", "A recent example", "A reason it matters"];
-
 export default function OpportunityEstimatorPage() {
   return (
     <main>
@@ -38,38 +36,21 @@ export default function OpportunityEstimatorPage() {
       <section className="page-hero dark-band">
         <div className="container split">
           <div>
-            <p className="eyebrow light">Opportunity Estimator</p>
-            <h1 className="page-title">Is this workflow ready?</h1>
+            <p className="eyebrow light">Your workflow</p>
+            <h1 className="page-title">Where does the work stall?</h1>
           </div>
           <div>
-            <p className="lede">A few questions. A clear next step.</p>
+            <p className="lede">A few questions. One next step.</p>
             <div className="button-row">
               <Link className="btn" href="/intake">
                 {primaryCta}
-              </Link>
-              <Link className="btn secondary" href="/blueprint">
-                See the Blueprint
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section estimator-intro-section">
-        <div className="container split">
-          <div>
-            <p className="eyebrow">What Parkside Scores</p>
-            <h2 className="section-title">What the check looks for.</h2>
-          </div>
-          <ul className="audit-checklist">
-            {estimatorInputs.map((input) => (
-              <li key={input}>{input}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="container">
           <Suspense fallback={<p className="lede">Loading the readiness check.</p>}>
             <OpportunityEstimator />

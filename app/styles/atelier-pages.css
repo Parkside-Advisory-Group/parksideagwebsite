@@ -141,14 +141,6 @@ main:not(.atelier-home) .btn {
   text-transform: none;
 }
 
-main:not(.atelier-home) .btn::after {
-  background: none;
-  content: "↗" / "";
-  height: auto;
-  width: auto;
-  font-size: 18px;
-  line-height: 1;
-}
 main:not(.atelier-home) .btn:hover {
   box-shadow: none;
 }

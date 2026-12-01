@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
+import { LineArrow } from "../../components/LineArrow";
 import { offers, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
@@ -53,7 +54,7 @@ export default function ServicesPage() {
                 ))}
               </ul>
               <Link className="atelier-text-link" href={offer.href}>
-                See {offer.name} <span aria-hidden="true">↗</span>
+                See {offer.name} <span aria-hidden="true"><LineArrow /></span>
               </Link>
             </article>
           ))}

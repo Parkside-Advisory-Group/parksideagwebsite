@@ -18,7 +18,7 @@ export function BookingLink({ className, children = BOOKING_LABEL }: BookingLink
       rel="noreferrer"
       aria-label={`${children}, opens scheduling in a new tab`}
     >
-      {children} <span aria-hidden="true">↗</span>
+      {children}
     </a>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../components/JsonLd";
+import { LineArrow } from "../components/LineArrow";
 import { TrackedLink } from "../components/TrackedLink";
 import { FounderNote } from "../components/FounderNote";
 import { LedgerMotion } from "../components/LedgerMotion";
@@ -99,7 +100,7 @@ export default function HomePage() {
                 eventName="snapshot_cta_click"
                 eventProperties={{ location: "home_hero", href: "/intake" }}
               >
-                {primaryCta} <span aria-hidden="true">↗</span>
+                {primaryCta} <span aria-hidden="true"><LineArrow /></span>
               </TrackedLink>
               <TrackedLink
                 className="atelier-button outline-button"
@@ -107,7 +108,7 @@ export default function HomePage() {
                 eventName="estimator_cta_click"
                 eventProperties={{ location: "home_hero", href: "/opportunity-estimator" }}
               >
-                Check a workflow <span aria-hidden="true">↗</span>
+                Check a workflow <span aria-hidden="true"><LineArrow /></span>
               </TrackedLink>
             </div>
           </div>
@@ -164,9 +165,7 @@ export default function HomePage() {
           ))}
         </h2>
         <div className="perspective-bottom" data-reveal>
-          <span className="perspective-symbol" aria-hidden="true">
-            ↳
-          </span>
+          <span className="perspective-symbol" aria-hidden="true" />
           <p>We give that work an owner.</p>
         </div>
       </section>
@@ -203,7 +202,7 @@ export default function HomePage() {
             </h2>
             <p>A starting point. A plan. A build.</p>
             <Link href="/services" className="atelier-text-link">
-              How we work <span aria-hidden="true">↗</span>
+              How we work <span aria-hidden="true"><LineArrow /></span>
             </Link>
           </div>
           <div className="approach-steps">
@@ -215,7 +214,7 @@ export default function HomePage() {
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
                   <Link className="atelier-text-link" href={step.link}>
-                    {step.cta} <span aria-hidden="true">↗</span>
+                    {step.cta} <span aria-hidden="true"><LineArrow /></span>
                   </Link>
                 </div>
               </article>
@@ -238,7 +237,7 @@ export default function HomePage() {
             </h2>
             <p className="security-fee">Security Check, $500.</p>
             <Link className="atelier-text-link" href="/security-check">
-              See the Security Check <span aria-hidden="true">↗</span>
+              See the Security Check <span aria-hidden="true"><LineArrow /></span>
             </Link>
             <p className="security-disclaimer-note">{securityCheckDisclaimer}</p>
           </div>
@@ -257,7 +256,7 @@ export default function HomePage() {
             <em>the work.</em>
           </h2>
           <Link className="atelier-text-link" href="/field-notes">
-            All field notes <span aria-hidden="true">↗</span>
+            All field notes <span aria-hidden="true"><LineArrow /></span>
           </Link>
         </div>
         <div className="journal-list">
@@ -280,7 +279,7 @@ export default function HomePage() {
                 <h3>{note.title}</h3>
               </div>
               <span className="journal-arrow" aria-hidden="true">
-                ↗
+                <LineArrow />
               </span>
             </Link>
           ))}
@@ -300,7 +299,7 @@ export default function HomePage() {
             eventName="snapshot_cta_click"
             eventProperties={{ location: "home_final_cta", href: "/intake" }}
           >
-            {primaryCta} <span aria-hidden="true">↗</span>
+            {primaryCta} <span aria-hidden="true"><LineArrow /></span>
           </TrackedLink>
         </div>
       </section>

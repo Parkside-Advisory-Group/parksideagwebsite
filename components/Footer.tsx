@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LineArrow } from "./LineArrow";
 import { contactEmail } from "../lib/content";
 
 export function Footer() {
@@ -28,10 +29,10 @@ export function Footer() {
         <div>
           <span className="atelier-label">A conversation away</span>
           <a href={`mailto:${contactEmail}`}>
-            {contactEmail} <span aria-hidden="true">↗</span>
+            {contactEmail} <span aria-hidden="true"><LineArrow /></span>
           </a>
           <a href="https://www.linkedin.com/in/anthonymora1/" rel="noreferrer" target="_blank">
-            LinkedIn <span aria-hidden="true">↗</span>
+            LinkedIn <span aria-hidden="true"><LineArrow /></span>
           </a>
           <span className="atelier-footer-location">
             Rooted in the Midwest.

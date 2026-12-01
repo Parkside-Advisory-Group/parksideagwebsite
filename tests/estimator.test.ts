@@ -24,9 +24,13 @@ const strongState = {
   urgency: "this-quarter",
 };
 
-test("calculateEstimatorResult keeps the published bands", () => {
-  assert.equal(calculateEstimatorResult(strongState).score, ESTIMATOR_MAX_SCORE);
-  assert.equal(calculateEstimatorResult(strongState).band, "Strong starting point");
+test("calculateEstimatorResult keeps the score thresholds and owner-facing copy", () => {
+  const ready = calculateEstimatorResult(strongState);
+  assert.equal(ready.score, ESTIMATOR_MAX_SCORE);
+  assert.equal(ready.band, "ready");
+  assert.equal(ready.headline, "This work can move.");
+  assert.equal(ready.nextStep, "Book a free Snapshot");
+  assert.equal(ready.takeaways.working, "Someone owns the next step.");
 
   const promising = calculateEstimatorResult({
     ...initialEstimatorState,
@@ -36,7 +40,8 @@ test("calculateEstimatorResult keeps the published bands", () => {
     impact: "high-impact",
   });
   assert.equal(promising.score, 12);
-  assert.equal(promising.band, "Promising but needs focus");
+  assert.equal(promising.band, "close");
+  assert.equal(promising.headline, "One thing is loose.");
   assert.ok(promising.score < STRONG_STARTING_SCORE);
 
   const early = calculateEstimatorResult({
@@ -46,7 +51,10 @@ test("calculateEstimatorResult keeps the published bands", () => {
     ownership: "no-owner",
     impact: "low-impact",
   });
-  assert.equal(early.band, "Prepare before automating");
+  assert.equal(early.band, "early");
+  assert.equal(early.headline, "Start smaller.");
+  assert.equal(early.takeaways.leak, "The next step has no owner.");
+  assert.equal(early.takeaways.next, "Name one person.");
 });
 
 test("estimator links carry whitelisted answers into intake", () => {
@@ -54,9 +62,10 @@ test("estimator links carry whitelisted answers into intake", () => {
   const params = new URLSearchParams(href.split("?")[1]);
   const context = readEstimatorContext(params);
 
-  assert.equal(context?.result.band, "Strong starting point");
+  assert.equal(context?.result.band, "ready");
   assert.equal(context?.result.score, 23);
-  assert.match(context?.summary ?? "", /Estimate or proposal follow-up/);
+  assert.match(context?.summary ?? "", /Estimate follow-up/);
+  assert.doesNotMatch(context?.summary ?? "", /\d+ of \d+/);
   assert.equal(buildEstimatorHref(strongState).startsWith("/opportunity-estimator?"), true);
 });
 
