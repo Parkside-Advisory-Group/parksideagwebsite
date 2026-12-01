@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
 import {
   SECURITY_CHECK_FEE_USD,
+  offers,
   primaryCta,
   securityCheckDeliverables,
   securityCheckDisclaimer
@@ -23,7 +24,7 @@ const checkFee = SECURITY_CHECK_FEE_USD.toLocaleString("en-US", {
 });
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Security Check",
+  title: `AI-Ready Security Check, ${checkFee}`,
   description: `Security Check, ${checkFee}. A clear list of what to fix first.`,
   path: "/security-check"
 });
@@ -31,11 +32,17 @@ export const metadata: Metadata = createRouteMetadata({
 const service = {
   "@type": "Service",
   "@id": `${siteUrl}/security-check#security-check`,
-  name: "Security Check",
-  description: securityCheckDisclaimer,
+  name: "AI-Ready Security Check",
+  description: offers.find((offer) => offer.id === "security-check")?.summary ?? "Who has access, where your data lives, and where AI is already in use.",
+  disambiguatingDescription: securityCheckDisclaimer,
   provider: { "@id": organizationId },
-  serviceType: "Security Check",
-  areaServed: "United States",
+  serviceType: "AI-Ready Security Check",
+  areaServed: [
+    { "@type": "Country", name: "United States" },
+    { "@type": "State", name: "Indiana" },
+    { "@type": "AdministrativeArea", name: "Northwest Indiana" },
+    { "@type": "AdministrativeArea", name: "Greater Chicagoland" }
+  ],
   url: `${siteUrl}/security-check`,
   offers: {
     "@type": "Offer",
@@ -60,7 +67,7 @@ export default function SecurityCheckPage() {
       <JsonLd data={structuredData} />
       <section className="page-hero">
         <div className="container">
-          <p className="eyebrow">Security Check</p>
+          <p className="eyebrow">AI-Ready Security Check</p>
           <h1 className="page-title">See the risk before you automate.</h1>
           <p className="lede">Security Check, {checkFee}. A clear list of what to fix first.</p>
           <div className="button-row">

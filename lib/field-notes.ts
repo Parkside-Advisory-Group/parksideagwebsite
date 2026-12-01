@@ -16,7 +16,7 @@ export interface FieldNote {
 export const fieldNotes: FieldNote[] = [
   {
     slug: "indiana-ai-readiness-small-business-starting-point",
-    title: "Indiana Is Pushing AI Readiness. Small Businesses Still Need a Starting Point.",
+    title: "Indiana is pushing AI readiness. Small firms still need a starting point.",
     description:
       "Indiana's AI push is the right signal. The practical question for small businesses is which workflow to fix first.",
     date: "2026-05-05",
@@ -45,7 +45,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "most-businesses-do-not-need-ai-chatbot-first",
-    title: "Most Businesses Do Not Need an AI Chatbot First.",
+    title: "Most firms don't need a chatbot first.",
     description:
       "Chatbots are visible, but many businesses get faster value by fixing follow-up, routing, reporting, and ownership first.",
     date: "2026-05-06",
@@ -65,7 +65,7 @@ export const fieldNotes: FieldNote[] = [
         heading: "A better first build is narrow and owned.",
         body: [
           "Useful first systems are often boring: every new request gets captured with the right details, routed to an owner, followed up on schedule, and summarized for review.",
-          "That is not flashy. It is operational leverage."
+          "That is not flashy. It keeps the work moving."
         ]
       }
     ],
@@ -74,7 +74,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "the-leak-is-usually-in-the-handoff",
-    title: "The Leak Is Usually in the Handoff.",
+    title: "The leak is usually in the handoff.",
     description:
       "Tasks do not always fail where the work happens. They often fail when ownership moves from one person or system to another.",
     date: "2026-05-07",
@@ -103,7 +103,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "why-estimate-follow-up-goes-cold",
-    title: "Why Estimate Follow-Up Goes Cold.",
+    title: "Why estimate follow-up goes cold.",
     description:
       "Stale estimates are not always a sales problem. Sometimes they are an ownership and visibility problem.",
     date: "2026-05-08",
@@ -132,7 +132,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "manual-reporting-missing-operating-layer",
-    title: "Manual Reporting Is Usually a Missing Operating Layer.",
+    title: "Manual reporting is a missing step, not a missing tool.",
     description:
       "If the same spreadsheet has to be rebuilt every week, the report is not the problem. The information flow is.",
     date: "2026-05-09",
@@ -161,14 +161,14 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "what-is-ai-workflow-savings-snapshot",
-    title: "What Parkside Means by an AI Workflow Savings Snapshot.",
+    title: "What the free Snapshot is.",
     description:
       "The free Snapshot reviews one workflow, identifies where work stalls, and recommends the first practical next step.",
     date: "2026-05-10",
     category: "Free Snapshot",
     readTime: "4 min read",
     intro:
-      "The AI Workflow Savings Snapshot is not a generic software recommendation. It is a focused, free review of one painful workflow and the practical operating system that may be worth building next.",
+      "The Snapshot is not a generic software recommendation. It is a focused, free review of one painful workflow and the practical operating system that may be worth building next.",
     sections: [
       {
         heading: "The audit starts with the real path of work.",
@@ -190,7 +190,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "ai-readiness-is-a-workflow-score-not-a-certificate",
-    title: "AI Readiness Is a Workflow Score, Not a Certificate.",
+    title: "AI readiness is about one workflow, not a certificate.",
     description:
       "A useful AI readiness check looks for repeat volume, ownership, examples, tools, impact, and human review before recommending automation.",
     date: "2026-05-20",
@@ -210,7 +210,7 @@ export const fieldNotes: FieldNote[] = [
         heading: "Readiness is not the same as automation.",
         body: [
           "Some workflows should become an automation, some should become a checklist, some need a reporting view, and some need ownership clarified before AI touches them.",
-          "That is why Parkside uses a Snapshot and opportunity estimator instead of a certificate. The goal is not a badge. The goal is knowing the next practical move."
+          "That is why Parkside starts with a Snapshot of one workflow. The goal is knowing the next practical move."
         ]
       }
     ],

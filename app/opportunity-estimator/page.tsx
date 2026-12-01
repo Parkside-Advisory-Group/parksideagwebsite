@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
+import { LineArrow } from "../../components/LineArrow";
 import { OpportunityEstimator } from "../../components/OpportunityEstimator";
-import { primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Where the work stalls",
+  title: "Find where your work stalls",
   description: "A few questions about one workflow. Then one next step.",
   path: "/opportunity-estimator"
 });
@@ -41,20 +40,16 @@ export default function OpportunityEstimatorPage() {
           </div>
           <div>
             <p className="lede">A few questions. Your answer in plain words.</p>
-            <div className="button-row">
-              <Link className="btn" href="/intake">
-                {primaryCta}
-              </Link>
-            </div>
+            <Link className="atelier-text-link" href="/intake">
+              Or skip to a free Snapshot <span aria-hidden="true"><LineArrow /></span>
+            </Link>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <Suspense fallback={<p className="lede">Loading the readiness check.</p>}>
-            <OpportunityEstimator />
-          </Suspense>
+          <OpportunityEstimator />
         </div>
       </section>
     </main>

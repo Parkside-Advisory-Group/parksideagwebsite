@@ -49,7 +49,6 @@ main:not(.atelier-home)
     .blueprint-card,
     .form-section,
     .estimator-section,
-    .intake-diag,
     .dark-band,
     .btn
   )::before {
@@ -234,23 +233,6 @@ main:not(.atelier-home) .notice {
 main:not(.atelier-home) .notice[role="status"] {
   border-left: 2px solid var(--burgundy);
 }
-main:not(.atelier-home) .intake-diag {
-  background: var(--burgundy);
-  border: 0;
-  box-shadow: none;
-}
-main:not(.atelier-home) .intake-diag-header {
-  gap: 12px;
-  flex-wrap: wrap;
-}
-main:not(.atelier-home) .intake-diag-kicker {
-  font-size: 10px;
-  letter-spacing: 0.05em;
-}
-main:not(.atelier-home) :is(.intake-diag-ref, .intake-diag-empty) {
-  color: rgba(246, 241, 232, 0.78);
-}
-
 main:not(.atelier-home) .estimator-result {
   background: var(--cream-deep);
   border: 0;
@@ -373,9 +355,6 @@ main:not(.atelier-home) .deliverable-item h3 {
   main:not(.atelier-home) .answer-panel {
     padding-left: 24px;
   }
-  main:not(.atelier-home) .intake-diag-meters {
-    grid-template-columns: 1fr;
-  }
   main:not(.atelier-home) .field-notes-grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -396,10 +375,7 @@ main:not(.atelier-home) .deliverable-item h3 {
 /* Small text uses cream: brand gold on brand burgundy falls just below AA. */
 main:not(.atelier-home)
   :is(
-    .eyebrow.light,
-    .intake-diag-kicker,
-    .intake-diag-meter-note,
-    .intake-diag-signal-title
+    .eyebrow.light
   ) {
   color: var(--cream);
 }

@@ -43,11 +43,11 @@ test("POST /api/intake returns 400 field errors for an empty object", async () =
   assert.equal("record" in payload, false);
 });
 
-test("POST /api/intake rejects credential-looking input without creating a record", async () => {
+test("POST /api/intake rejects a pasted password without creating a record", async () => {
   const response = await post(
     JSON.stringify({
       ...completeBody,
-      currentProcess: "The notes include a password and a private key."
+      currentProcess: "password: hunter2"
     })
   );
   const payload = await response.json();
@@ -57,11 +57,99 @@ test("POST /api/intake rejects credential-looking input without creating a recor
   assert.equal("record" in payload, false);
 });
 
-test("POST /api/intake accepts a complete payload", async () => {
-  const response = await post(JSON.stringify(completeBody));
+test("POST /api/intake accepts operating detail that used to look like a secret", async () => {
+  const response = await post(
+    JSON.stringify({
+      ...completeBody,
+      estimatedBusinessImpact: "$4,000 a month in lost jobs",
+      currentProcess: "techs login to the dispatch app",
+      elapsedMs: 4000
+    })
+  );
+  assert.equal(response.status, 503);
+});
+
+test("POST /api/intake returns 503 when storage and email both fail", async () => {
+  const response = await post(JSON.stringify({ ...completeBody, elapsedMs: 4000 }));
   const payload = await response.json();
 
-  assert.equal(response.status, 200);
-  assert.match(payload.correlationId, /^PS-INTAKE-/);
-  assert.match(payload.record.growth_context, /Estimate or proposal follow-up/);
+  assert.equal(response.status, 503);
+  assert.match(payload.errors[0], /info@parksideag.com/);
+  assert.equal("record" in payload, false);
+  assert.equal("integrations" in payload, false);
 });
+
+test("POST /api/intake success response has no record or integrations", async () => {
+  const originalFetch = globalThis.fetch;
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    resend: process.env.RESEND_API_KEY,
+    notify: process.env.PARKSIDE_NOTIFY_EMAIL
+  };
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role";
+  process.env.RESEND_API_KEY = "re_test";
+  process.env.PARKSIDE_NOTIFY_EMAIL = "notify@example.com";
+  globalThis.fetch = async () => new Response("{}", { status: 201 });
+
+  try {
+    const response = await post(JSON.stringify({ ...completeBody, elapsedMs: 4000 }));
+    const payload = await response.json();
+    assert.equal(response.status, 200);
+    assert.match(payload.correlationId, /^PS-INTAKE-/);
+    assert.equal("record" in payload, false);
+    assert.equal("integrations" in payload, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+    restoreEnv(previous);
+  }
+});
+
+test("POST /api/intake returns 413 for a body over 20000 bytes", async () => {
+  const response = await post(JSON.stringify({ ...completeBody, primaryPain: "x".repeat(20_001) }));
+  assert.equal(response.status, 413);
+});
+
+test("POST /api/intake ignores a filled honeypot without storage or email", async () => {
+  const originalFetch = globalThis.fetch;
+  const calls: string[] = [];
+  const previous = {
+    url: process.env.SUPABASE_URL,
+    key: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    resend: process.env.RESEND_API_KEY,
+    notify: process.env.PARKSIDE_NOTIFY_EMAIL
+  };
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role";
+  process.env.RESEND_API_KEY = "re_test";
+  process.env.PARKSIDE_NOTIFY_EMAIL = "notify@example.com";
+  globalThis.fetch = async (input) => {
+    calls.push(String(input));
+    return new Response("{}", { status: 201 });
+  };
+
+  try {
+    const response = await post(
+      JSON.stringify({ ...completeBody, company_website: "https://spam.example", elapsedMs: 9000 })
+    );
+    const payload = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal("correlationId" in payload, false);
+    assert.equal(calls.length, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+    restoreEnv(previous);
+  }
+});
+
+function restoreEnv(previous: { url?: string; key?: string; resend?: string; notify?: string }): void {
+  if (previous.url === undefined) delete process.env.SUPABASE_URL;
+  else process.env.SUPABASE_URL = previous.url;
+  if (previous.key === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  else process.env.SUPABASE_SERVICE_ROLE_KEY = previous.key;
+  if (previous.resend === undefined) delete process.env.RESEND_API_KEY;
+  else process.env.RESEND_API_KEY = previous.resend;
+  if (previous.notify === undefined) delete process.env.PARKSIDE_NOTIFY_EMAIL;
+  else process.env.PARKSIDE_NOTIFY_EMAIL = previous.notify;
+}

@@ -18,7 +18,7 @@ const blueprintFee = BLUEPRINT_FROM_USD.toLocaleString("en-US", {
 });
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Blueprint",
+  title: "Blueprint: a plan for one workflow, from $1,500",
   description: `The Blueprint is a plan for one workflow. From ${blueprintFee}. Build is quoted after.`,
   path: "/blueprint"
 });
@@ -30,12 +30,20 @@ const blueprintService = {
   description: "A plan for one workflow, with an owner on every step.",
   provider: { "@id": organizationId },
   serviceType: "Blueprint",
-  areaServed: "United States",
+  areaServed: [
+    { "@type": "Country", name: "United States" },
+    { "@type": "State", name: "Indiana" },
+    { "@type": "AdministrativeArea", name: "Northwest Indiana" },
+    { "@type": "AdministrativeArea", name: "Greater Chicagoland" }
+  ],
   url: `${siteUrl}/blueprint`,
   offers: {
     "@type": "Offer",
-    price: BLUEPRINT_FROM_USD,
-    priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice: BLUEPRINT_FROM_USD,
+      priceCurrency: "USD"
+    },
     description: `Blueprint from ${blueprintFee}.`
   }
 };

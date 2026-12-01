@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { primaryCta } from "../lib/content";
 import {
@@ -24,26 +24,10 @@ interface CompactQuestion {
 }
 
 const questions: CompactQuestion[] = [
-  {
-    key: "workflowType",
-    legend: "Where does it stall?",
-    options: workflowOptions,
-  },
-  {
-    key: "frequency",
-    legend: "How often does it happen?",
-    options: frequencyOptions,
-  },
-  {
-    key: "ownership",
-    legend: "Who owns the next step today?",
-    options: ownershipOptions,
-  },
-  {
-    key: "impact",
-    legend: "What does the stall cost?",
-    options: impactOptions,
-  },
+  { key: "workflowType", legend: "Which one sounds like yours?", options: workflowOptions },
+  { key: "frequency", legend: "How often does it happen?", options: frequencyOptions },
+  { key: "ownership", legend: "Who owns the next step today?", options: ownershipOptions },
+  { key: "impact", legend: "What does the stall cost?", options: impactOptions },
 ];
 
 export function CompactReadiness() {
@@ -52,6 +36,21 @@ export function CompactReadiness() {
   const [finished, setFinished] = useState(false);
   const question = questions[step];
   const result = useMemo(() => calculateEstimatorResult(state), [state]);
+  const legendRefs = useRef<Array<HTMLLegendElement | null>>([]);
+  const resultRef = useRef<HTMLHeadingElement>(null);
+  const skipInitialFocus = useRef(true);
+
+  useEffect(() => {
+    if (skipInitialFocus.current) {
+      skipInitialFocus.current = false;
+      return;
+    }
+    if (finished) {
+      resultRef.current?.focus();
+      return;
+    }
+    legendRefs.current[step]?.focus();
+  }, [finished, step]);
 
   function choose(value: string): void {
     const nextState = { ...state, [question.key]: value };
@@ -78,30 +77,61 @@ export function CompactReadiness() {
     setStep((current) => Math.max(0, current - 1));
   }
 
+  const early = result.band === "early";
+
   return (
     <div className="readiness">
+      <p className="visually-hidden" aria-live="polite">
+        {finished ? "Your result is ready." : ""}
+      </p>
       <div className="readiness-progress" aria-hidden="true">
         {questions.map((item, index) => (
           <span key={item.key} className={index <= step || finished ? "is-on" : undefined} />
         ))}
       </div>
       {finished ? (
-        <div className="readiness-result" aria-live="polite">
-          <h3>{result.headline}</h3>
+        <div className="readiness-result">
+          <h3 ref={resultRef} tabIndex={-1}>
+            {result.headline}
+          </h3>
           <p>{result.recommendation}</p>
           <ul className="readiness-takeaways">
-            <li>{result.takeaways.working}</li>
-            {result.takeaways.leak ? <li>{result.takeaways.leak}</li> : null}
-            <li>{result.takeaways.next}</li>
+            <li>
+              <span>What&apos;s working</span>
+              {result.takeaways.working}
+            </li>
+            {result.takeaways.leak ? (
+              <li>
+                <span>Where it slips</span>
+                {result.takeaways.leak}
+              </li>
+            ) : null}
+            <li>
+              <span>Do this next</span>
+              {result.takeaways.next}
+            </li>
           </ul>
           {result.honesty ? <p>{result.honesty}</p> : null}
           <div className="readiness-actions">
-            <Link className="btn" href={buildEstimatorHref(state)}>
-              See the full check
-            </Link>
-            <Link className="btn ghost" href={buildIntakeHref(state)}>
-              {primaryCta}
-            </Link>
+            {early ? (
+              <>
+                <Link className="btn" href={buildEstimatorHref(state)}>
+                  Answer four more
+                </Link>
+                <Link className="btn ghost" href={buildIntakeHref(state)}>
+                  {primaryCta}
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link className="btn" href={buildIntakeHref(state)}>
+                  {result.nextStep}
+                </Link>
+                <Link className="btn ghost" href={buildEstimatorHref(state)}>
+                  Answer four more
+                </Link>
+              </>
+            )}
           </div>
           <button className="readiness-back" type="button" onClick={back}>
             Revise an answer
@@ -109,7 +139,7 @@ export function CompactReadiness() {
         </div>
       ) : (
         <fieldset className="readiness-question">
-          <legend>
+          <legend ref={(node) => { legendRefs.current[step] = node; }} tabIndex={-1}>
             <span>
               {step + 1} of {questions.length}
             </span>
@@ -122,6 +152,7 @@ export function CompactReadiness() {
               </button>
             ))}
           </div>
+          <p className="estimator-privacy">Nothing here is saved unless you send it. We count which results people see, not who sees them.</p>
           {step > 0 ? (
             <button className="readiness-back" type="button" onClick={back}>
               Back

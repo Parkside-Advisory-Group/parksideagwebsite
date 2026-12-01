@@ -111,21 +111,54 @@ function pickOption(params: ParamSource, key: string, options: EstimatorOption[]
   return options.some((option) => option.value === value) ? value : "";
 }
 
-const RESULT_LIMIT =
-  "Built from your answers. Four questions can't see the whole job, so treat this as a starting point.";
+const RESULT_LIMIT = "A few questions can't see the whole job, so treat this as a starting point.";
+const READY_RATIO = STRONG_STARTING_SCORE / ESTIMATOR_MAX_SCORE;
+const CLOSE_RATIO = PROMISING_SCORE / ESTIMATOR_MAX_SCORE;
 
 interface WorkflowPhrase {
   sentence: string;
+  headline: string;
   plural: boolean;
+  headlinePlural: boolean;
   job: string;
 }
 
 const workflowPhrases: Record<string, WorkflowPhrase> = {
-  "lead-intake": { sentence: "missed calls", plural: true, job: "missed call" },
-  "estimate-follow-up": { sentence: "estimate follow-up", plural: false, job: "estimate follow-up job" },
-  "customer-updates": { sentence: "customer updates", plural: true, job: "customer update" },
-  "manual-reporting": { sentence: "reports", plural: true, job: "report" },
-  "internal-handoffs": { sentence: "handoffs", plural: true, job: "handoff" },
+  "lead-intake": {
+    sentence: "missed calls",
+    headline: "missed-call follow-up",
+    plural: true,
+    headlinePlural: false,
+    job: "missed call from last week",
+  },
+  "estimate-follow-up": {
+    sentence: "estimate follow-up",
+    headline: "estimate follow-up",
+    plural: false,
+    headlinePlural: false,
+    job: "estimate that went quiet",
+  },
+  "customer-updates": {
+    sentence: "customer updates",
+    headline: "customer updates",
+    plural: true,
+    headlinePlural: true,
+    job: "customer update that went out late",
+  },
+  "manual-reporting": {
+    sentence: "reports",
+    headline: "reports",
+    plural: true,
+    headlinePlural: true,
+    job: "report you rebuilt by hand",
+  },
+  "internal-handoffs": {
+    sentence: "handoffs",
+    headline: "handoffs",
+    plural: true,
+    headlinePlural: true,
+    job: "handoff that dropped",
+  },
 };
 
 const oftenPhrases: Record<string, string> = {
@@ -141,11 +174,24 @@ const ownerPhrases: Record<string, string> = {
   "no-owner": "no one owns the next step",
 };
 
-const costPhrases: Record<string, string> = {
-  "high-impact": "lost work and slow replies",
-  "medium-impact": "work you can't see",
-  "low-impact": "mostly convenience",
+const costClauses: Record<string, string> = {
+  "high-impact": "when it slips it costs you jobs and slow replies",
+  "medium-impact": "when it slips nobody can see where things stand",
+  "low-impact": "when it slips it's mostly an inconvenience",
 };
+
+/** In-sentence frequency, used when an intake form is prefilled from the check. */
+export function frequencyPhrase(value: string): string {
+  return oftenPhrases[value] ?? "";
+}
+
+function verb(work: WorkflowPhrase | null): "happen" | "happens" {
+  return work?.plural ? "happen" : "happens";
+}
+
+function subject(work: WorkflowPhrase | null): "They" | "It" {
+  return work?.plural ? "They" : "It";
+}
 
 const toolPhrases: Record<string, string> = {
   Email: "email",
@@ -170,23 +216,30 @@ function capitalize(value: string): string {
 
 function readyHeadline(work: WorkflowPhrase | null): string {
   if (!work) return "This work is ready to fix.";
-  return work.plural ? `Your ${work.sentence} are ready to fix.` : `Your ${work.sentence} is ready to fix.`;
+  return work.headlinePlural
+    ? `Your ${work.headline} are ready to fix.`
+    : `Your ${work.headline} is ready to fix.`;
 }
 
-function readyEcho(state: EstimatorState): string {
+function joinClauses(clauses: string[]): string {
+  if (clauses.length === 1) {
+    const only = clauses[0];
+    return /^(It|They) /.test(only) ? only : capitalize(only);
+  }
+  if (clauses.length === 2) return `${clauses[0]}, and ${clauses[1]}`;
+  return `${clauses.slice(0, -1).join(", ")}, and ${clauses[clauses.length - 1]}`;
+}
+
+function readyEcho(state: EstimatorState, work: WorkflowPhrase | null): string {
   const often = oftenPhrases[state.frequency] ?? null;
   const owner = ownerPhrases[state.ownership] ?? null;
-  const cost = costPhrases[state.impact] ?? null;
-  if (often && owner && cost) {
-    return `It happens ${often}, ${owner}, and when it slips it costs you ${cost}.`;
-  }
-  if (often && owner) return `It happens ${often}, and ${owner}.`;
-  if (often && cost) return `It happens ${often}, and when it slips it costs you ${cost}.`;
-  if (owner && cost) return `${capitalize(owner)}, and when it slips it costs you ${cost}.`;
-  if (often) return `It happens ${often}.`;
-  if (owner) return `${capitalize(owner)}.`;
-  if (cost) return `When it slips it costs you ${cost}.`;
-  return "The repeated work is clear enough to look at.";
+  const cost = costClauses[state.impact] ?? null;
+  const clauses: string[] = [];
+  if (often) clauses.push(`${subject(work)} ${verb(work)} ${often}`);
+  if (owner) clauses.push(owner);
+  if (cost) clauses.push(cost);
+  if (clauses.length === 0) return "The repeated work is clear enough to look at.";
+  return `${joinClauses(clauses)}.`;
 }
 
 function readyWorking(state: EstimatorState): string {
@@ -216,31 +269,43 @@ function ownershipLeak(state: EstimatorState): string | null {
 }
 
 function bringJob(work: WorkflowPhrase | null): string {
-  const job = work?.job ?? "job";
-  return `Bring one recent ${job} to a free Snapshot. We'll show you the day it stalled and the first fix.`;
+  const job = work?.job ?? "recent job";
+  return `Bring one ${job} to a free Snapshot. We'll show you the day it stalled and the first fix.`;
 }
 
 function closeHeadline(work: WorkflowPhrase | null): string {
   if (!work) return "One thing is loose.";
-  return `Your ${work.sentence} ${work.plural ? "are" : "is"} close. One thing is loose.`;
+  const agreement = work.headlinePlural ? "are" : "is";
+  return `Your ${work.headline} ${agreement} close. One thing is loose.`;
 }
 
-function closeEcho(state: EstimatorState): string {
+function frequencyCostSentence(state: EstimatorState, work: WorkflowPhrase | null): string | null {
   const often = oftenPhrases[state.frequency] ?? null;
-  const owner = ownerPhrases[state.ownership] ?? null;
-  const cost = costPhrases[state.impact] ?? null;
-  const sharedWait = state.ownership === "shared-owner" ? ", so it waits for whoever sees it first" : "";
-  const ownerClause = owner ? `${owner}${sharedWait}` : null;
-  if (often && cost && ownerClause) {
-    return `It happens ${often} and costs you ${cost}. But ${ownerClause}.`;
+  const cost = costClauses[state.impact] ?? null;
+  if (often && cost) return `${subject(work)} ${verb(work)} ${often}, and ${cost}.`;
+  if (often) return `${subject(work)} ${verb(work)} ${often}.`;
+  if (cost) return `${capitalize(cost)}.`;
+  return null;
+}
+
+function closeOwnerSentence(state: EstimatorState): string | null {
+  if (state.ownership === "shared-owner") {
+    return "But a few people share the next step, so it waits for whoever sees it first.";
   }
-  if (often && cost) return `It happens ${often} and costs you ${cost}.`;
-  if (often && ownerClause) return `It happens ${often}. But ${ownerClause}.`;
-  if (cost && ownerClause) return `It costs you ${cost}. But ${ownerClause}.`;
-  if (ownerClause) return `${capitalize(ownerClause)}.`;
-  if (often) return `It happens ${often}.`;
-  if (cost) return `It costs you ${cost}.`;
-  return "The work is real. One piece is still loose.";
+  if (state.ownership === "no-owner") return "But no one owns the next step.";
+  if (state.ownership === "clear-owner") {
+    if (state.examples === "examples-scattered") return "One person owns it, but the examples are spread out.";
+    if (state.examples === "no-examples") return "One person owns it, but there's no recent example to look at yet.";
+    return "One person owns it, but nothing reminds them when it's time to act.";
+  }
+  return null;
+}
+
+function closeEcho(state: EstimatorState, work: WorkflowPhrase | null): string {
+  const sentences = [frequencyCostSentence(state, work), closeOwnerSentence(state)].filter(
+    (sentence): sentence is string => Boolean(sentence),
+  );
+  return sentences.join(" ") || "The work is real. One piece is still loose.";
 }
 
 function closeNext(state: EstimatorState, work: WorkflowPhrase | null): string {
@@ -252,31 +317,39 @@ function closeNext(state: EstimatorState, work: WorkflowPhrase | null): string {
   return bringJob(work);
 }
 
-function earlyEcho(state: EstimatorState, work: WorkflowPhrase | null): string {
-  const often = oftenPhrases[state.frequency] ?? null;
-  const cost = costPhrases[state.impact] ?? null;
-  if (!work) return "You haven't picked a workflow yet. That's normal, and it's the first step.";
-  if (state.frequency === "occasional" && often) {
-    return `${capitalize(work.sentence)} happens ${often}, so automating it may not pay back yet.`;
-  }
-  if (state.impact === "low-impact" && cost) {
-    return `Today it's ${cost}. It's worth fixing, but it isn't urgent.`;
-  }
-  return "Start with the one task that repeats.";
+function earlyHeadline(work: WorkflowPhrase | null): string {
+  if (!work) return "Start with one workflow.";
+  return `Your ${work.headline} can wait.`;
 }
 
-/** Lines that echo the visitor's answers. Missing answers are left out, never left as blanks. */
-export function estimatorTakeaways(state: EstimatorState): EstimatorTakeaways {
-  const work = workflowPhrase(state);
-  const score = scoreEstimator(state);
-  if (score >= STRONG_STARTING_SCORE) {
+function earlyEcho(state: EstimatorState, work: WorkflowPhrase | null): string {
+  const often = oftenPhrases[state.frequency] ?? null;
+  if (!work) return "You haven't picked a workflow yet. That's normal, and it's the first step.";
+  if (state.frequency === "occasional" && often) {
+    return `${capitalize(work.sentence)} ${verb(work)} ${often}, so automating it may not pay back yet.`;
+  }
+  if (state.impact === "low-impact") {
+    return "When it slips it's mostly an inconvenience. It's worth fixing, but it isn't urgent.";
+  }
+  if (often) {
+    return `${capitalize(work.sentence)} ${verb(work)} ${often}. It's real, but a few pieces need to be in place first.`;
+  }
+  return "It's real, but a few pieces need to be in place first.";
+}
+
+function takeawaysFor(
+  state: EstimatorState,
+  band: EstimatorResult["band"],
+  work: WorkflowPhrase | null,
+): EstimatorTakeaways {
+  if (band === "ready") {
     return {
       working: readyWorking(state),
       leak: toolGap(state) ?? daysBetweenSteps(),
       next: bringJob(work),
     };
   }
-  if (score >= PROMISING_SCORE) {
+  if (band === "close") {
     return {
       working: state.frequency && state.frequency !== "occasional"
         ? "The work is real and it repeats."
@@ -292,17 +365,50 @@ export function estimatorTakeaways(state: EstimatorState): EstimatorTakeaways {
   };
 }
 
-function scoreEstimator(state: EstimatorState): number {
-  return (
-    getScore(teamSizeOptions, state.teamSize) +
-    getScore(workflowOptions, state.workflowType) +
-    getScore(frequencyOptions, state.frequency) +
-    Math.min(state.tools.length, 3) +
-    getScore(ownershipOptions, state.ownership) +
-    getScore(examplesOptions, state.examples) +
-    getScore(impactOptions, state.impact) +
-    getScore(urgencyOptions, state.urgency)
-  );
+/** Lines that echo the visitor's answers. Missing answers are left out, never left as blanks. */
+export function estimatorTakeaways(state: EstimatorState): EstimatorTakeaways {
+  return takeawaysFor(state, bandFor(state), workflowPhrase(state));
+}
+
+function maxOptionScore(options: EstimatorOption[]): number {
+  return options.reduce((max, option) => Math.max(max, option.score), 0);
+}
+
+function answeredPart(options: EstimatorOption[], value: string): { score: number; max: number } | null {
+  if (!value || !options.some((option) => option.value === value)) return null;
+  return { score: getScore(options, value), max: maxOptionScore(options) };
+}
+
+function scoreParts(state: EstimatorState): { score: number; maxPossible: number } {
+  const parts = [
+    answeredPart(teamSizeOptions, state.teamSize),
+    answeredPart(workflowOptions, state.workflowType),
+    answeredPart(frequencyOptions, state.frequency),
+    answeredPart(ownershipOptions, state.ownership),
+    answeredPart(examplesOptions, state.examples),
+    answeredPart(impactOptions, state.impact),
+    answeredPart(urgencyOptions, state.urgency),
+  ];
+  let score = 0;
+  let maxPossible = 0;
+  for (const part of parts) {
+    if (!part) continue;
+    score += part.score;
+    maxPossible += part.max;
+  }
+  if (state.tools.length > 0) {
+    score += Math.min(state.tools.length, 3);
+    maxPossible += 3;
+  }
+  return { score, maxPossible };
+}
+
+function bandFor(state: EstimatorState): EstimatorResult["band"] {
+  const { score, maxPossible } = scoreParts(state);
+  const ratio = maxPossible === 0 ? 0 : score / maxPossible;
+  if (ratio >= READY_RATIO && state.frequency !== "occasional" && state.impact !== "low-impact") return "ready";
+  if (ratio >= CLOSE_RATIO) return "close";
+  return "early";
 }
 
 function snapshotCta(work: WorkflowPhrase | null): string {
@@ -312,46 +418,42 @@ function snapshotCta(work: WorkflowPhrase | null): string {
 
 /** Scores a workflow the same way on the homepage check and the full estimator. */
 export function calculateEstimatorResult(state: EstimatorState): EstimatorResult {
-  const score = scoreEstimator(state);
+  const { score } = scoreParts(state);
+  const band = bandFor(state);
   const work = workflowPhrase(state);
-  const takeaways = estimatorTakeaways(state);
-  const nextStep = snapshotCta(work);
-  const limitNote = RESULT_LIMIT;
+  const takeaways = takeawaysFor(state, band, work);
+  const shared = {
+    score,
+    nextStep: snapshotCta(work),
+    takeaways,
+    limitNote: RESULT_LIMIT,
+  };
 
-  if (score >= STRONG_STARTING_SCORE) {
+  if (band === "ready") {
     return {
-      score,
-      band: "ready",
+      ...shared,
+      band,
       headline: readyHeadline(work),
-      recommendation: readyEcho(state),
-      nextStep,
-      takeaways,
-      limitNote,
+      recommendation: readyEcho(state, work),
       honesty: null,
     };
   }
 
-  if (score >= PROMISING_SCORE) {
+  if (band === "close") {
     return {
-      score,
-      band: "close",
+      ...shared,
+      band,
       headline: closeHeadline(work),
-      recommendation: closeEcho(state),
-      nextStep,
-      takeaways,
-      limitNote,
+      recommendation: closeEcho(state, work),
       honesty: null,
     };
   }
 
   return {
-    score,
-    band: "early",
-    headline: work ? `Start smaller than ${work.sentence}.` : "Start with one workflow.",
+    ...shared,
+    band,
+    headline: earlyHeadline(work),
     recommendation: earlyEcho(state, work),
-    nextStep,
-    takeaways,
-    limitNote,
     honesty: "You may not need outside help yet. If that changes, we're here.",
   };
 }

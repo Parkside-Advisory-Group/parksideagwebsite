@@ -4,12 +4,20 @@ import test from "node:test";
 import { getBookingUrl } from "../lib/booking";
 import {
   ESTIMATOR_MAX_SCORE,
-  STRONG_STARTING_SCORE,
   buildEstimatorHref,
   buildIntakeHref,
   calculateEstimatorResult,
+  examplesOptions,
+  frequencyOptions,
+  impactOptions,
   initialEstimatorState,
+  ownershipOptions,
   readEstimatorContext,
+  teamSizeOptions,
+  toolOptions,
+  urgencyOptions,
+  workflowOptions,
+  type EstimatorState,
 } from "../lib/opportunity/estimator";
 
 const strongState = {
@@ -31,7 +39,7 @@ test("calculateEstimatorResult echoes the visitor's answers", () => {
   assert.equal(ready.headline, "Your estimate follow-up is ready to fix.");
   assert.equal(
     ready.recommendation,
-    "It happens several times a day, one person owns the next step, and when it slips it costs you lost work and slow replies.",
+    "It happens several times a day, one person owns the next step, and when it slips it costs you jobs and slow replies.",
   );
   assert.equal(ready.nextStep, "Book a Snapshot on your estimate follow-up");
   assert.equal(ready.takeaways.working, "You have an owner and a recent example. That's most of the work.");
@@ -51,23 +59,30 @@ test("calculateEstimatorResult echoes the visitor's answers", () => {
   assert.equal(echoed.headline, "Your estimate follow-up is ready to fix.");
   assert.equal(
     echoed.recommendation,
-    "It happens every day, one person owns the next step, and when it slips it costs you lost work and slow replies.",
+    "It happens every day, one person owns the next step, and when it slips it costs you jobs and slow replies.",
   );
   assert.equal(
     echoed.takeaways.leak,
     "The gap between email and spreadsheets, where a job sits until someone remembers it.",
   );
 
-  const promising = calculateEstimatorResult({
+  const compactReady = calculateEstimatorResult({
     ...initialEstimatorState,
     workflowType: "estimate-follow-up",
     frequency: "daily",
-    ownership: "shared-owner",
+    ownership: "clear-owner",
     impact: "high-impact",
   });
-  assert.equal(promising.score, 10);
-  assert.equal(promising.band, "early");
-  assert.ok(promising.score < STRONG_STARTING_SCORE);
+  assert.equal(compactReady.band, "ready");
+
+  const compactWeekly = calculateEstimatorResult({
+    ...initialEstimatorState,
+    workflowType: "lead-intake",
+    frequency: "weekly",
+    ownership: "clear-owner",
+    impact: "high-impact",
+  });
+  assert.notEqual(compactWeekly.band, "early");
 
   const close = calculateEstimatorResult({
     ...initialEstimatorState,
@@ -104,6 +119,54 @@ test("calculateEstimatorResult echoes the visitor's answers", () => {
   assert.equal(unnamed.headline, "Start with one workflow.");
   assert.equal(unnamed.nextStep, "Book a free Snapshot");
   assert.equal(unnamed.takeaways.leak, null);
+});
+
+test("result copy stays grammatical across the answer matrix", () => {
+  const workflows = ["", ...workflowOptions.map((option) => option.value)];
+  const frequencies = ["", ...frequencyOptions.map((option) => option.value)];
+  const owners = ["", ...ownershipOptions.map((option) => option.value)];
+  const impacts = ["", ...impactOptions.map((option) => option.value)];
+  const extras: EstimatorState[] = [
+    initialEstimatorState,
+    {
+      ...initialEstimatorState,
+      teamSize: teamSizeOptions[0].value,
+      tools: toolOptions.slice(0, 2),
+      examples: examplesOptions[0].value,
+      urgency: urgencyOptions[0].value,
+    },
+  ];
+  const broken = /\b(Missed calls|Reports|Handoffs|Customer updates|They) happens\b|costs you mostly|undefined|\{|\}| {2}|Four questions/;
+
+  for (const workflowType of workflows) {
+    for (const frequency of frequencies) {
+      for (const ownership of owners) {
+        for (const impact of impacts) {
+          for (const extra of extras) {
+            const result = calculateEstimatorResult({
+              ...extra,
+              workflowType,
+              frequency,
+              ownership,
+              impact,
+            });
+            const lines = [
+              result.headline,
+              result.recommendation,
+              result.takeaways.working,
+              result.takeaways.leak ?? "",
+              result.takeaways.next,
+              result.limitNote,
+            ];
+            for (const line of lines) assert.doesNotMatch(line, broken, line);
+            if (frequency === "occasional" || impact === "low-impact") {
+              assert.notEqual(result.band, "ready");
+            }
+          }
+        }
+      }
+    }
+  }
 });
 
 test("estimator links carry whitelisted answers into intake", () => {

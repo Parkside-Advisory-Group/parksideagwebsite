@@ -60,10 +60,10 @@ await check(
   "All four capability selections produce the corresponding detail",
   async () => {
     const titles = [
-      "Every inquiry. A next step.",
-      "Less assembling. More understanding.",
-      "A clear owner. At every turn.",
-      "Intelligence with a purpose.",
+      "Every inquiry gets an owner.",
+      "One view of open work.",
+      "The next person has the details.",
+      "AI writes the draft. You send it.",
     ];
     for (let i = 0; i < 4; i++) {
       await page.locator(".workflow-options button").nth(i).click();
@@ -152,7 +152,7 @@ await check(
     assert.equal(await page.locator(".estimator-score").count(), 0);
     assert.match(
       await page.locator(".estimator-result").innerText(),
-      /Your missed calls are ready to fix/,
+      /Your missed-call follow-up is ready to fix/,
     );
     assert.match(
       await page.locator(".estimator-result").innerText(),
@@ -194,7 +194,7 @@ await check(
     await mobile.getByRole("button", { name: "Open menu" }).click();
     await mobile
       .locator(".atelier-menu-panel")
-      .getByRole("link", { name: /Who we are/ })
+      .getByRole("link", { name: /^About$/ })
       .click();
     await mobile.waitForURL("**/about");
     assert.notEqual(
@@ -251,7 +251,7 @@ await check(
     assert(box && box.y >= 75 && box.y < 200, JSON.stringify(box));
     assert.match(
       await mobile.locator(".workflow-detail h3").innerText(),
-      /A clear owner/,
+      /The next person has the details/,
     );
   },
 );
@@ -322,6 +322,56 @@ await check(
     });
   },
 );
+await check("Keyboard-only homepage check never leaves focus on the body", async () => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(base, { waitUntil: "networkidle" });
+  const choice = page.locator("#workflow-readiness .readiness-options button").first();
+  await choice.focus();
+  await page.keyboard.press("Enter");
+  const tag = await page.evaluate(() => document.activeElement?.tagName ?? "BODY");
+  assert.notEqual(tag, "BODY");
+});
+await check("Full estimator result receives focus", async () => {
+  await page.goto(base + "/opportunity-estimator", { waitUntil: "networkidle" });
+  for (const label of ["Estimate follow-up", "Daily", "One person", "Lost work or slow replies"]) {
+    await page.getByRole("radio", { name: label, exact: true }).check();
+  }
+  await page.getByRole("button", { name: /See the next step/ }).click();
+  await page.waitForFunction(() => document.activeElement?.closest(".estimator-result"));
+});
+await check("No horizontal overflow at 360, 390, and 1280", async () => {
+  for (const width of [360, 390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/", "/opportunity-estimator", "/intake", "/services"]) {
+      await page.goto(base + route, { waitUntil: "domcontentloaded" });
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+        `${route} ${width}`,
+      );
+    }
+  }
+});
+await check("Intake success shows no lead score", async () => {
+  await page.route("**/api/intake", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "ok", correlationId: "PS-INTAKE-TEST" }),
+    }),
+  );
+  await page.goto(base + "/intake", { waitUntil: "networkidle" });
+  await page.locator("#name").fill("Dana Prospect");
+  await page.locator("#email").fill("dana@example.com");
+  await page.locator("#business-name").fill("Prospect Co");
+  await page.locator("#primary-pain").fill("Estimate follow-up goes quiet.");
+  await page.locator("#current-process").fill("The office checks email when someone remembers.");
+  await page.getByRole("checkbox", { name: /permission/i }).check();
+  await page.getByRole("button", { name: "Send to Anthony" }).click();
+  await page.getByText("Got it. Anthony will reply by email").waitFor();
+  assert.equal((await page.locator("main").innerText()).includes("Lead score"), false);
+  await page.unroute("**/api/intake");
+});
 await check("Security Check page states the fee and the disclaimer", async () => {
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await p.goto(base + "/security-check", { waitUntil: "networkidle" });

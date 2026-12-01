@@ -48,7 +48,6 @@ test("validateIntakeSubmission rejects missing required fields and permission", 
     "Name is required.",
     "A valid email is required.",
     "Business name is required.",
-    "Business type is required.",
     "Primary workflow pain is required.",
     "Current process is required.",
     "Permission to follow up is required."
@@ -60,7 +59,6 @@ test("validateIntakeSubmission returns field errors for empty or malformed paylo
     "Name is required.",
     "A valid email is required.",
     "Business name is required.",
-    "Business type is required.",
     "Primary workflow pain is required.",
     "Current process is required.",
     "Permission to follow up is required."
@@ -76,17 +74,21 @@ test("validateIntakeSubmission returns field errors for empty or malformed paylo
   );
 });
 
-test("validateIntakeSubmission blocks pricing promises and credential requests", () => {
+test("validateIntakeSubmission accepts real operating detail and rejects pasted secrets", () => {
+  assert.deepEqual(
+    validateIntakeSubmission({
+      ...completeSubmission,
+      industry: "",
+      estimatedBusinessImpact: "$4,000 a month in lost jobs",
+      currentProcess: "techs login to the dispatch app"
+    }),
+    []
+  );
   const errors = validateIntakeSubmission({
     ...completeSubmission,
-    desiredOutcome: "Guarantee exact savings for a fixed price of $500.",
-    currentProcess: "The form includes a password and private key."
+    currentProcess: "password: hunter2"
   });
-
-  assert.deepEqual(errors, [
-    "Please avoid final pricing or guaranteed savings claims in intake.",
-    "Do not submit passwords, logins, API secrets, or private credentials."
-  ]);
+  assert.deepEqual(errors, ["Please don't include passwords or keys. Describe the step instead."]);
 });
 
 test("scoreLead assigns the highest tier for a clear recurring high-impact lead", () => {

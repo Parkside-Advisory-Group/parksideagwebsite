@@ -8,7 +8,7 @@ import { LedgerMotion } from "../components/LedgerMotion";
 import { WorkflowExplorer } from "../components/experience/WorkflowExplorer";
 import { WorkflowTeardown } from "../components/WorkflowTeardown";
 import { CompactReadiness } from "../components/CompactReadiness";
-import { heroCta, heroHeadline, primaryCta, securityCheckDisclaimer } from "../lib/content";
+import { goodFit, heroCta, heroHeadline, notYet, primaryCta, securityCheckDisclaimer } from "../lib/content";
 import { fieldNotes } from "../lib/field-notes";
 import { createRouteMetadata } from "../lib/metadata";
 import {
@@ -21,8 +21,9 @@ import {
 } from "../lib/structured-data";
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "AI & Workflow Automation for Small Businesses | Parkside",
-  description: "Most work isn't lost. It stalls. Book a free Snapshot with Anthony.",
+  title: "AI & Workflow Help for NWI & Chicagoland Firms | Parkside",
+  description:
+    "Most work isn't lost. It stalls. Parkside finds where estimates, follow-ups and handoffs stall for 5–75 person firms in Northwest Indiana and Chicagoland.",
   path: "/",
 });
 
@@ -31,7 +32,7 @@ const structuredData = createPageStructuredData({
   path: "/",
   name: "Parkside Advisory Group",
   description:
-    "Practical AI and workflow automation that give your business room to move.",
+    "Parkside finds where estimates, follow-ups and handoffs stall for owner-led firms of 5–75 people, puts a name on each one, and uses simple AI to do the chasing.",
   breadcrumbItems: createHomeBreadcrumbItems(),
   mainEntity: [
     referenceNode(professionalServiceId),
@@ -39,7 +40,6 @@ const structuredData = createPageStructuredData({
   ],
 });
 
-const statement = "Work rarely stops. It waits.";
 const steps = [
   {
     number: "01",
@@ -70,7 +70,7 @@ const steps = [
     title: "Build and stay.",
     body: "Quoted after the Blueprint.",
     detail: "BUILD",
-    link: "/services",
+    link: "/services#build",
     cta: "See Build",
   },
 ];
@@ -111,9 +111,9 @@ export default function HomePage() {
               </TrackedLink>
               <TrackedLink
                 className="atelier-button outline-button"
-                href="/opportunity-estimator"
+                href="#workflow-readiness"
                 eventName="estimator_cta_click"
-                eventProperties={{ location: "home_hero", href: "/opportunity-estimator" }}
+                eventProperties={{ location: "home_hero", href: "#workflow-readiness" }}
               >
                 Find your stall: 2 minutes <span aria-hidden="true"><LineArrow /></span>
               </TrackedLink>
@@ -138,7 +138,6 @@ export default function HomePage() {
             <em>goes quiet.</em>
           </h2>
           <p>One job, four steps, and the day it stopped moving.</p>
-          <p>An illustrative example. Not a client result.</p>
         </div>
         <WorkflowTeardown />
       </section>
@@ -157,20 +156,6 @@ export default function HomePage() {
             <p>Four questions. Two minutes. Your answer in plain words.</p>
           </div>
           <CompactReadiness />
-        </div>
-      </section>
-
-      <section id="perspective" className="atelier-perspective atelier-pad">
-        <h2 className="atelier-statement">
-          {statement.split(" ").map((word, index) => (
-            <span key={index} className="statement-word">
-              {word}{" "}
-            </span>
-          ))}
-        </h2>
-        <div className="perspective-bottom" data-reveal>
-          <span className="perspective-symbol" aria-hidden="true" />
-          <p>On a callback, a reply or a handoff nobody owns.</p>
         </div>
       </section>
 
@@ -221,7 +206,6 @@ export default function HomePage() {
       <section className="security-band atelier-pad" id="security-check" aria-labelledby="security-title">
         <div className="atelier-section-meta">
           <span className="atelier-label">SECURITY CHECK</span>
-          <span className="atelier-label">$500</span>
         </div>
         <div className="security-layout">
           <div data-reveal>
@@ -278,6 +262,24 @@ export default function HomePage() {
         <div className="atelier-section-heading" data-reveal>
           <h2>Who this is for.</h2>
           <p>Owner-led firms of 5–75 people where one workflow keeps slipping.</p>
+        </div>
+        <div className="fit-columns">
+          <div>
+            <h3>A good fit</h3>
+            <ul>
+              {goodFit.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Not yet</h3>
+            <ul>
+              {notYet.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -280,7 +280,7 @@ body {
   z-index: 2;
 }
 .atelier-hero-topline .atelier-label {
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.18em;
   color: #f6f1e8bb;
 }
@@ -1066,7 +1066,7 @@ body {
   gap: 10px;
 }
 .atelier-footer-top .atelier-label {
-  font-size: 7px;
+  font-size: 11px;
   margin-bottom: 8px;
   color: var(--ink-soft);
 }

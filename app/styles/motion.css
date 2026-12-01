@@ -163,8 +163,6 @@
   }
 
   .hhv-dot-live,
-  .intake-diag-dot-live,
-  .intake-diag-scan-bar-live span,
   .hero-scroll-cue::after {
     animation: none !important;
   }

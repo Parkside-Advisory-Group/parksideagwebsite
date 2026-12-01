@@ -64,7 +64,6 @@ export default function ContractorsPage() {
         <div className="container">
           <p className="eyebrow">Illustrative teardown</p>
           <h2 className="section-title">From the call to a next step.</h2>
-          <p className="lede">An illustrative example. Not a client result.</p>
           <WorkflowTeardown />
           <div className="button-row">
             <Link className="btn" href="/intake">

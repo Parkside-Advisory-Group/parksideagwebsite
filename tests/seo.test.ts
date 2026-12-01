@@ -62,7 +62,8 @@ test("article metadata identifies the author, publication date, canonical and ac
     assert.deepEqual(openGraph.authors, [fieldNoteAuthor.url]);
     assert.equal(openGraph.section, note.category);
     assert.ok(JSON.stringify(metadata.twitter).includes('"alt":'));
-    assert.ok(JSON.stringify(metadata.twitter).includes("https://parksideag.com/assets/atelier/social-cover.jpg"));
+    assert.ok(JSON.stringify(metadata.twitter).includes("https://parksideag.com/opengraph-image"));
+    assert.equal(JSON.stringify(metadata).includes("Make room for what matters"), false);
   }
   assert.deepEqual(createRouteMetadata({ title: "Parkside Advisory Group", description: "Example", path: "/" }).title,
     { absolute: "Parkside Advisory Group" });

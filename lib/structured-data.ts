@@ -14,7 +14,7 @@ export const websiteId = `${siteUrl}/#website`;
 export const fieldNoteAuthor = {
   id: `${siteUrl}/about#anthony-mora`,
   name: "Anthony Mora",
-  jobTitle: "Consulting Partner",
+  jobTitle: "Founder",
   url: `${siteUrl}/about`,
 };
 
@@ -82,7 +82,8 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
         name: "Parkside Advisory Group",
         url: siteUrl,
         email: contactEmail,
-        logo: `${siteUrl}/brand/icons/favicon.svg`,
+        logo: `${siteUrl}/brand/icons/apple-touch-icon.png`,
+        founder: { "@id": `${siteUrl}/about#anthony-mora` },
         hasOfferCatalog: { "@id": offerCatalogId },
         areaServed: [
           { "@type": "Country", name: "United States" },
@@ -106,7 +107,12 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
           "AI agent implementation",
           "Business process improvement"
         ],
-        areaServed: "United States"
+        areaServed: [
+          { "@type": "Country", name: "United States" },
+          { "@type": "State", name: "Indiana" },
+          { "@type": "AdministrativeArea", name: "Northwest Indiana" },
+          { "@type": "AdministrativeArea", name: "Greater Chicagoland" }
+        ]
       },
       {
         "@type": "OfferCatalog",
@@ -117,8 +123,11 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
           { "@type": "Offer", price: SECURITY_CHECK_FEE_USD, priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Security Check" } },
           {
             "@type": "Offer",
-            price: BLUEPRINT_FROM_USD,
-            priceCurrency: "USD",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: BLUEPRINT_FROM_USD,
+              priceCurrency: "USD"
+            },
             description: "Blueprint from $1,500.",
             itemOffered: { "@type": "Service", name: "Blueprint" }
           },
@@ -184,7 +193,12 @@ export function createOfferServiceNode(offer: Offer, path: string): JsonValue {
     provider: { "@id": organizationId },
     serviceType: offer.name,
     audience: { "@type": "Audience", audienceType: offer.bestFor },
-    areaServed: "United States",
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "State", name: "Indiana" },
+      { "@type": "AdministrativeArea", name: "Northwest Indiana" },
+      { "@type": "AdministrativeArea", name: "Greater Chicagoland" }
+    ],
     url: absoluteUrl(path)
   };
 }

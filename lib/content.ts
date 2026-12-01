@@ -1,4 +1,5 @@
 export interface Offer {
+  id: string;
   name: string;
   summary: string;
   bestFor: string;
@@ -6,6 +7,18 @@ export interface Offer {
   feeLabel: string;
   href: string;
 }
+
+export const goodFit = [
+  "Work that repeats every week",
+  "Someone who can own the fix",
+  "One recent job we can look at",
+];
+
+export const notYet = [
+  "You want a strategy deck, not a fix",
+  "No one can own the change",
+  "You'd need to send passwords (please don't)",
+];
 
 export interface UseCase {
   title: string;
@@ -42,6 +55,7 @@ export const securityCheckDeliverables = [
 
 export const offers: Offer[] = [
   {
+    id: "snapshot",
     name: "Snapshot",
     feeLabel: "Free",
     href: "/intake",
@@ -50,6 +64,7 @@ export const offers: Offer[] = [
     outcomes: ["Where work stalls", "What to do first", "What to leave alone"]
   },
   {
+    id: "security-check",
     name: "Security Check",
     feeLabel: "$500",
     href: "/security-check",
@@ -58,6 +73,7 @@ export const offers: Offer[] = [
     outcomes: securityCheckDeliverables
   },
   {
+    id: "blueprint",
     name: "Blueprint",
     feeLabel: "From $1,500",
     href: "/blueprint",
@@ -66,9 +82,10 @@ export const offers: Offer[] = [
     outcomes: ["Owners and next steps", "What to build first", "Where a person decides"]
   },
   {
+    id: "build",
     name: "Build",
     feeLabel: "Quoted after the Blueprint",
-    href: "/services",
+    href: "/services#build",
     summary: "We build it inside the tools you already use, and stay to keep it running.",
     bestFor: "A team with a Blueprint in hand.",
     outcomes: ["The system, in use", "A person in control", "Support after launch"]

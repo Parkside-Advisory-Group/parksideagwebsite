@@ -34,7 +34,11 @@ const introductions = {
     eyebrow: "Snapshot",
     title: "Book a free Snapshot.",
     lede: "Tell us one workflow. No passwords.",
-    next: ["We review one workflow.", "You get a Snapshot.", "Then Security Check, Blueprint, or Build."]
+    next: [
+      "You tell us one workflow. No passwords.",
+      "Anthony replies to set up 20 minutes.",
+      "You get where it stalls, the first fix, and a straight answer, even if it's 'not yet.'"
+    ]
   },
   "security-check": {
     eyebrow: "Security Check",

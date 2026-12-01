@@ -5,11 +5,12 @@ import Link from "next/link";
 /**
  * Portrait slot for Anthony Mora.
  * Replace public/images/anthony-mora.jpg with his photograph when it arrives.
- * Keep this alt text. Do not use a generated image of him.
+ * Restore "Anthony Mora, founder of Parkside Advisory Group" when the real photo lands.
+ * Do not use a generated image of him.
  */
 export const founderPortrait = {
   src: "/images/anthony-mora.jpg",
-  alt: "Anthony Mora, founder of Parkside Advisory Group",
+  alt: "Anthony Mora monogram. Photograph to come.",
   width: 800,
   height: 1000
 };

@@ -2,7 +2,9 @@
 
 Primary site: https://parksideag.com
 
-Parkside helps operators put an owner on work that stalls.
+Most work isn't lost. It stalls.
+
+Parkside helps owner-led firms of 5–75 people put an owner on work that stalls.
 
 ## Offers
 
@@ -11,7 +13,7 @@ Parkside helps operators put an owner on work that stalls.
 - Blueprint, from $1,500: https://parksideag.com/blueprint
 - Build, quoted after the Blueprint: https://parksideag.com/services
 
-The Security Check is a practical operations and risk review. It is not a penetration test, audit, or certification. It is not legal, compliance, or insurance advice, and it does not guarantee against a breach.
+The AI-Ready Security Check is a practical operations and risk review. It is not a penetration test, audit, or certification. It is not legal, compliance, or insurance advice, and it does not guarantee against a breach. The client's IT provider or a qualified security firm should carry out any IT changes.
 
 ## Pages
 

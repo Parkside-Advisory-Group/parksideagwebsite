@@ -64,12 +64,14 @@ export function buildLeadSummary(submission: IntakeSubmission): LeadSummary {
   const workflowCategory = categorizeWorkflow(submission);
   const recommendedFollowUp =
     leadTier === "high priority" || leadTier === "good fit"
-      ? "Invite the prospect to an AI Operations Blueprint discussion and review workflow scope, tool access, and implementation readiness."
+      ? "Invite the prospect to a Blueprint discussion and review workflow scope, tool access, and implementation readiness."
       : "Send a practical follow-up asking for more detail on recurrence, business impact, and current tools before scheduling.";
 
   return {
     prospect: submission.name,
-    business: `${submission.businessName} (${submission.industry})`,
+    business: submission.industry
+      ? `${submission.businessName} (${submission.industry})`
+      : submission.businessName,
     contact: [submission.email, submission.phone].filter(Boolean).join(" | "),
     primaryPain: submission.primaryPain,
     workflowCategory,
@@ -79,7 +81,7 @@ export function buildLeadSummary(submission: IntakeSubmission): LeadSummary {
     urgency: submission.urgency,
     leadScore,
     leadTier,
-    recommendedOffer: "AI Operations Blueprint",
+    recommendedOffer: "Blueprint",
     recommendedFollowUp,
     risksAndNotes: [
       submission.permissionToFollowUp ? "Permission to follow up granted." : "No follow-up permission granted.",
@@ -138,7 +140,7 @@ export async function createIntakeRecord(submission: IntakeSubmission): Promise<
     phone: submission.phone,
     business_name: submission.businessName,
     website: submission.website,
-    industry: submission.industry,
+    industry: submission.industry ?? "",
     primary_pain: submission.primaryPain,
     workflow_category: guidance.summary.workflowCategory,
     current_process: submission.currentProcess,
