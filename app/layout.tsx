@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Parkside Advisory Group",
   },
   description:
-    "Estimates shouldn't go quiet. Book a free Snapshot.",
+    "Most work isn't lost. It stalls. Book a free Snapshot with Anthony.",
   metadataBase: new URL("https://parksideag.com"),
   alternates: {
     canonical: "https://parksideag.com/",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI & Workflow Automation for Small Businesses | Parkside",
     description:
-      "Estimates shouldn't go quiet. Book a free Snapshot.",
+      "Most work isn't lost. It stalls. Book a free Snapshot with Anthony.",
     url: "https://parksideag.com",
     siteName: "Parkside Advisory Group",
     locale: "en_US",

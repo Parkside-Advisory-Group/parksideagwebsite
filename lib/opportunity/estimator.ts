@@ -17,7 +17,7 @@ export interface EstimatorOption {
 
 export interface EstimatorTakeaways {
   working: string;
-  leak: string;
+  leak: string | null;
   next: string;
 }
 
@@ -28,6 +28,8 @@ export interface EstimatorResult {
   recommendation: string;
   nextStep: string;
   takeaways: EstimatorTakeaways;
+  limitNote: string;
+  honesty: string | null;
 }
 
 export const STRONG_STARTING_SCORE = 18;
@@ -109,51 +111,189 @@ function pickOption(params: ParamSource, key: string, options: EstimatorOption[]
   return options.some((option) => option.value === value) ? value : "";
 }
 
-/** Three lines for the owner: what is working, where time leaks, and the one next step. */
-export function estimatorTakeaways(state: EstimatorState): EstimatorTakeaways {
-  const namedWork = state.workflowType !== "" && state.workflowType !== "broad-ai";
-  const repeats = state.frequency !== "" && state.frequency !== "occasional";
+const RESULT_LIMIT =
+  "Built from your answers. Four questions can't see the whole job, so treat this as a starting point.";
 
-  const working = state.ownership === "clear-owner"
-    ? "Someone owns the next step."
-    : repeats
-      ? "The work repeats."
-      : namedWork
-        ? "You named the work."
-        : state.tools.length > 0
-          ? "The work already has a home."
-          : "You can see the stall.";
-
-  const leak = state.ownership === "no-owner"
-    ? "The next step has no owner."
-    : state.ownership === "shared-owner"
-      ? "More than one person owns it."
-      : state.workflowType === "broad-ai"
-        ? "No single workflow is named."
-        : state.frequency === "occasional"
-          ? "It does not repeat often."
-          : state.examples === "no-examples"
-            ? "There is no recent example."
-            : state.examples === "examples-scattered"
-              ? "The examples are hard to find."
-              : state.impact === "low-impact"
-                ? "The cost is still small."
-                : "Time leaks between steps.";
-
-  const next = state.ownership === "no-owner" || state.ownership === "shared-owner"
-    ? "Name one person."
-    : !namedWork
-      ? "Pick one workflow."
-      : state.examples === "no-examples"
-        ? "Pull one recent example."
-        : "Bring one recent job.";
-
-  return { working, leak, next };
+interface WorkflowPhrase {
+  sentence: string;
+  plural: boolean;
+  job: string;
 }
 
-/** Scores a workflow the same way on the homepage check and the full estimator. */
-export function calculateEstimatorResult(state: EstimatorState): EstimatorResult {
-  const score =
+const workflowPhrases: Record<string, WorkflowPhrase> = {
+  "lead-intake": { sentence: "missed calls", plural: true, job: "missed call" },
+  "estimate-follow-up": { sentence: "estimate follow-up", plural: false, job: "estimate follow-up job" },
+  "customer-updates": { sentence: "customer updates", plural: true, job: "customer update" },
+  "manual-reporting": { sentence: "reports", plural: true, job: "report" },
+  "internal-handoffs": { sentence: "handoffs", plural: true, job: "handoff" },
+};
+
+const oftenPhrases: Record<string, string> = {
+  "daily-multiple": "several times a day",
+  daily: "every day",
+  weekly: "every week",
+  occasional: "now and then",
+};
+
+const ownerPhrases: Record<string, string> = {
+  "clear-owner": "one person owns the next step",
+  "shared-owner": "a few people share the next step",
+  "no-owner": "no one owns the next step",
+};
+
+const costPhrases: Record<string, string> = {
+  "high-impact": "lost work and slow replies",
+  "medium-impact": "work you can't see",
+  "low-impact": "mostly convenience",
+};
+
+const toolPhrases: Record<string, string> = {
+  Email: "email",
+  Spreadsheets: "spreadsheets",
+  CRM: "CRM",
+  Calendar: "calendar",
+  "Phone or text": "phone or text",
+  "A task list": "a task list",
+};
+
+function workflowPhrase(state: EstimatorState): WorkflowPhrase | null {
+  return workflowPhrases[state.workflowType] ?? null;
+}
+
+function toolNames(state: EstimatorState): string[] {
+  return state.tools.map((tool) => toolPhrases[tool] ?? tool.toLowerCase());
+}
+
+function capitalize(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function readyHeadline(work: WorkflowPhrase | null): string {
+  if (!work) return "This work is ready to fix.";
+  return work.plural ? `Your ${work.sentence} are ready to fix.` : `Your ${work.sentence} is ready to fix.`;
+}
+
+function readyEcho(state: EstimatorState): string {
+  const often = oftenPhrases[state.frequency] ?? null;
+  const owner = ownerPhrases[state.ownership] ?? null;
+  const cost = costPhrases[state.impact] ?? null;
+  if (often && owner && cost) {
+    return `It happens ${often}, ${owner}, and when it slips it costs you ${cost}.`;
+  }
+  if (often && owner) return `It happens ${often}, and ${owner}.`;
+  if (often && cost) return `It happens ${often}, and when it slips it costs you ${cost}.`;
+  if (owner && cost) return `${capitalize(owner)}, and when it slips it costs you ${cost}.`;
+  if (often) return `It happens ${often}.`;
+  if (owner) return `${capitalize(owner)}.`;
+  if (cost) return `When it slips it costs you ${cost}.`;
+  return "The repeated work is clear enough to look at.";
+}
+
+function readyWorking(state: EstimatorState): string {
+  const owner = state.ownership === "clear-owner";
+  const example = state.examples === "examples-ready";
+  if (owner && example) return "You have an owner and a recent example. That's most of the work.";
+  if (owner) return "You have an owner. That's most of the work.";
+  if (example) return "You have a recent example. That's most of the work.";
+  return "The work is clear enough to look at.";
+}
+
+function toolGap(state: EstimatorState): string | null {
+  const [first, second] = toolNames(state);
+  if (!first || !second) return null;
+  return `The gap between ${first} and ${second}, where a job sits until someone remembers it.`;
+}
+
+function daysBetweenSteps(): string {
+  return "The days between steps, when nothing tells anyone to act.";
+}
+
+function ownershipLeak(state: EstimatorState): string | null {
+  if (state.ownership === "shared-owner") return "Shared work waits. Everyone assumes someone else has it.";
+  if (state.ownership === "no-owner") return "No one owns the next step, so nothing triggers it.";
+  if (state.examples === "examples-scattered") return "The examples are spread out, so the stall is hard to see.";
+  return null;
+}
+
+function bringJob(work: WorkflowPhrase | null): string {
+  const job = work?.job ?? "job";
+  return `Bring one recent ${job} to a free Snapshot. We'll show you the day it stalled and the first fix.`;
+}
+
+function closeHeadline(work: WorkflowPhrase | null): string {
+  if (!work) return "One thing is loose.";
+  return `Your ${work.sentence} ${work.plural ? "are" : "is"} close. One thing is loose.`;
+}
+
+function closeEcho(state: EstimatorState): string {
+  const often = oftenPhrases[state.frequency] ?? null;
+  const owner = ownerPhrases[state.ownership] ?? null;
+  const cost = costPhrases[state.impact] ?? null;
+  const sharedWait = state.ownership === "shared-owner" ? ", so it waits for whoever sees it first" : "";
+  const ownerClause = owner ? `${owner}${sharedWait}` : null;
+  if (often && cost && ownerClause) {
+    return `It happens ${often} and costs you ${cost}. But ${ownerClause}.`;
+  }
+  if (often && cost) return `It happens ${often} and costs you ${cost}.`;
+  if (often && ownerClause) return `It happens ${often}. But ${ownerClause}.`;
+  if (cost && ownerClause) return `It costs you ${cost}. But ${ownerClause}.`;
+  if (ownerClause) return `${capitalize(ownerClause)}.`;
+  if (often) return `It happens ${often}.`;
+  if (cost) return `It costs you ${cost}.`;
+  return "The work is real. One piece is still loose.";
+}
+
+function closeNext(state: EstimatorState, work: WorkflowPhrase | null): string {
+  const looseOwner = state.ownership === "shared-owner" || state.ownership === "no-owner";
+  if (looseOwner) {
+    const onWork = work ? ` on ${work.sentence}` : "";
+    return `Pick one person to own the next step${onWork}. Then bring one example to a free Snapshot.`;
+  }
+  return bringJob(work);
+}
+
+function earlyEcho(state: EstimatorState, work: WorkflowPhrase | null): string {
+  const often = oftenPhrases[state.frequency] ?? null;
+  const cost = costPhrases[state.impact] ?? null;
+  if (!work) return "You haven't picked a workflow yet. That's normal, and it's the first step.";
+  if (state.frequency === "occasional" && often) {
+    return `${capitalize(work.sentence)} happens ${often}, so automating it may not pay back yet.`;
+  }
+  if (state.impact === "low-impact" && cost) {
+    return `Today it's ${cost}. It's worth fixing, but it isn't urgent.`;
+  }
+  return "Start with the one task that repeats.";
+}
+
+/** Lines that echo the visitor's answers. Missing answers are left out, never left as blanks. */
+export function estimatorTakeaways(state: EstimatorState): EstimatorTakeaways {
+  const work = workflowPhrase(state);
+  const score = scoreEstimator(state);
+  if (score >= STRONG_STARTING_SCORE) {
+    return {
+      working: readyWorking(state),
+      leak: toolGap(state) ?? daysBetweenSteps(),
+      next: bringJob(work),
+    };
+  }
+  if (score >= PROMISING_SCORE) {
+    return {
+      working: state.frequency && state.frequency !== "occasional"
+        ? "The work is real and it repeats."
+        : "The work is real.",
+      leak: ownershipLeak(state) ?? toolGap(state) ?? daysBetweenSteps(),
+      next: closeNext(state, work),
+    };
+  }
+  return {
+    working: "You're looking before you buy. That's the right order.",
+    leak: ownershipLeak(state),
+    next: "Pick the one task your team repeats every week. Or book a free Snapshot and we'll pick it together.",
+  };
+}
+
+function scoreEstimator(state: EstimatorState): number {
+  return (
     getScore(teamSizeOptions, state.teamSize) +
     getScore(workflowOptions, state.workflowType) +
     getScore(frequencyOptions, state.frequency) +
@@ -161,19 +301,33 @@ export function calculateEstimatorResult(state: EstimatorState): EstimatorResult
     getScore(ownershipOptions, state.ownership) +
     getScore(examplesOptions, state.examples) +
     getScore(impactOptions, state.impact) +
-    getScore(urgencyOptions, state.urgency);
+    getScore(urgencyOptions, state.urgency)
+  );
+}
 
+function snapshotCta(work: WorkflowPhrase | null): string {
+  if (!work) return "Book a free Snapshot";
+  return `Book a Snapshot on your ${work.sentence}`;
+}
+
+/** Scores a workflow the same way on the homepage check and the full estimator. */
+export function calculateEstimatorResult(state: EstimatorState): EstimatorResult {
+  const score = scoreEstimator(state);
+  const work = workflowPhrase(state);
   const takeaways = estimatorTakeaways(state);
-  const nextStep = "Book a free Snapshot";
+  const nextStep = snapshotCta(work);
+  const limitNote = RESULT_LIMIT;
 
   if (score >= STRONG_STARTING_SCORE) {
     return {
       score,
       band: "ready",
-      headline: "This work can move.",
-      recommendation: "It repeats, and the next step is clear enough to look at.",
+      headline: readyHeadline(work),
+      recommendation: readyEcho(state),
       nextStep,
       takeaways,
+      limitNote,
+      honesty: null,
     };
   }
 
@@ -181,20 +335,24 @@ export function calculateEstimatorResult(state: EstimatorState): EstimatorResult
     return {
       score,
       band: "close",
-      headline: "One thing is loose.",
-      recommendation: "The work is real. The next step is not.",
+      headline: closeHeadline(work),
+      recommendation: closeEcho(state),
       nextStep,
       takeaways,
+      limitNote,
+      honesty: null,
     };
   }
 
   return {
     score,
     band: "early",
-    headline: "Start smaller.",
-    recommendation: "Pick one workflow that repeats.",
+    headline: work ? `Start smaller than ${work.sentence}.` : "Start with one workflow.",
+    recommendation: earlyEcho(state, work),
     nextStep,
     takeaways,
+    limitNote,
+    honesty: "You may not need outside help yet. If that changes, we're here.",
   };
 }
 

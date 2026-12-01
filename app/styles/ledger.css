@@ -24,7 +24,7 @@
 
 .ledger-hero h1 {
   margin: 22px 0 18px;
-  max-width: 11ch;
+  max-width: 12em;
   color: var(--cream);
   font-size: clamp(52px, 5.8vw, 88px);
   font-weight: 450;
@@ -36,9 +36,18 @@
 }
 
 .ledger-hero .hero-description > p {
-  max-width: 38ch;
+  max-width: 42ch;
   font-size: 17px;
   line-height: 1.5;
+}
+
+.ledger-hero .hero-cta-note {
+  display: block;
+  margin-top: 16px;
+  max-width: 36ch;
+  color: rgba(246, 241, 232, 0.78);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .ledger {
@@ -296,7 +305,7 @@
   }
 
   .ledger-hero h1 {
-    font-size: clamp(46px, 13vw, 68px);
+    font-size: clamp(36px, 9.4vw, 52px);
   }
 
   .founder-note,

@@ -30,7 +30,7 @@ export function FounderNote() {
         <span className="atelier-label">Founder</span>
         <h2 id="founder-note-title">Anthony Mora.</h2>
         <p>
-          When work goes quiet, it lost its owner. I put a name on the next step.
+          Work goes quiet when nobody owns the next step. I fix that, one workflow at a time.
         </p>
         <Link className="atelier-text-link" href="/about">
           About Anthony Mora <span aria-hidden="true"><LineArrow /></span>

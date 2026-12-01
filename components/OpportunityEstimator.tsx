@@ -196,18 +196,25 @@ export function OpportunityEstimator() {
                 <span>Working</span>
                 {result.takeaways.working}
               </li>
-              <li>
-                <span>The leak</span>
-                {result.takeaways.leak}
-              </li>
+              {result.takeaways.leak ? (
+                <li>
+                  <span>The leak</span>
+                  {result.takeaways.leak}
+                </li>
+              ) : null}
               <li>
                 <span>Next</span>
                 {result.takeaways.next}
               </li>
             </ul>
+            {result.honesty ? <p>{result.honesty}</p> : null}
+            <p className="estimator-disclaimer">{result.limitNote}</p>
             <div className="button-row">
               <Link className="btn" href={buildIntakeHref(state)}>
                 {result.nextStep}
+              </Link>
+              <Link className="btn ghost" href={buildIntakeHref(state)}>
+                Send this to Anthony
               </Link>
               {result.score >= STRONG_STARTING_SCORE ? (
                 <BookingLink className="btn ghost" />

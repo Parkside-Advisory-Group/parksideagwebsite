@@ -15,13 +15,14 @@ export interface UseCase {
 }
 
 export const primaryCta = "Book a free Snapshot";
-export const secondaryCta = "See the work";
-export const tertiaryCta = "See use cases";
+export const heroCta = "Book a free Snapshot with Anthony";
+export const secondaryCta = "See an example";
+export const tertiaryCta = "Where work stalls";
 
 export const contactEmail = "info@parksideag.com";
 
 /** Homepage hero. Edit this string to change the first line. */
-export const heroHeadline = "Estimates shouldn't go quiet.";
+export const heroHeadline = "Most work isn't lost. It stalls.";
 
 export const SECURITY_CHECK_FEE_USD = 500;
 export const BLUEPRINT_FROM_USD = 1500;
@@ -45,30 +46,30 @@ export const offers: Offer[] = [
     feeLabel: "Free",
     href: "/intake",
     summary: "One workflow. Where it stalls. What to do first.",
-    bestFor: "A first look before you spend.",
+    bestFor: "Before you spend a dollar.",
     outcomes: ["Where work stalls", "What to do first", "What to leave alone"]
   },
   {
     name: "Security Check",
     feeLabel: "$500",
     href: "/security-check",
-    summary: "A clear view of systems, access, and AI risk.",
-    bestFor: securityCheckAudience,
+    summary: "Who has access, where your data lives, and where AI is already in use.",
+    bestFor: "Before you connect AI to customer data.",
     outcomes: securityCheckDeliverables
   },
   {
     name: "Blueprint",
     feeLabel: "From $1,500",
     href: "/blueprint",
-    summary: "A plan for one workflow, with an owner on every step.",
-    bestFor: "A team ready to decide what to build.",
+    summary: "A written plan for one workflow: who owns each step, what to build, where a person decides.",
+    bestFor: "When you're ready to pick what to build.",
     outcomes: ["Owners and next steps", "What to build first", "Where a person decides"]
   },
   {
     name: "Build",
     feeLabel: "Quoted after the Blueprint",
     href: "/services",
-    summary: "We build the system and stay to keep it running.",
+    summary: "We build it inside the tools you already use, and stay to keep it running.",
     bestFor: "A team with a Blueprint in hand.",
     outcomes: ["The system, in use", "A person in control", "Support after launch"]
   }

@@ -459,7 +459,7 @@ export function IntakeAdvisor() {
       >
         {phase === "analyzing"
           ? "Analyzing workflow…"
-          : "Request the Free Snapshot"}
+          : "Send to Anthony"}
       </button>
       {status ? (
         <p className="notice" role="status">

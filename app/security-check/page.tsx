@@ -24,7 +24,7 @@ const checkFee = SECURITY_CHECK_FEE_USD.toLocaleString("en-US", {
 
 export const metadata: Metadata = createRouteMetadata({
   title: "Security Check",
-  description: `Security Check, ${checkFee}. A clear view of systems, access, and AI risk.`,
+  description: `Security Check, ${checkFee}. A clear list of what to fix first.`,
   path: "/security-check"
 });
 
@@ -62,7 +62,7 @@ export default function SecurityCheckPage() {
         <div className="container">
           <p className="eyebrow">Security Check</p>
           <h1 className="page-title">See the risk before you automate.</h1>
-          <p className="lede">Security Check, {checkFee}.</p>
+          <p className="lede">Security Check, {checkFee}. A clear list of what to fix first.</p>
           <div className="button-row">
             <Link className="btn" href="/intake?interest=security-check">
               Request the Security Check

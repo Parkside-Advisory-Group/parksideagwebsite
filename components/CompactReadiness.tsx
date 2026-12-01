@@ -91,9 +91,10 @@ export function CompactReadiness() {
           <p>{result.recommendation}</p>
           <ul className="readiness-takeaways">
             <li>{result.takeaways.working}</li>
-            <li>{result.takeaways.leak}</li>
+            {result.takeaways.leak ? <li>{result.takeaways.leak}</li> : null}
             <li>{result.takeaways.next}</li>
           </ul>
+          {result.honesty ? <p>{result.honesty}</p> : null}
           <div className="readiness-actions">
             <Link className="btn" href={buildEstimatorHref(state)}>
               See the full check

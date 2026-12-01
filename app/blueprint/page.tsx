@@ -61,6 +61,7 @@ export default function BlueprintPage() {
           <p className="eyebrow light">Blueprint</p>
           <h1 className="page-title">A plan for one workflow.</h1>
           <p className="lede">Blueprint from {blueprintFee}. Build is quoted after.</p>
+          <p className="lede">You keep the plan, whether we build it or not.</p>
           <div className="button-row">
             <Link className="btn" href="/intake?interest=blueprint">
               Request the Blueprint

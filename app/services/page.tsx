@@ -47,6 +47,7 @@ export default function ServicesPage() {
             <article className="card" key={offer.name}>
               <h3>{offer.name}</h3>
               <p className="offer-fee">{offer.feeLabel}</p>
+              <p>{offer.bestFor}</p>
               <p>{offer.summary}</p>
               <ul className="plain-list">
                 {offer.outcomes.map((outcome) => (
@@ -62,6 +63,7 @@ export default function ServicesPage() {
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
+          <p className="lede">Scope and price in writing before you pay.</p>
           <Link className="btn" href="/intake">
             {primaryCta}
           </Link>

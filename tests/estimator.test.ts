@@ -24,25 +24,67 @@ const strongState = {
   urgency: "this-quarter",
 };
 
-test("calculateEstimatorResult keeps the score thresholds and owner-facing copy", () => {
+test("calculateEstimatorResult echoes the visitor's answers", () => {
   const ready = calculateEstimatorResult(strongState);
   assert.equal(ready.score, ESTIMATOR_MAX_SCORE);
   assert.equal(ready.band, "ready");
-  assert.equal(ready.headline, "This work can move.");
-  assert.equal(ready.nextStep, "Book a free Snapshot");
-  assert.equal(ready.takeaways.working, "Someone owns the next step.");
+  assert.equal(ready.headline, "Your estimate follow-up is ready to fix.");
+  assert.equal(
+    ready.recommendation,
+    "It happens several times a day, one person owns the next step, and when it slips it costs you lost work and slow replies.",
+  );
+  assert.equal(ready.nextStep, "Book a Snapshot on your estimate follow-up");
+  assert.equal(ready.takeaways.working, "You have an owner and a recent example. That's most of the work.");
+  assert.match(ready.takeaways.leak ?? "", /email and spreadsheets/);
+  assert.equal(ready.honesty, null);
+
+  const echoed = calculateEstimatorResult({
+    ...initialEstimatorState,
+    workflowType: "estimate-follow-up",
+    frequency: "daily",
+    teamSize: "1-5",
+    tools: ["Email", "Spreadsheets"],
+    ownership: "clear-owner",
+    examples: "examples-ready",
+    impact: "high-impact",
+  });
+  assert.equal(echoed.headline, "Your estimate follow-up is ready to fix.");
+  assert.equal(
+    echoed.recommendation,
+    "It happens every day, one person owns the next step, and when it slips it costs you lost work and slow replies.",
+  );
+  assert.equal(
+    echoed.takeaways.leak,
+    "The gap between email and spreadsheets, where a job sits until someone remembers it.",
+  );
 
   const promising = calculateEstimatorResult({
     ...initialEstimatorState,
     workflowType: "estimate-follow-up",
     frequency: "daily",
-    ownership: "clear-owner",
+    ownership: "shared-owner",
     impact: "high-impact",
   });
-  assert.equal(promising.score, 12);
-  assert.equal(promising.band, "close");
-  assert.equal(promising.headline, "One thing is loose.");
+  assert.equal(promising.score, 10);
+  assert.equal(promising.band, "early");
   assert.ok(promising.score < STRONG_STARTING_SCORE);
+
+  const close = calculateEstimatorResult({
+    ...initialEstimatorState,
+    workflowType: "estimate-follow-up",
+    frequency: "weekly",
+    ownership: "shared-owner",
+    examples: "examples-scattered",
+    impact: "high-impact",
+    urgency: "this-quarter",
+    tools: ["Email"],
+    teamSize: "6-20",
+  });
+  assert.equal(close.band, "close");
+  assert.equal(close.headline, "Your estimate follow-up is close. One thing is loose.");
+  assert.match(close.recommendation, /a few people share the next step, so it waits for whoever sees it first/);
+  assert.equal(close.takeaways.leak, "Shared work waits. Everyone assumes someone else has it.");
+  assert.match(close.takeaways.next, /on estimate follow-up/);
 
   const early = calculateEstimatorResult({
     ...initialEstimatorState,
@@ -52,9 +94,16 @@ test("calculateEstimatorResult keeps the score thresholds and owner-facing copy"
     impact: "low-impact",
   });
   assert.equal(early.band, "early");
-  assert.equal(early.headline, "Start smaller.");
-  assert.equal(early.takeaways.leak, "The next step has no owner.");
-  assert.equal(early.takeaways.next, "Name one person.");
+  assert.equal(early.headline, "Start with one workflow.");
+  assert.match(early.recommendation, /haven't picked a workflow/);
+  assert.equal(early.takeaways.leak, "No one owns the next step, so nothing triggers it.");
+  assert.match(early.honesty ?? "", /may not need outside help/);
+  assert.doesNotMatch(`${early.headline} ${early.recommendation} ${early.takeaways.next}`, /\{|undefined|null/);
+
+  const unnamed = calculateEstimatorResult(initialEstimatorState);
+  assert.equal(unnamed.headline, "Start with one workflow.");
+  assert.equal(unnamed.nextStep, "Book a free Snapshot");
+  assert.equal(unnamed.takeaways.leak, null);
 });
 
 test("estimator links carry whitelisted answers into intake", () => {

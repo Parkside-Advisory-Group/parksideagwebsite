@@ -166,7 +166,7 @@ export function Header() {
               <span aria-hidden="true"><LineArrow /></span>
             </Link>
           ))}
-          <p>Practical intelligence. Lasting impact.</p>
+          <p>Work that keeps moving.</p>
         </nav>
       )}
     </header>

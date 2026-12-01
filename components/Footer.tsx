@@ -7,9 +7,7 @@ export function Footer() {
     <footer className="atelier-footer">
       <div className="atelier-footer-top">
         <p>
-          Practical intelligence.
-          <br />
-          Lasting impact.
+          Work that keeps moving.
         </p>
         <div>
           <span className="atelier-label">Explore</span>
@@ -20,7 +18,7 @@ export function Footer() {
         </div>
         <div>
           <span className="atelier-label">Start here</span>
-          <Link href="/intake">Book a free Snapshot</Link>
+          <Link href="/intake">Book a free Snapshot with Anthony</Link>
           <Link href="/opportunity-estimator">Workflow estimator</Link>
           <Link href="/security-check">Security Check</Link>
           <Link href="/blueprint">The Blueprint</Link>

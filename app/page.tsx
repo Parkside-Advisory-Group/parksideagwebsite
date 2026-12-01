@@ -8,7 +8,7 @@ import { LedgerMotion } from "../components/LedgerMotion";
 import { WorkflowExplorer } from "../components/experience/WorkflowExplorer";
 import { WorkflowTeardown } from "../components/WorkflowTeardown";
 import { CompactReadiness } from "../components/CompactReadiness";
-import { heroHeadline, primaryCta, securityCheckDisclaimer } from "../lib/content";
+import { heroCta, heroHeadline, primaryCta, securityCheckDisclaimer } from "../lib/content";
 import { fieldNotes } from "../lib/field-notes";
 import { createRouteMetadata } from "../lib/metadata";
 import {
@@ -22,7 +22,7 @@ import {
 
 export const metadata: Metadata = createRouteMetadata({
   title: "AI & Workflow Automation for Small Businesses | Parkside",
-  description: "Estimates shouldn't go quiet. Book a free Snapshot.",
+  description: "Most work isn't lost. It stalls. Book a free Snapshot with Anthony.",
   path: "/",
 });
 
@@ -39,7 +39,7 @@ const structuredData = createPageStructuredData({
   ],
 });
 
-const statement = "The work between the work.";
+const statement = "Work rarely stops. It waits.";
 const steps = [
   {
     number: "01",
@@ -83,16 +83,23 @@ export default function HomePage() {
         <div className="hero-fine-grid" aria-hidden="true" />
         <div className="atelier-hero-topline">
           <span className="atelier-label">
-            PRACTICAL INTELLIGENCE. LASTING IMPACT.
+            WORK THAT KEEPS MOVING.
           </span>
           <span className="hero-edition atelier-label">
             NORTHWEST INDIANA / CHICAGOLAND
           </span>
         </div>
         <div className="ledger-copy">
-          <h1 id="hero-title">{heroHeadline}</h1>
+          <h1 id="hero-title">
+            {heroHeadline.replace(" It stalls.", "")}
+            <br />
+            It stalls.
+          </h1>
           <div className="hero-description">
-            <p>Put an owner on the next step.</p>
+            <p>
+              We find where your estimates, follow-ups and handoffs stall, put a name on each one, and let simple AI do
+              the chasing.
+            </p>
             <div className="hero-actions">
               <TrackedLink
                 className="atelier-button cream-button"
@@ -100,7 +107,7 @@ export default function HomePage() {
                 eventName="snapshot_cta_click"
                 eventProperties={{ location: "home_hero", href: "/intake" }}
               >
-                {primaryCta} <span aria-hidden="true"><LineArrow /></span>
+                {heroCta} <span aria-hidden="true"><LineArrow /></span>
               </TrackedLink>
               <TrackedLink
                 className="atelier-button outline-button"
@@ -108,9 +115,10 @@ export default function HomePage() {
                 eventName="estimator_cta_click"
                 eventProperties={{ location: "home_hero", href: "/opportunity-estimator" }}
               >
-                Check a workflow <span aria-hidden="true"><LineArrow /></span>
+                Find your stall: 2 minutes <span aria-hidden="true"><LineArrow /></span>
               </TrackedLink>
             </div>
+            <span className="hero-cta-note">One workflow. No passwords. A straight answer, even if it isn&apos;t us.</span>
           </div>
         </div>
         <LedgerMotion />
@@ -129,6 +137,7 @@ export default function HomePage() {
             <br />
             <em>goes quiet.</em>
           </h2>
+          <p>One job, four steps, and the day it stopped moving.</p>
           <p>An illustrative example. Not a client result.</p>
         </div>
         <WorkflowTeardown />
@@ -136,27 +145,22 @@ export default function HomePage() {
 
       <section className="atelier-readiness atelier-pad" id="workflow-readiness" aria-labelledby="readiness-title">
         <div className="atelier-section-meta">
-          <span className="atelier-label">A SHORT READINESS CHECK</span>
-          <span className="atelier-label">SAME SCORER AS THE FULL ESTIMATOR</span>
+          <span className="atelier-label">TWO MINUTES</span>
         </div>
         <div className="readiness-layout">
           <div className="atelier-section-heading" data-reveal>
             <h2 id="readiness-title">
-              Is this workflow
+              Where does your
               <br />
-              <em>ready?</em>
+              <em>work stall?</em>
             </h2>
-            <p>Four questions. Same scoring as the full check.</p>
+            <p>Four questions. Two minutes. Your answer in plain words.</p>
           </div>
           <CompactReadiness />
         </div>
       </section>
 
       <section id="perspective" className="atelier-perspective atelier-pad">
-        <div className="atelier-section-meta">
-          <span className="atelier-label">A LITTLE PERSPECTIVE</span>
-          <span className="atelier-label">01 — 04</span>
-        </div>
         <h2 className="atelier-statement">
           {statement.split(" ").map((word, index) => (
             <span key={index} className="statement-word">
@@ -166,41 +170,32 @@ export default function HomePage() {
         </h2>
         <div className="perspective-bottom" data-reveal>
           <span className="perspective-symbol" aria-hidden="true" />
-          <p>We give that work an owner.</p>
+          <p>On a callback, a reply or a handoff nobody owns.</p>
         </div>
       </section>
 
       <section className="atelier-capabilities atelier-pad" id="capabilities">
-        <div className="atelier-section-meta">
-          <span className="atelier-label">WHAT WE MAKE POSSIBLE</span>
-          <span className="atelier-label">02 — 04</span>
-        </div>
         <div className="atelier-section-heading" data-reveal>
           <h2>
-            Less friction.
+            One owner.
             <br />
-            <em>More forward.</em>
+            <em>One next step.</em>
           </h2>
-          <p>Start with the part that stalls.</p>
+          <p>We start with the workflow that costs you the most.</p>
         </div>
         <WorkflowExplorer />
       </section>
 
       <section className="atelier-approach atelier-pad" id="approach">
-        <div className="atelier-section-meta">
-          <span className="atelier-label">FROM POSSIBILITY TO PRACTICE</span>
-          <span className="atelier-label">03 — 04</span>
-        </div>
         <div className="approach-layout">
           <div className="approach-intro" data-reveal>
             <h2>
-              Thoughtfully
+              Start free.
               <br />
-              considered.
-              <br />
-              <em>Actually built.</em>
+              <em>Spend when it&apos;s worth it.</em>
             </h2>
-            <p>A starting point. A plan. A build.</p>
+            <p>Snapshot, Security Check, Blueprint, Build. Stop at any step.</p>
+            <p>Scope and price in writing before you pay.</p>
             <Link href="/services" className="atelier-text-link">
               How we work <span aria-hidden="true"><LineArrow /></span>
             </Link>
@@ -231,9 +226,9 @@ export default function HomePage() {
         <div className="security-layout">
           <div data-reveal>
             <h2 id="security-title">
-              See the risk
+              Check the risk
               <br />
-              <em>first.</em>
+              <em>before you automate.</em>
             </h2>
             <p className="security-fee">Security Check, $500.</p>
             <Link className="atelier-text-link" href="/security-check">
@@ -245,16 +240,9 @@ export default function HomePage() {
       </section>
 
       <section className="atelier-journal atelier-pad">
-        <div className="atelier-section-meta">
-          <span className="atelier-label">NOTES FROM THE WORK</span>
-          <span className="atelier-label">04 — 04</span>
-        </div>
         <div className="atelier-section-heading" data-reveal>
-          <h2>
-            Notes from
-            <br />
-            <em>the work.</em>
-          </h2>
+          <h2>Field notes.</h2>
+          <p>Short reads on work that stalls.</p>
           <Link className="atelier-text-link" href="/field-notes">
             All field notes <span aria-hidden="true"><LineArrow /></span>
           </Link>
@@ -286,6 +274,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="atelier-fit atelier-pad" id="fit">
+        <div className="atelier-section-heading" data-reveal>
+          <h2>Who this is for.</h2>
+          <p>Owner-led firms of 5–75 people where one workflow keeps slipping.</p>
+        </div>
+      </section>
+
       <section className="atelier-invitation atelier-pad">
         <h2 data-reveal>
           What should
@@ -299,7 +294,7 @@ export default function HomePage() {
             eventName="snapshot_cta_click"
             eventProperties={{ location: "home_final_cta", href: "/intake" }}
           >
-            {primaryCta} <span aria-hidden="true"><LineArrow /></span>
+            {heroCta} <span aria-hidden="true"><LineArrow /></span>
           </TrackedLink>
         </div>
       </section>

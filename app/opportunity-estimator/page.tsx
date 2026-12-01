@@ -36,11 +36,11 @@ export default function OpportunityEstimatorPage() {
       <section className="page-hero dark-band">
         <div className="container split">
           <div>
-            <p className="eyebrow light">Your workflow</p>
+            <p className="eyebrow light">Start: 2 minutes</p>
             <h1 className="page-title">Where does the work stall?</h1>
           </div>
           <div>
-            <p className="lede">A few questions. One next step.</p>
+            <p className="lede">A few questions. Your answer in plain words.</p>
             <div className="button-row">
               <Link className="btn" href="/intake">
                 {primaryCta}

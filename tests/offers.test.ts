@@ -11,7 +11,7 @@ const disclaimer =
   "The AI-Ready Security Check is a practical operations and risk review. It is not a penetration test, audit, or certification. It is not legal, compliance, or insurance advice, and it does not guarantee against a breach. The client's IT provider or a qualified security firm should carry out any IT changes.";
 
 test("the offer ladder keeps the approved names, fees, and security disclaimer", () => {
-  assert.equal(heroHeadline, "Estimates shouldn't go quiet.");
+  assert.equal(heroHeadline, "Most work isn't lost. It stalls.");
   assert.equal(primaryCta, "Book a free Snapshot");
   assert.deepEqual(
     offers.map((offer) => offer.name),

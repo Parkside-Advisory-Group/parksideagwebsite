@@ -29,7 +29,7 @@ await check("Home metadata, one headline, and a visible job ledger", async () =>
   assert.equal(await page.locator("h1").count(), 1);
   assert.equal(
     (await page.locator("h1").innerText()).replace(/\s+/g, " ").trim(),
-    "Estimates shouldn't go quiet.",
+    "Most work isn't lost. It stalls.",
   );
   await page.locator(".ledger-sheet").waitFor();
   assert.equal(await page.locator("canvas").count(), 0);
@@ -152,11 +152,11 @@ await check(
     assert.equal(await page.locator(".estimator-score").count(), 0);
     assert.match(
       await page.locator(".estimator-result").innerText(),
-      /This work can move/,
+      /Your missed calls are ready to fix/,
     );
     assert.match(
       await page.locator(".estimator-result").innerText(),
-      /Book a free Snapshot/,
+      /Book a Snapshot on your missed calls/,
     );
   },
 );
@@ -168,7 +168,7 @@ const mobile = await browser.newPage({
 await mobile.goto(base, { waitUntil: "networkidle" });
 await check("Mobile hero shows the ledger without a canvas", async () => {
   assert.equal(await mobile.locator("canvas").count(), 0);
-  assert.match(await mobile.locator("h1").innerText(), /Estimates shouldn’t go quiet|Estimates shouldn't go quiet/);
+  assert.match(await mobile.locator("h1").innerText(), /Most work isn't lost/);
   await mobile.locator(".ledger-sheet").waitFor();
   const heading = await mobile.locator("h1").boundingBox();
   assert(heading && heading.y < 700, JSON.stringify(heading));
