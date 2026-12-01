@@ -57,7 +57,7 @@ The previous canonical-host risk is resolved in the current checks. `npm run mon
    - Recommendation: Keep expanding with concise answer blocks, examples, and implementation guardrails where they answer real questions.
 
 2. **About page is much stronger, but proof is mostly first-party**
-   - Evidence: About now names Anthony Mora, includes 10+ years of operating experience, and links to LinkedIn.
+   - Evidence: About describes the firm, and LinkedIn is not linked.
    - Recommendation: Add externally verifiable credentials or references as they become available.
 
 3. **No FAQ schema yet**

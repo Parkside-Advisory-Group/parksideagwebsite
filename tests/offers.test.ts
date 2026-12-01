@@ -23,5 +23,5 @@ test("the offer ladder keeps the approved names, fees, and security disclaimer",
   assert.equal(offers[2].feeLabel, "$1,500");
   assert.equal(offers[3].feeLabel, "Quoted after the Blueprint");
   assert.equal(securityCheckDisclaimer, disclaimer);
-  assert.equal(intakeReplyWindow, "Anthony replies within 2 business days.");
+  assert.equal(intakeReplyWindow, "We reply within 2 business days.");
 });

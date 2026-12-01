@@ -164,7 +164,6 @@ export function Header() {
               <span aria-hidden="true"><LineArrow /></span>
             </Link>
           ))}
-          <p>Work that keeps moving.</p>
         </nav>
       )}
     </header>

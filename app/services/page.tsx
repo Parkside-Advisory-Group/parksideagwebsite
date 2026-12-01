@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
 import { LineArrow } from "../../components/LineArrow";
+import { TradePhoto } from "../../components/TradePhoto";
 import { offers, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
@@ -35,17 +36,26 @@ export default function ServicesPage() {
   return (
     <main>
       <JsonLd data={structuredData} />
-      <section className="page-hero">
+      <section className="page-hero cine-page-hero">
+        <TradePhoto
+          className="page-hero-photo"
+          name="wrenches"
+          alt="Wrenches and pliers hanging in a shop rack."
+          width={1200}
+          height={800}
+          priority
+        />
+        <div className="page-hero-shade" aria-hidden="true" />
         <div className="container">
           <p className="eyebrow">Services</p>
-          <h1 className="page-title">Three steps. Stop at any one.</h1>
+          <h1 className="page-title">Three steps. <em>Stop at any one.</em></h1>
           <p className="lede">
             Snapshot is free. Blueprint $1,500. Build is quoted after. The Security Check is its own door.
           </p>
         </div>
       </section>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container grid-2">
+      <section className="section offer-section">
+        <div className="container offer-ladder">
           {offers
             .filter((offer) => offer.id !== "security-check")
             .map((offer) => (
@@ -86,7 +96,7 @@ export default function ServicesPage() {
             ))}
         </div>
       </section>
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-follow">
         <div className="container">
           <p className="lede">Scope and price in writing before you pay.</p>
           <Link className="btn" href="/intake">

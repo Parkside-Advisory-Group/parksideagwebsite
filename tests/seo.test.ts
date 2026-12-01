@@ -79,16 +79,16 @@ test("article graph joins the visible author, page and complete breadcrumb witho
   for (const note of fieldNotes) {
     const graph = createFieldNoteStructuredData(note)["@graph"];
     const article = nodeOfType(graph, "BlogPosting");
-    const person = nodeOfType(graph, "Person");
     const page = nodeOfType(graph, "WebPage");
     const breadcrumbs = nodeOfType(graph, "BreadcrumbList");
     assert.equal(article.headline, note.title);
     assert.equal(article.datePublished, note.date);
     assert.equal(article.dateModified, note.updated ?? note.date);
     assert.equal(article.image, absoluteUrl("/opengraph-image"));
-    assert.deepEqual(article.author, { "@id": person["@id"] });
-    assert.equal(person.name, fieldNoteAuthor.name);
-    assert.equal(person.url, fieldNoteAuthor.url);
+    assert.equal(graph.some((value) => typeof value === "object" && value !== null && !Array.isArray(value) && value["@type"] === "Person"), false);
+    assert.deepEqual(article.author, { "@id": organizationId });
+    assert.equal(fieldNoteAuthor.name, "Parkside Advisory Group");
+    assert.equal(fieldNoteAuthor.url, absoluteUrl("/about"));
     assert.deepEqual(article.mainEntityOfPage, { "@id": page["@id"] });
     assert.deepEqual(page.breadcrumb, { "@id": breadcrumbs["@id"] });
     assert.ok(Array.isArray(breadcrumbs.itemListElement));
@@ -109,6 +109,8 @@ test("the business is based in Crown Point, with a fixed Blueprint price and no 
   });
   assert.equal(serialized.includes("streetAddress"), false);
   assert.equal(serialized.includes("sameAs"), false);
+  assert.equal(serialized.includes("\"Person\""), false);
+  assert.equal(serialized.includes("founder"), false);
   assert.equal(serialized.includes("minPrice"), false);
   assert.equal(/from \$1,500/i.test(serialized), false);
   assert.match(serialized, /Northwest Indiana and Chicagoland/);

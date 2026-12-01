@@ -84,8 +84,8 @@ export function WorkflowExplorer() {
             </span>
           </button>
         ))}
-        <Link className="atelier-text-link" href="#teardown">
-          See an example <span aria-hidden="true"><LineArrow /></span>
+        <Link className="atelier-text-link" href="/use-cases/contractors">
+          For contractors <span aria-hidden="true"><LineArrow /></span>
         </Link>
       </div>
       <div

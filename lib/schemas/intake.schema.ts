@@ -2,9 +2,9 @@ export const intakeInterests = ["snapshot", "security-check", "blueprint"] as co
 export type IntakeInterest = (typeof intakeInterests)[number];
 
 export const intakeReceivedMessages: Record<IntakeInterest, string> = {
-  snapshot: "Got it. Anthony will reply by email to set up your free Snapshot.",
-  "security-check": "Got it. Anthony will reply by email about your Security Check.",
-  blueprint: "Got it. Anthony will reply by email about your Blueprint.",
+  snapshot: "Got it. We will reply by email to set up your free Snapshot.",
+  "security-check": "Got it. We will reply by email about your Security Check.",
+  blueprint: "Got it. We will reply by email about your Blueprint.",
 };
 
 const interestLabels: Record<IntakeInterest, string> = {

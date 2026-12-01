@@ -5,11 +5,11 @@ import { ImageResponse } from "next/og";
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
-/** Type-only social card. The mark is the existing on-dark logo, unchanged. */
+/** Type-only social card. The mark is the existing light logo, unchanged. */
 export async function renderOgCard(headline: string, detail = "Free Snapshot · Security Check · Blueprint") {
   const [font, mark] = await Promise.all([
-    readFile(join(process.cwd(), "app/fonts/Newsreader-Regular.ttf")),
-    readFile(join(process.cwd(), "public/brand/marks/parkside-mark-on-dark.svg")),
+    readFile(join(process.cwd(), "app/fonts/InstrumentSerif-Regular.ttf")),
+    readFile(join(process.cwd(), "public/brand/marks/parkside-mark.svg")),
   ]);
   const lines = headline.split("\n");
   const markSrc = `data:image/svg+xml;base64,${mark.toString("base64")}`;
@@ -18,14 +18,14 @@ export async function renderOgCard(headline: string, detail = "Free Snapshot · 
     (
       <div
         style={{
-          background: "#7a1f2b",
+          background: "#F3F1EC",
           width: "100%",
           height: "100%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          color: "#F6F1E8",
+          color: "#1F1E1C",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -37,7 +37,7 @@ export async function renderOgCard(headline: string, detail = "Free Snapshot · 
               display: "flex",
               flexDirection: "column",
               alignItems: "flex-end",
-              fontFamily: "Newsreader",
+              fontFamily: "Instrument Serif",
               fontSize: 26,
               lineHeight: 1.35,
             }}
@@ -50,10 +50,10 @@ export async function renderOgCard(headline: string, detail = "Free Snapshot · 
           style={{
             display: "flex",
             flexDirection: "column",
-            fontFamily: "Newsreader",
+            fontFamily: "Instrument Serif",
             fontSize: lines.length > 1 ? 76 : 64,
-            lineHeight: 1.02,
-            letterSpacing: "-0.035em",
+            lineHeight: 1.08,
+            letterSpacing: "-0.03em",
             maxWidth: 980,
           }}
         >
@@ -61,7 +61,7 @@ export async function renderOgCard(headline: string, detail = "Free Snapshot · 
             <div key={line}>{line}</div>
           ))}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "Newsreader", fontSize: 28 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "Instrument Serif", fontSize: 28 }}>
           <div>{detail}</div>
           <div>5–75 person firms</div>
         </div>
@@ -69,7 +69,7 @@ export async function renderOgCard(headline: string, detail = "Free Snapshot · 
     ),
     {
       ...ogSize,
-      fonts: [{ name: "Newsreader", data: font, style: "normal", weight: 400 }],
+      fonts: [{ name: "Instrument Serif", data: font, style: "normal", weight: 400 }],
     },
   );
 }

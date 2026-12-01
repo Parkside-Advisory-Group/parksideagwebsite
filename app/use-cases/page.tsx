@@ -60,10 +60,10 @@ export default function UseCasesPage() {
       </section>
       <section className="section">
         <div className="container">
-          <h2 className="section-title">See one job go quiet.</h2>
-          <p className="lede">The full example lives on the homepage. Illustrative example. Not a client result.</p>
-          <Link className="atelier-text-link" href="/#teardown">
-            Where an estimate goes quiet
+          <h2 className="section-title">One trade, in detail.</h2>
+          <p className="lede">Contractors have their own page. Illustrative. Not a client result.</p>
+          <Link className="atelier-text-link" href="/use-cases/contractors">
+            For contractors
           </Link>
         </div>
       </section>

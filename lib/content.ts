@@ -28,7 +28,7 @@ export interface UseCase {
 }
 
 export const primaryCta = "Book a free Snapshot";
-export const heroCta = "Book a free Snapshot with Anthony";
+export const heroCta = "Book a free Snapshot";
 export const secondaryCta = "See an example";
 export const tertiaryCta = "Where work stalls";
 
@@ -41,7 +41,7 @@ export const SECURITY_CHECK_FEE_USD = 500;
 export const BLUEPRINT_FEE_USD = 1500;
 
 /** Shown beside the intake submit button and again after a request is sent. */
-export const intakeReplyWindow = "Anthony replies within 2 business days.";
+export const intakeReplyWindow = "We reply within 2 business days.";
 
 export const securityCheckDisclaimer =
   "The AI-Ready Security Check is a practical operations and risk review. It is not a penetration test, audit, or certification. It is not legal, compliance, or insurance advice, and it does not guarantee against a breach. The client's IT provider or a qualified security firm should carry out any IT changes.";

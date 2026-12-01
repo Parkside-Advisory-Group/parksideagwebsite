@@ -149,21 +149,21 @@ test("each interest sets the source, subject, and message", async () => {
       interest: "snapshot",
       source: "intake:snapshot",
       subject: "[Snapshot] New request: Prospect Co",
-      message: "Got it. Anthony will reply by email to set up your free Snapshot.",
+      message: "Got it. We will reply by email to set up your free Snapshot.",
       tier: "not-paid"
     },
     {
       interest: "security-check",
       source: "intake:security-check",
       subject: "[Security Check] New request: Prospect Co",
-      message: "Got it. Anthony will reply by email about your Security Check.",
+      message: "Got it. We will reply by email about your Security Check.",
       tier: "paid-interest"
     },
     {
       interest: "blueprint",
       source: "intake:blueprint",
       subject: "[Blueprint] New request: Prospect Co",
-      message: "Got it. Anthony will reply by email about your Blueprint.",
+      message: "Got it. We will reply by email about your Blueprint.",
       tier: "paid-interest"
     }
   ] as const;
