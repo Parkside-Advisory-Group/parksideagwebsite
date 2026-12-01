@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { LineArrow } from "./LineArrow";
 import { track } from "@vercel/analytics";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const navigation = [
   { href: "/services", label: "What we do" },
-  { href: "/about", label: "Who we are" },
+  { href: "/about", label: "About" },
   { href: "/field-notes", label: "Field notes" },
 ];
 
@@ -124,7 +125,7 @@ export function Header() {
             });
           }}
         >
-          Book a free Snapshot <span aria-hidden="true">↗</span>
+          Book a free Snapshot <span aria-hidden="true"><LineArrow /></span>
         </Link>
         <button
           ref={menuButton}
@@ -146,26 +147,24 @@ export function Header() {
           id="atelier-menu"
           aria-label="Mobile navigation"
         >
-          <span className="atelier-label">Find your way</span>
           {[
             ...navigation,
             { href: "/use-cases", label: "Use cases" },
-            { href: "/opportunity-estimator", label: "Workflow estimator" },
+            { href: "/opportunity-estimator", label: "Find your stall" },
             { href: "/security-check", label: "Security Check" },
             { href: "/blueprint", label: "The Blueprint" },
             { href: "/intake", label: "Book a free Snapshot" },
-          ].map((item, index) => (
+          ].map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => navigate(item.label, item.href)}
             >
-              <span className="atelier-menu-number">0{index + 1}</span>
               {item.label}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true"><LineArrow /></span>
             </Link>
           ))}
-          <p>Practical intelligence. Lasting impact.</p>
+          <p>Work that keeps moving.</p>
         </nav>
       )}
     </header>

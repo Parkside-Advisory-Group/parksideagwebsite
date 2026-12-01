@@ -24,16 +24,20 @@ export async function generateMetadata({ params }: FieldNotePageProps): Promise<
     notFound();
   }
 
-  return createRouteMetadata({
-    title: note.title,
-    description: note.description,
-    path: `/field-notes/${note.slug}`,
-    article: {
-      publishedTime: note.date,
-      author: { name: fieldNoteAuthor.name, url: fieldNoteAuthor.url },
-      section: note.category,
-    },
-  });
+  return {
+    ...createRouteMetadata({
+      title: note.seoTitle,
+      description: note.description,
+      path: `/field-notes/${note.slug}`,
+      article: {
+        publishedTime: note.date,
+        modifiedTime: note.updated ?? note.date,
+        author: { name: fieldNoteAuthor.name, url: fieldNoteAuthor.url },
+        section: note.category,
+      },
+    }),
+    robots: note.published ? undefined : { index: false, follow: false },
+  };
 }
 
 export default async function FieldNotePage({ params }: FieldNotePageProps) {
@@ -75,24 +79,14 @@ export default async function FieldNotePage({ params }: FieldNotePageProps) {
             ))}
 
             <aside className="article-takeaway">
-              <p className="eyebrow">Practical takeaway</p>
+              <p className="eyebrow">The short version</p>
               <p>{note.takeaway}</p>
             </aside>
 
             <div className="article-cta">
-              <h2>If this is showing up in your business, map the workflow first.</h2>
               <p>
-                The free Snapshot starts with one recurring workflow and identifies likely leaks, practical AI opportunities,
-                and whether a deeper Blueprint is worth mapping.
+                Want this looked at for your shop? <Link href="/intake">Book a free Snapshot.</Link>
               </p>
-              <div className="button-row">
-                <Link className="btn" href="/intake">
-                  Get the Free Snapshot
-                </Link>
-                <Link className="btn ghost" href="/field-notes">
-                  Back to Field Notes
-                </Link>
-              </div>
             </div>
           </div>
         </section>

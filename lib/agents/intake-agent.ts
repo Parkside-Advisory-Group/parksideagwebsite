@@ -1,4 +1,4 @@
-import { IntakeSubmission } from "../schemas/intake.schema";
+import { IntakeSubmission, intakeSourceFor, readIntakeInterest } from "../schemas/intake.schema";
 import { IntakeRecord, LeadSummary } from "../schemas/lead.schema";
 import { getLeadScore, getLeadTier, scoreLead } from "./lead-scorer";
 
@@ -60,16 +60,19 @@ export async function generateIntakeGuidance(submission: IntakeSubmission): Prom
 export function buildLeadSummary(submission: IntakeSubmission): LeadSummary {
   const breakdown = scoreLead(submission);
   const leadScore = getLeadScore(breakdown);
-  const leadTier = getLeadTier(leadScore);
+  const interest = readIntakeInterest(submission.interest);
+  const leadTier = interest === "snapshot" ? getLeadTier(leadScore) : "paid-interest";
   const workflowCategory = categorizeWorkflow(submission);
   const recommendedFollowUp =
     leadTier === "high priority" || leadTier === "good fit"
-      ? "Invite the prospect to an AI Operations Blueprint discussion and review workflow scope, tool access, and implementation readiness."
+      ? "Invite the prospect to a Blueprint discussion and review workflow scope, tool access, and implementation readiness."
       : "Send a practical follow-up asking for more detail on recurrence, business impact, and current tools before scheduling.";
 
   return {
     prospect: submission.name,
-    business: `${submission.businessName} (${submission.industry})`,
+    business: submission.industry
+      ? `${submission.businessName} (${submission.industry})`
+      : submission.businessName,
     contact: [submission.email, submission.phone].filter(Boolean).join(" | "),
     primaryPain: submission.primaryPain,
     workflowCategory,
@@ -79,14 +82,14 @@ export function buildLeadSummary(submission: IntakeSubmission): LeadSummary {
     urgency: submission.urgency,
     leadScore,
     leadTier,
-    recommendedOffer: "AI Operations Blueprint",
+    recommendedOffer: "Blueprint",
     recommendedFollowUp,
     risksAndNotes: [
       submission.permissionToFollowUp ? "Permission to follow up granted." : "No follow-up permission granted.",
       "Do not quote final pricing until discovery confirms scope.",
       "Do not request passwords or private credentials during intake."
     ],
-    source: submission.source,
+    source: intakeSourceFor(readIntakeInterest(submission.interest)),
     teamSize: submission.teamSize,
     growthContext: submission.growthContext
   };
@@ -138,7 +141,7 @@ export async function createIntakeRecord(submission: IntakeSubmission): Promise<
     phone: submission.phone,
     business_name: submission.businessName,
     website: submission.website,
-    industry: submission.industry,
+    industry: submission.industry ?? "",
     primary_pain: submission.primaryPain,
     workflow_category: guidance.summary.workflowCategory,
     current_process: submission.currentProcess,
@@ -152,7 +155,7 @@ export async function createIntakeRecord(submission: IntakeSubmission): Promise<
     internal_summary: formatInternalSummary(guidance.summary, correlationId),
     status: "new",
     follow_up_notes: recommendedFollowUp,
-    source: submission.source,
+    source: intakeSourceFor(readIntakeInterest(submission.interest)),
     team_size: submission.teamSize,
     growth_context: submission.growthContext
   };

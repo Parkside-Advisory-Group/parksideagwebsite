@@ -10,46 +10,23 @@ import { createSitewideStructuredData } from "../lib/structured-data";
 
 export const metadata: Metadata = {
   title: {
-    default: "AI & Workflow Automation for Small Businesses | Parkside",
-    template: "%s | Parkside Advisory Group",
+    default: "AI & Workflow Help for NWI & Chicagoland Firms | Parkside",
+    template: "%s | Parkside",
   },
   description:
-    "Estimates shouldn't go quiet. Book a free Snapshot.",
+    "Most work isn't lost. It stalls. Parkside finds where estimates, follow-ups and handoffs stall for 5–75 person firms in Northwest Indiana and Chicagoland.",
   metadataBase: new URL("https://parksideag.com"),
   alternates: {
     canonical: "https://parksideag.com/",
   },
-  keywords: [
-    "AI automation consulting",
-    "free AI workflow analysis",
-    "AI workflow savings snapshot",
-    "small business AI automation",
-    "workflow automation",
-    "AI business systems",
-    "client intake automation",
-    "follow-up automation",
-    "business process improvement",
-    "Indiana AI consultant",
-    "Northwest Indiana workflow automation",
-    "Greater Chicagoland AI consultant",
-    "AI operations blueprint",
-  ],
   openGraph: {
-    title: "AI & Workflow Automation for Small Businesses | Parkside",
+    title: "AI & Workflow Help for NWI & Chicagoland Firms | Parkside",
     description:
-      "Estimates shouldn't go quiet. Book a free Snapshot.",
+      "Most work isn't lost. It stalls. Parkside finds where estimates, follow-ups and handoffs stall for 5–75 person firms in Northwest Indiana and Chicagoland.",
     url: "https://parksideag.com",
     siteName: "Parkside Advisory Group",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/assets/atelier/social-cover.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Make room for what matters — a sculptural gold ribbon on Parkside burgundy",
-      },
-    ],
   },
   icons: {
     icon: "/brand/icons/favicon.svg",

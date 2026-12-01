@@ -2,13 +2,14 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { LineArrow } from "../LineArrow";
 
 const workflows = [
   {
     name: "Follow-up",
     category: "CUSTOMERS",
-    title: "Every inquiry. A next step.",
-    description: "An owner. A next step.",
+    title: "Every inquiry gets an owner.",
+    description: "A person replies. Nothing sits in a shared inbox.",
     input: "New inquiry",
     middle: "Right person",
     output: "Next step set",
@@ -17,8 +18,8 @@ const workflows = [
   {
     name: "Reporting",
     category: "VISIBILITY",
-    title: "Less assembling. More understanding.",
-    description: "One view. A person checks it.",
+    title: "One view of open work.",
+    description: "Pulled together for you. A person checks it.",
     input: "Source data",
     middle: "Clear summary",
     output: "Human review",
@@ -27,18 +28,18 @@ const workflows = [
   {
     name: "Handoffs",
     category: "HANDOFFS",
-    title: "A clear owner. At every turn.",
-    description: "Context moves with the work.",
+    title: "The next person has the details.",
+    description: "Notes travel with the job.",
     input: "Work ready",
     middle: "Context carried",
     output: "Owner notified",
     note: "The next person can start.",
   },
   {
-    name: "A useful AI job",
-    category: "AI",
-    title: "Intelligence with a purpose.",
-    description: "Draft or summarize. A person decides.",
+    name: "Drafts",
+    category: "DRAFTS",
+    title: "AI writes the draft. You send it.",
+    description: "A person reads every one before it goes out.",
     input: "Real context",
     middle: "A draft",
     output: "Team approves",
@@ -79,12 +80,12 @@ export function WorkflowExplorer() {
             <span className="workflow-option-number">0{index + 1}</span>
             <span>{item.name}</span>
             <span className="workflow-option-arrow" aria-hidden="true">
-              ↗
+              <LineArrow />
             </span>
           </button>
         ))}
-        <Link className="atelier-text-link" href="/services">
-          See the work <span aria-hidden="true">↗</span>
+        <Link className="atelier-text-link" href="#teardown">
+          See an example <span aria-hidden="true"><LineArrow /></span>
         </Link>
       </div>
       <div
@@ -123,7 +124,7 @@ export function WorkflowExplorer() {
             <span className="model-particle" aria-hidden="true" />
           </div>
           <p className="workflow-note">
-            <span aria-hidden="true">↳</span> {workflow.note}
+            {workflow.note}
           </p>
         </div>
       </div>

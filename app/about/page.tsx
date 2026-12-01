@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
 import { BookingLink } from "../../components/BookingLink";
-import { primaryCta } from "../../lib/content";
+import { goodFit, notYet } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
   createPageBreadcrumbItems,
@@ -14,22 +14,17 @@ import {
 } from "../../lib/structured-data";
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "About",
-  description: "Parkside is led by Anthony Mora. Practical help for work that stalls.",
+  title: "Anthony Mora, founder, for NWI firms",
+  description:
+    "Anthony Mora helps owner-led firms in Northwest Indiana and Chicagoland find the work that waits and give it an owner.",
   path: "/about"
 });
-
-const profileUrl = "https://www.linkedin.com/in/anthonymora1/";
-
-const fit = ["A repeated workflow", "A named owner", "Real examples"];
-const notAFit = ["No owner", "A strategy deck", "Passwords in a form"];
 
 const anthonyMoraPerson = createPersonNode({
   id: `${siteUrl}/about#anthony-mora`,
   name: "Anthony Mora",
-  jobTitle: "Consulting Partner",
+  jobTitle: "Founder",
   url: `${siteUrl}/about`,
-  sameAs: [profileUrl],
   knowsAbout: ["Workflow automation", "Project controls", "Reporting", "Follow-up"]
 });
 
@@ -38,7 +33,7 @@ const structuredData = createPageStructuredData({
   id: `${siteUrl}/about#aboutpage`,
   path: "/about",
   name: "About Parkside Advisory Group",
-  description: "Anthony Mora leads Parkside.",
+  description: "Anthony Mora helps owner-led firms give waiting work an owner.",
   breadcrumbItems: createPageBreadcrumbItems("About", "/about"),
   about: [referenceNode(organizationId), referenceNode(`${siteUrl}/about#anthony-mora`)],
   mainEntity: referenceNode(`${siteUrl}/about#anthony-mora`),
@@ -53,47 +48,44 @@ export default function AboutPage() {
         <div className="container split">
           <div>
             <p className="eyebrow">About</p>
-            <h1 className="page-title">Anthony Mora leads Parkside.</h1>
+            <h1 className="page-title">Anthony Mora.</h1>
           </div>
           <div>
-            <p className="lede">Practical help for work that stalls.</p>
-            <p className="lede">Northwest Indiana, Chicagoland, and remote.</p>
+            <p className="lede">I help owner-led firms find the work that waits, and give it an owner.</p>
+            <p>I come from operations: schedules, costs, and handoffs that have to keep moving.</p>
+            <p>
+              Parkside is a young firm. The examples here are illustrations and are labeled that way. Early clients work
+              with me directly.
+            </p>
+            <p>Based in Crown Point, Indiana. Northwest Indiana, Chicagoland, and remote.</p>
             <div className="button-row">
-              <Link className="btn ghost" href="/intake">
-                {primaryCta}
+              <Link className="btn" href="/intake">
+                Talk to Anthony
               </Link>
               <BookingLink className="btn ghost" />
             </div>
+            <p>A free Snapshot. One workflow.</p>
           </div>
         </div>
       </section>
       <section className="section">
         <div className="container guardrail-layout">
           <div>
-            <p className="eyebrow">A fit</p>
-            <h2 className="section-title">When the problem is visible.</h2>
+            <h2 className="section-title">A good fit</h2>
             <ul className="audit-checklist">
-              {fit.map((item) => (
+              {goodFit.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="eyebrow">Not a fit</p>
-            <h2 className="section-title">When it should wait.</h2>
+            <h2 className="section-title">Not yet</h2>
             <ul className="audit-checklist">
-              {notAFit.map((item) => (
+              {notYet.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <a className="btn ghost" href={profileUrl} rel="noreferrer" target="_blank">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </section>
     </main>

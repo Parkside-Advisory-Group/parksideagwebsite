@@ -460,6 +460,12 @@ textarea {
   position: relative;
 }
 
+.line-arrow {
+  display: block;
+  height: 1em;
+  width: 1em;
+}
+
 .plain-list li::before {
   background: var(--gold);
   content: "";

@@ -1,18 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { fieldNotes } from "../../lib/field-notes";
+import { JsonLd } from "../../components/JsonLd";
+import { publishedFieldNotes } from "../../lib/field-notes";
 import { createRouteMetadata } from "../../lib/metadata";
+import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
+
+const description =
+  "Notes on follow-up, estimates, and handoffs for firms in Northwest Indiana and Chicagoland, and where that work still stalls.";
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Field Notes",
-  description:
-    "Notes on follow-up, handoffs, and where AI belongs.",
+  title: "Field notes on follow-up and handoffs",
+  description,
   path: "/field-notes"
+});
+
+const notes = publishedFieldNotes();
+const structuredData = createPageStructuredData({
+  id: `${siteUrl}/field-notes#webpage`,
+  path: "/field-notes",
+  name: "Field notes on follow-up and handoffs",
+  description,
+  breadcrumbItems: createPageBreadcrumbItems("Field notes", "/field-notes"),
 });
 
 export default function FieldNotesPage() {
   return (
     <main>
+      <JsonLd data={structuredData} />
       <section className="page-hero field-notes-hero">
         <div className="container narrow-container">
           <p className="eyebrow">Field Notes</p>
@@ -23,7 +37,7 @@ export default function FieldNotesPage() {
 
       <section className="section">
         <div className="container field-notes-grid">
-          {fieldNotes.map((note) => (
+          {notes.map((note) => (
             <article className="field-note-card reveal-on-scroll" key={note.slug}>
               <p className="eyebrow">{note.category}</p>
               <h2>{note.title}</h2>

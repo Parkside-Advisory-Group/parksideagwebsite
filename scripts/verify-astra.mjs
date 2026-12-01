@@ -29,7 +29,7 @@ await check("Home metadata, one headline, and a visible job ledger", async () =>
   assert.equal(await page.locator("h1").count(), 1);
   assert.equal(
     (await page.locator("h1").innerText()).replace(/\s+/g, " ").trim(),
-    "Estimates shouldn't go quiet.",
+    "Most work isn't lost. It stalls.",
   );
   await page.locator(".ledger-sheet").waitFor();
   assert.equal(await page.locator("canvas").count(), 0);
@@ -60,10 +60,10 @@ await check(
   "All four capability selections produce the corresponding detail",
   async () => {
     const titles = [
-      "Every inquiry. A next step.",
-      "Less assembling. More understanding.",
-      "A clear owner. At every turn.",
-      "Intelligence with a purpose.",
+      "Every inquiry gets an owner.",
+      "One view of open work.",
+      "The next person has the details.",
+      "AI writes the draft. You send it.",
     ];
     for (let i = 0; i < 4; i++) {
       await page.locator(".workflow-options button").nth(i).click();
@@ -138,24 +138,25 @@ await check(
     });
     for (const label of [
       "76+",
-      "Lead intake or missed calls",
+      "Missed calls",
       "Several times a day",
-      "One clear owner",
-      "Yes, recent examples are available",
-      "Revenue, response time, or customer trust",
+      "One person",
+      "A recent example",
+      "Lost work or slow replies",
       "This quarter",
     ])
       await page.getByRole("radio", { name: label, exact: true }).check();
     for (const label of ["Email", "Spreadsheets", "CRM"])
       await page.getByRole("checkbox", { name: label, exact: true }).check();
-    await page.getByRole("button", { name: /See the recommendation/ }).click();
-    assert.equal(
-      await page.locator(".estimator-score > span").innerText(),
-      "23",
+    await page.getByRole("button", { name: /See the next step/ }).click();
+    assert.equal(await page.locator(".estimator-score").count(), 0);
+    assert.match(
+      await page.locator(".estimator-result").innerText(),
+      /Your missed-call follow-up is ready to fix/,
     );
     assert.match(
       await page.locator(".estimator-result").innerText(),
-      /Strong starting point/,
+      /Book a Snapshot on your missed-call follow-up/,
     );
   },
 );
@@ -167,7 +168,7 @@ const mobile = await browser.newPage({
 await mobile.goto(base, { waitUntil: "networkidle" });
 await check("Mobile hero shows the ledger without a canvas", async () => {
   assert.equal(await mobile.locator("canvas").count(), 0);
-  assert.match(await mobile.locator("h1").innerText(), /Estimates shouldn’t go quiet|Estimates shouldn't go quiet/);
+  assert.match(await mobile.locator("h1").innerText(), /Most work isn't lost/);
   await mobile.locator(".ledger-sheet").waitFor();
   const heading = await mobile.locator("h1").boundingBox();
   assert(heading && heading.y < 700, JSON.stringify(heading));
@@ -193,7 +194,7 @@ await check(
     await mobile.getByRole("button", { name: "Open menu" }).click();
     await mobile
       .locator(".atelier-menu-panel")
-      .getByRole("link", { name: /Who we are/ })
+      .getByRole("link", { name: /^About$/ })
       .click();
     await mobile.waitForURL("**/about");
     assert.notEqual(
@@ -250,7 +251,7 @@ await check(
     assert(box && box.y >= 75 && box.y < 200, JSON.stringify(box));
     assert.match(
       await mobile.locator(".workflow-detail h3").innerText(),
-      /A clear owner/,
+      /The next person has the details/,
     );
   },
 );
@@ -321,6 +322,125 @@ await check(
     });
   },
 );
+await check("Keyboard-only homepage check never leaves focus on the body", async () => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(base, { waitUntil: "networkidle" });
+  const choice = page.locator("#workflow-readiness .readiness-options button").first();
+  await choice.focus();
+  await page.keyboard.press("Enter");
+  const tag = await page.evaluate(() => document.activeElement?.tagName ?? "BODY");
+  assert.notEqual(tag, "BODY");
+});
+await check("Ledger accessible name keeps one owner state", async () => {
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  const name = (await page.locator("figure.ledger").getAttribute("aria-label")) ?? "";
+  const hasUnassigned = /unassigned/i.test(name);
+  const hasOfficeLead = /office lead/i.test(name);
+  assert.equal(hasUnassigned && hasOfficeLead, false);
+  assert.equal(hasUnassigned || hasOfficeLead, true);
+});
+await check("Full estimator result receives focus", async () => {
+  await page.goto(base + "/opportunity-estimator", { waitUntil: "networkidle" });
+  for (const label of ["Estimate follow-up", "Daily", "One person", "Lost work or slow replies"]) {
+    await page.getByRole("radio", { name: label, exact: true }).check();
+  }
+  await page.getByRole("button", { name: /See the next step/ }).click();
+  await page.waitForFunction(() => document.activeElement?.closest(".estimator-result"));
+});
+await check("No horizontal overflow at 360, 390, and 1280", async () => {
+  for (const width of [360, 390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/", "/opportunity-estimator", "/intake", "/services"]) {
+      await page.goto(base + route, { waitUntil: "domcontentloaded" });
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+        `${route} ${width}`,
+      );
+    }
+  }
+});
+await check("Intake success shows no lead score", async () => {
+  await page.route("**/api/intake", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "ok", correlationId: "PS-INTAKE-TEST" }),
+    }),
+  );
+  await page.goto(base + "/intake", { waitUntil: "networkidle" });
+  await page.locator("#name").fill("Dana Prospect");
+  await page.locator("#email").fill("dana@example.com");
+  await page.locator("#business-name").fill("Prospect Co");
+  await page.locator("#primary-pain").fill("Estimate follow-up goes quiet.");
+  await page.locator("#current-process").fill("The office checks email when someone remembers.");
+  await page.getByRole("checkbox", { name: /permission/i }).check();
+  await page.getByRole("button", { name: "Send to Anthony" }).click();
+  await page.getByText("Got it. Anthony will reply by email").waitFor();
+  assert.equal((await page.locator("main").innerText()).includes("Lead score"), false);
+  assert.equal(await page.getByRole("heading", { name: "Book a free Snapshot." }).count(), 0);
+  assert.equal(await page.getByRole("heading", { name: "Sent." }).count(), 1);
+  assert.equal((await page.locator("main").innerText()).includes("What happens next"), false);
+  assert.match(await page.locator("main").innerText(), /Anthony replies within 2 business days/);
+  await page.unroute("**/api/intake");
+});
+await check("Intake success puts the header above the message and hides the skip link", async () => {
+  for (const width of [390, 1280]) {
+    for (const interest of ["snapshot", "security-check", "blueprint"]) {
+      const visitor = await browser.newPage({ viewport: { width, height: 844 } });
+      await visitor.route("**/api/intake", (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({ message: "ok" }),
+        }),
+      );
+      const path = interest === "snapshot" ? "/intake" : `/intake?interest=${interest}`;
+      await visitor.goto(base + path, { waitUntil: "networkidle" });
+      await visitor.locator("#name").fill("Dana Prospect");
+      await visitor.locator("#email").fill("dana@example.com");
+      await visitor.locator("#business-name").fill("Prospect Co");
+      await visitor.locator("#primary-pain").fill("Estimate follow-up goes quiet.");
+      await visitor.locator("#current-process").fill("The office checks email when someone remembers.");
+      await visitor.getByRole("checkbox", { name: /permission/i }).check();
+      await visitor.getByRole("button", { name: "Send to Anthony" }).click();
+      const sent = visitor.getByRole("heading", { name: "Sent." });
+      await sent.waitFor();
+      await visitor.waitForFunction(() => {
+        const heading = document.querySelector(".intake-form h2");
+        const header = document.querySelector("header");
+        if (!heading || !header || document.activeElement !== heading) return false;
+        return heading.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1;
+      });
+      const state = await visitor.evaluate(() => {
+        const header = document.querySelector("header");
+        const heading = document.querySelector(".intake-form h2");
+        const skip = document.querySelector(".skip-link");
+        const footer = document.querySelector("footer");
+        const skipBox = skip.getBoundingClientRect();
+        const headingBox = heading.getBoundingClientRect();
+        const headerBox = header.getBoundingClientRect();
+        const footerBottom = footer.getBoundingClientRect().bottom + window.scrollY;
+        return {
+          headerPrecedes: Boolean(header.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING),
+          skipOnScreen: skipBox.width > 8 && skipBox.height > 8 && skipBox.bottom > 0 && skipBox.top < window.innerHeight,
+          focused: document.activeElement === heading,
+          headingBelowHeader: headingBox.top >= headerBox.bottom - 1,
+          headingInView: headingBox.top < window.innerHeight && headingBox.bottom > headerBox.bottom,
+          gapBelowFooter: Math.round(document.documentElement.scrollHeight - footerBottom),
+        };
+      });
+      const label = `${interest} ${width}`;
+      assert.equal(state.headerPrecedes, true, label);
+      assert.equal(state.skipOnScreen, false, label);
+      assert.equal(state.focused, true, label);
+      assert.equal(state.headingBelowHeader, true, label);
+      assert.equal(state.headingInView, true, label);
+      assert.ok(state.gapBelowFooter <= 1, `${interest} ${width} gap ${state.gapBelowFooter}`);
+      await visitor.close();
+    }
+  }
+});
 await check("Security Check page states the fee and the disclaimer", async () => {
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await p.goto(base + "/security-check", { waitUntil: "networkidle" });

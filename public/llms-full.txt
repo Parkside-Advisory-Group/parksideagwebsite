@@ -3,7 +3,9 @@
 Primary site: https://parksideag.com
 Short guide: https://parksideag.com/llms.txt
 
-Parkside helps operators put an owner on work that stalls. Northwest Indiana, Chicagoland, and remote.
+Most work isn't lost. It stalls.
+
+Parkside helps owner-led firms of 5–75 people put an owner on work that stalls. Based in Crown Point, Indiana. Northwest Indiana, Chicagoland, and remote.
 
 ## Offers
 
@@ -11,7 +13,7 @@ Parkside helps operators put an owner on work that stalls. Northwest Indiana, Ch
   One workflow. Where it stalls. What to do first.
 - Security Check, $500: https://parksideag.com/security-check
   A clear view of systems, access, and AI risk.
-- Blueprint, from $1,500: https://parksideag.com/blueprint
+- Blueprint, $1,500: https://parksideag.com/blueprint
   A plan for one workflow, with an owner on every step.
 - Build, quoted after the Blueprint: https://parksideag.com/services
   The system, built and kept running.

@@ -4,18 +4,23 @@ import { contactEmail } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
 
+const description =
+  "Parkside keeps your name, email, and workflow notes for 24 months so we can reply. We do not sell them. Questions go to info@parksideag.com.";
+
+const privacyUpdated = "December 1, 2026";
+
 export const metadata: Metadata = createRouteMetadata({
-  title: "Privacy Policy",
-  description: "Privacy Policy for Parkside Advisory Group.",
-  path: "/privacy"
+  title: "Privacy",
+  description,
+  path: "/privacy",
 });
 
 const structuredData = createPageStructuredData({
   id: `${siteUrl}/privacy#webpage`,
   path: "/privacy",
-  name: "Privacy Policy",
-  description: "Privacy Policy for Parkside Advisory Group intake information and contact handling.",
-  breadcrumbItems: createPageBreadcrumbItems("Privacy Policy", "/privacy")
+  name: "Privacy",
+  description,
+  breadcrumbItems: createPageBreadcrumbItems("Privacy", "/privacy"),
 });
 
 export default function PrivacyPage() {
@@ -24,32 +29,34 @@ export default function PrivacyPage() {
       <JsonLd data={structuredData} />
       <section className="page-hero">
         <div className="container" style={{ maxWidth: 850 }}>
-          <p className="eyebrow">Privacy Policy</p>
-          <h1 className="page-title">Privacy Policy</h1>
-          <p className="lede">
-            Parkside Advisory Group collects information submitted through the intake form so we can understand workflow
-            needs, respond to inquiries, and recommend appropriate next steps.
-          </p>
+          <h1 className="page-title">Privacy</h1>
+          <p className="lede">What we collect on this site, who handles it, and how long we keep it.</p>
           <div className="panel" style={{ marginTop: 34 }}>
-            <h2>Information collected</h2>
+            <h2>What you send</h2>
             <p>
-              Intake may collect name, email, phone, business name, website, industry, workflow details, tools used,
-              estimated impact, urgency, and follow-up permission.
+              The intake form asks for your name, email, phone if you add it, business name, and a description of one
+              workflow. Extra fields are optional. Do not send passwords, keys, or login details.
             </p>
-            <h2>How information is used</h2>
+            <h2>Who handles it</h2>
             <p>
-              Information is used to evaluate fit, prepare internal lead summaries, respond to inquiries, and improve
-              Parkside services. Parkside does not sell submitted intake information.
+              The site runs on Vercel. Vercel Web Analytics and Speed Insights count page views and load times without
+              cookies or personal profiles. Form submissions are stored in Supabase and sent to Anthony by email
+              through Resend.
             </p>
-            <h2>Credentials</h2>
+            <h2>The estimator</h2>
+            <p>Your estimator answers stay in your browser unless you send the form.</p>
+            <h2>Why we keep it</h2>
             <p>
-              Do not submit passwords, private API keys, login credentials, or sensitive access details through the
-              website intake flow.
+              We use it to reply, to see whether the work is a fit, and to prepare for a conversation. We do not sell
+              it.
             </p>
-            <h2>Contact</h2>
+            <h2>How long</h2>
+            <p>We keep intake records for 24 months, then delete them.</p>
+            <h2>Deleting your data</h2>
             <p>
-              Questions can be sent to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+              Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a> and we&apos;ll delete your record within 30 days.
             </p>
+            <p className="meta">Last updated: {privacyUpdated}.</p>
           </div>
         </div>
       </section>

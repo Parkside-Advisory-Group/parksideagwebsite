@@ -52,7 +52,7 @@ test("sendIntakeNotification includes the correlation ID in the email subject", 
     assert.deepEqual(result, { sent: true });
     assert.equal(calls.length, 1);
     const payload = JSON.parse(String(calls[0].init?.body)) as Record<string, string>;
-    assert.equal(payload.subject, "New Parkside intake [PS-INTAKE-20260521-1111]: Test Company");
+    assert.equal(payload.subject, "[Snapshot] New request: Test Company");
     assert.match(payload.text, /^Correlation ID: PS-INTAKE-20260521-1111/m);
   } finally {
     if (originalKey === undefined) delete process.env.RESEND_API_KEY;

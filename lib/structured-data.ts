@@ -1,5 +1,5 @@
 import {
-  BLUEPRINT_FROM_USD,
+  BLUEPRINT_FEE_USD,
   SECURITY_CHECK_FEE_USD,
   type Offer,
   type UseCase
@@ -14,7 +14,7 @@ export const websiteId = `${siteUrl}/#website`;
 export const fieldNoteAuthor = {
   id: `${siteUrl}/about#anthony-mora`,
   name: "Anthony Mora",
-  jobTitle: "Consulting Partner",
+  jobTitle: "Founder",
   url: `${siteUrl}/about`,
 };
 
@@ -57,9 +57,22 @@ interface PersonStructuredDataInput {
   name: string;
   jobTitle: string;
   url: string;
-  sameAs: string[];
   knowsAbout: string[];
 }
+
+const serviceAreaName = "Northwest Indiana and Chicagoland";
+
+/** The published service area. No street address is included. */
+export function serviceAreaPlace(): JsonObject {
+  return { "@type": "AdministrativeArea", name: serviceAreaName };
+}
+
+const crownPointAddress: JsonObject = {
+  "@type": "PostalAddress",
+  addressLocality: "Crown Point",
+  addressRegion: "IN",
+  addressCountry: "US",
+};
 
 const homeBreadcrumb: BreadcrumbItem = {
   name: "Home",
@@ -82,21 +95,18 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
         name: "Parkside Advisory Group",
         url: siteUrl,
         email: contactEmail,
-        logo: `${siteUrl}/brand/icons/favicon.svg`,
+        logo: `${siteUrl}/brand/icons/apple-touch-icon.png`,
+        founder: { "@id": fieldNoteAuthor.id },
         hasOfferCatalog: { "@id": offerCatalogId },
-        areaServed: [
-          { "@type": "Country", name: "United States" },
-          { "@type": "State", name: "Indiana" },
-          { "@type": "AdministrativeArea", name: "Northwest Indiana" },
-          { "@type": "AdministrativeArea", name: "Greater Chicagoland" }
-        ]
+        areaServed: serviceAreaPlace(),
       },
       {
-        "@type": "Service",
+        "@type": "ProfessionalService",
         "@id": professionalServiceId,
         name: "Parkside Advisory Group",
         url: siteUrl,
         provider: { "@id": organizationId },
+        address: crownPointAddress,
         hasOfferCatalog: { "@id": offerCatalogId },
         serviceType: [
           "AI automation consulting",
@@ -106,7 +116,7 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
           "AI agent implementation",
           "Business process improvement"
         ],
-        areaServed: "United States"
+        areaServed: serviceAreaPlace(),
       },
       {
         "@type": "OfferCatalog",
@@ -117,13 +127,21 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
           { "@type": "Offer", price: SECURITY_CHECK_FEE_USD, priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Security Check" } },
           {
             "@type": "Offer",
-            price: BLUEPRINT_FROM_USD,
+            price: BLUEPRINT_FEE_USD,
             priceCurrency: "USD",
-            description: "Blueprint from $1,500.",
+            description: "Blueprint, $1,500.",
             itemOffered: { "@type": "Service", name: "Blueprint" }
           },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Build" } }
         ]
+      },
+      {
+        "@type": "Person",
+        "@id": fieldNoteAuthor.id,
+        name: fieldNoteAuthor.name,
+        jobTitle: fieldNoteAuthor.jobTitle,
+        url: fieldNoteAuthor.url,
+        worksFor: { "@id": organizationId },
       },
       {
         "@type": "WebSite",
@@ -184,7 +202,7 @@ export function createOfferServiceNode(offer: Offer, path: string): JsonValue {
     provider: { "@id": organizationId },
     serviceType: offer.name,
     audience: { "@type": "Audience", audienceType: offer.bestFor },
-    areaServed: "United States",
+    areaServed: serviceAreaPlace(),
     url: absoluteUrl(path)
   };
 }
@@ -202,7 +220,6 @@ export function createPersonNode(input: PersonStructuredDataInput): JsonValue {
     name: input.name,
     jobTitle: input.jobTitle,
     url: input.url,
-    sameAs: input.sameAs,
     worksFor: { "@id": organizationId },
     knowsAbout: input.knowsAbout
   };
@@ -252,6 +269,8 @@ export function createFieldNoteStructuredData(note: FieldNote): StructuredDataGr
         headline: note.title,
         description: note.description,
         datePublished: note.date,
+        dateModified: note.updated ?? note.date,
+        image: absoluteUrl("/opengraph-image"),
         author: referenceNode(fieldNoteAuthor.id),
         publisher: referenceNode(organizationId),
         mainEntityOfPage: referenceNode(pageId),
