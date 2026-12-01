@@ -20,6 +20,7 @@
 @import "./styles/atelier-pages.css";
 @import "./styles/ledger.css";
 @import "./styles/redesign.css";
+@import "./styles/pass3.css";
 
 /*
  * Semantic Parkside tokens exposed to Tailwind utilities (bg-ink, text-gold…).

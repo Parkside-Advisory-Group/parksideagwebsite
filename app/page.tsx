@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../components/JsonLd";
-import { LineArrow } from "../components/LineArrow";
 import { TrackedLink } from "../components/TrackedLink";
 import { LedgerMotion } from "../components/LedgerMotion";
+import { HeroShift, RevealOnScroll } from "../components/HeroShift";
+import { CountFigure } from "../components/CountFigure";
+import { PhoneNote, PipelineBoard, StallCompare, TrustStrip } from "../components/HomeScenes";
 import { TradePhoto } from "../components/TradePhoto";
 import { WorkflowExplorer } from "../components/experience/WorkflowExplorer";
 import { CompactReadiness } from "../components/CompactReadiness";
@@ -40,9 +42,11 @@ const structuredData = createPageStructuredData({
 
 const priceOrder = ["snapshot", "security-check", "blueprint", "build"] as const;
 
-function priceFigure(offer: Offer) {
-  if (offer.id === "build") return "Quoted";
-  return offer.feeLabel;
+function PriceFigure({ offer }: { offer: Offer }) {
+  if (offer.id === "security-check") return <CountFigure value={500} />;
+  if (offer.id === "blueprint") return <CountFigure value={1500} />;
+  if (offer.id === "build") return <span>Quoted</span>;
+  return <span>Free</span>;
 }
 
 export default function HomePage() {
@@ -53,13 +57,29 @@ export default function HomePage() {
   return (
     <main className="atelier-home">
       <JsonLd data={structuredData} />
-      <section className="atelier-hero ledger-hero" aria-labelledby="hero-title">
+      <RevealOnScroll />
+      <section className="atelier-hero ledger-hero cine-hero" aria-labelledby="hero-title">
+        <HeroShift>
+          <picture>
+            <source srcSet="/photos/hero.avif" type="image/avif" />
+              <img
+              src="/photos/hero.webp"
+              alt="A white work van on a city street, graded for a dark hero."
+              width={1400}
+              height={928}
+              sizes="100vw"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+        </HeroShift>
+        <div className="cine-shade" aria-hidden="true" />
         <div className="ledger-copy">
           <p className="atelier-label">Northwest Indiana / Chicagoland</p>
           <h1 id="hero-title">
             {heroHeadline.replace(" It stalls.", "")}
             <br />
-            It stalls.
+            <em>It stalls.</em>
           </h1>
           <div className="hero-description">
             <p>
@@ -75,23 +95,40 @@ export default function HomePage() {
               >
                 {heroCta}
               </TrackedLink>
+              <TrackedLink
+                className="atelier-button cine-ghost"
+                href="#workflow-readiness"
+                eventName="estimator_cta_click"
+                eventProperties={{ location: "home_hero", href: "#workflow-readiness" }}
+              >
+                Find your stall
+              </TrackedLink>
             </div>
           </div>
         </div>
         <LedgerMotion />
       </section>
 
-      <section className="home-prices atelier-pad" id="approach" aria-labelledby="prices-title">
-        <h2 id="prices-title">What it costs.</h2>
-        <ol className="price-list">
+      <TrustStrip />
+      <StallCompare />
+      <PipelineBoard />
+      <PhoneNote />
+
+      <section className="cine-band cine-prices" id="approach" aria-labelledby="prices-title">
+        <div className="cine-intro">
+          <h2 id="prices-title">
+            What it <em>costs.</em>
+          </h2>
+        </div>
+        <ol className="price-board">
           {priced.map((offer) => (
             <li key={offer.id}>
-              <p className="price-figure">{priceFigure(offer)}</p>
+              <p className="price-figure">
+                <PriceFigure offer={offer} />
+              </p>
               <h3>{offer.name}</h3>
               <p>{offer.summary}</p>
-              <Link className="atelier-text-link" href={offer.href}>
-                {offer.name} <span aria-hidden="true"><LineArrow /></span>
-              </Link>
+              <Link href={offer.href}>{offer.name}</Link>
             </li>
           ))}
         </ol>
@@ -106,12 +143,16 @@ export default function HomePage() {
       />
 
       <section className="atelier-capabilities atelier-pad" id="capabilities">
-        <h2>Four workflows.</h2>
+        <h2>
+          Four <em>workflows.</em>
+        </h2>
         <WorkflowExplorer />
       </section>
 
       <section className="atelier-readiness atelier-pad" id="workflow-readiness" aria-labelledby="readiness-title">
-        <h2 id="readiness-title">Where does your work stall?</h2>
+        <h2 id="readiness-title">
+          Where does your work <em>stall?</em>
+        </h2>
         <CompactReadiness />
       </section>
     </main>

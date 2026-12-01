@@ -36,10 +36,19 @@ export default function ServicesPage() {
   return (
     <main>
       <JsonLd data={structuredData} />
-      <section className="page-hero">
+      <section className="page-hero cine-page-hero">
+        <TradePhoto
+          className="page-hero-photo"
+          name="wrenches"
+          alt="Wrenches and pliers hanging in a shop rack."
+          width={1200}
+          height={800}
+          priority
+        />
+        <div className="page-hero-shade" aria-hidden="true" />
         <div className="container">
           <p className="eyebrow">Services</p>
-          <h1 className="page-title">Three steps. Stop at any one.</h1>
+          <h1 className="page-title">Three steps. <em>Stop at any one.</em></h1>
           <p className="lede">
             Snapshot is free. Blueprint $1,500. Build is quoted after. The Security Check is its own door.
           </p>
@@ -87,13 +96,6 @@ export default function ServicesPage() {
             ))}
         </div>
       </section>
-      <TradePhoto
-        className="services-photo"
-        name="wrenches"
-        alt="Wrenches and pliers hanging in a shop rack."
-        width={1200}
-        height={800}
-      />
       <section className="section section-follow">
         <div className="container">
           <p className="lede">Scope and price in writing before you pay.</p>

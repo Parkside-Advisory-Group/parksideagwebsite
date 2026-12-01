@@ -70,7 +70,7 @@ export default async function IntakePage({
     interest === "security-check" || interest === "blueprint" ? introductions[interest] : introductions.snapshot;
 
   return (
-    <main>
+    <main className="cine-intake">
       <JsonLd data={structuredData} />
       <section className="page-hero">
         <IntakeAdvisor query={query} intro={intro} />

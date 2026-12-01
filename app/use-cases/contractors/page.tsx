@@ -51,8 +51,17 @@ export default function ContractorsPage() {
     <main className="contractors-page">
       <JsonLd data={structuredData} />
       <section className="contractors-hero">
+        <TradePhoto
+          className="page-hero-photo"
+          name="van"
+          alt="A white work van parked on a city street."
+          width={1400}
+          height={928}
+          priority
+        />
+        <div className="page-hero-shade" aria-hidden="true" />
         <p className="eyebrow">Contractors</p>
-        <h1>The handoff is the leak.</h1>
+        <h1>The handoff is <em>the leak.</em></h1>
         <p className="lede">
           Roofing, HVAC, plumbing, electrical, and remodeling shops in Northwest Indiana and Chicagoland. The work is
           in the field. The stall is usually the handoff back to the office.
@@ -80,14 +89,6 @@ export default function ContractorsPage() {
           ))}
         </ol>
       </section>
-
-      <TradePhoto
-        className="contractors-photo"
-        name="van"
-        alt="A white work van parked on a city street."
-        width={1400}
-        height={928}
-      />
 
       <section className="contractors-path" aria-labelledby="path-title">
         <p className="eyebrow">Illustrative example</p>

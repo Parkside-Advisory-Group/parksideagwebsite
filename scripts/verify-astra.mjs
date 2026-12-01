@@ -216,7 +216,7 @@ await check(
       await mobile
         .locator("header")
         .evaluate((e) => getComputedStyle(e).backgroundColor),
-      "rgb(243, 241, 236)",
+      "rgb(31, 30, 28)",
     );
   },
 );

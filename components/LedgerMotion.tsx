@@ -27,7 +27,7 @@ export function LedgerMotion() {
           <div>
             <dt>Status</dt>
             <dd className="ledger-line">
-              <span className="ledger-before" aria-hidden="true">Quiet · 11 days</span>
+              <span className="ledger-before" aria-hidden="true">Stalled</span>
               <span className="ledger-after">Has an owner</span>
             </dd>
           </div>
@@ -35,7 +35,7 @@ export function LedgerMotion() {
             <dt>Owner</dt>
             <dd className="ledger-line">
               <span className="ledger-before" aria-hidden="true">Unassigned</span>
-              <span className="ledger-after">Office lead</span>
+              <span className="ledger-after"><i className="ledger-avatar" aria-hidden="true">OL</i> Office lead</span>
             </dd>
           </div>
           <div>

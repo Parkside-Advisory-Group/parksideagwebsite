@@ -20,7 +20,7 @@ Used on the services page, below the fold.
 
 ## White work van
 
-Used on the contractors page, below the fold.
+Used on the home hero, graded darker, and again on the contractors page.
 
 - Photographer: Simberto Brauserich
 - Source: https://www.pexels.com/photo/white-delivery-van-parked-on-roadside-11040957/

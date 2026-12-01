@@ -50,11 +50,11 @@ export default function AboutPage() {
   return (
     <main>
       <JsonLd data={structuredData} />
-      <section className="page-hero dark-band">
+      <section className="page-hero dark-band cine-page-hero">
         <div className="container split">
           <div>
             <p className="eyebrow">About</p>
-            <h1 className="page-title">How we work.</h1>
+            <h1 className="page-title">How we <em>work.</em></h1>
           </div>
           <div>
             <p className="lede">
