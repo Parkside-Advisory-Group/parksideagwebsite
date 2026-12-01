@@ -384,6 +384,63 @@ await check("Intake success shows no lead score", async () => {
   assert.match(await page.locator("main").innerText(), /Anthony replies within 2 business days/);
   await page.unroute("**/api/intake");
 });
+await check("Intake success puts the header above the message and hides the skip link", async () => {
+  for (const width of [390, 1280]) {
+    for (const interest of ["snapshot", "security-check", "blueprint"]) {
+      const visitor = await browser.newPage({ viewport: { width, height: 844 } });
+      await visitor.route("**/api/intake", (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({ message: "ok" }),
+        }),
+      );
+      const path = interest === "snapshot" ? "/intake" : `/intake?interest=${interest}`;
+      await visitor.goto(base + path, { waitUntil: "networkidle" });
+      await visitor.locator("#name").fill("Dana Prospect");
+      await visitor.locator("#email").fill("dana@example.com");
+      await visitor.locator("#business-name").fill("Prospect Co");
+      await visitor.locator("#primary-pain").fill("Estimate follow-up goes quiet.");
+      await visitor.locator("#current-process").fill("The office checks email when someone remembers.");
+      await visitor.getByRole("checkbox", { name: /permission/i }).check();
+      await visitor.getByRole("button", { name: "Send to Anthony" }).click();
+      const sent = visitor.getByRole("heading", { name: "Sent." });
+      await sent.waitFor();
+      await visitor.waitForFunction(() => {
+        const heading = document.querySelector(".intake-form h2");
+        const header = document.querySelector("header");
+        if (!heading || !header || document.activeElement !== heading) return false;
+        return heading.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1;
+      });
+      const state = await visitor.evaluate(() => {
+        const header = document.querySelector("header");
+        const heading = document.querySelector(".intake-form h2");
+        const skip = document.querySelector(".skip-link");
+        const footer = document.querySelector("footer");
+        const skipBox = skip.getBoundingClientRect();
+        const headingBox = heading.getBoundingClientRect();
+        const headerBox = header.getBoundingClientRect();
+        const footerBottom = footer.getBoundingClientRect().bottom + window.scrollY;
+        return {
+          headerPrecedes: Boolean(header.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING),
+          skipOnScreen: skipBox.width > 8 && skipBox.height > 8 && skipBox.bottom > 0 && skipBox.top < window.innerHeight,
+          focused: document.activeElement === heading,
+          headingBelowHeader: headingBox.top >= headerBox.bottom - 1,
+          headingInView: headingBox.top < window.innerHeight && headingBox.bottom > headerBox.bottom,
+          gapBelowFooter: Math.round(document.documentElement.scrollHeight - footerBottom),
+        };
+      });
+      const label = `${interest} ${width}`;
+      assert.equal(state.headerPrecedes, true, label);
+      assert.equal(state.skipOnScreen, false, label);
+      assert.equal(state.focused, true, label);
+      assert.equal(state.headingBelowHeader, true, label);
+      assert.equal(state.headingInView, true, label);
+      assert.ok(state.gapBelowFooter <= 1, `${interest} ${width} gap ${state.gapBelowFooter}`);
+      await visitor.close();
+    }
+  }
+});
 await check("Security Check page states the fee and the disclaimer", async () => {
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await p.goto(base + "/security-check", { waitUntil: "networkidle" });

@@ -83,10 +83,26 @@ export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: Int
   const [phase, setPhase] = useState<IntakePhase>("idle");
   const [detailsOpen, setDetailsOpen] = useState(false);
   const mountedAt = useRef<number>(0);
+  const sentHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     mountedAt.current = performance.now();
   }, []);
+
+  useEffect(() => {
+    if (phase !== "received") return;
+    const heading = sentHeading.current;
+    if (!heading) return;
+    // The long form leaves the window at the submit button. Put the confirmation
+    // under the header and move focus there, without a smooth-scroll animation.
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    root.scrollTop = 0;
+    document.body.scrollTop = 0;
+    root.style.scrollBehavior = previous;
+    heading.focus({ preventScroll: true });
+  }, [phase]);
 
   function updateField<T extends keyof IntakeFormState>(field: T, value: IntakeFormState[T]): void {
     setFormState((currentState) => ({ ...currentState, [field]: value }));
@@ -164,7 +180,9 @@ export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: Int
       )}
       {sent ? (
         <div className="intake-form" role="status">
-          <h2>Sent.</h2>
+          <h2 ref={sentHeading} tabIndex={-1}>
+            Sent.
+          </h2>
           <p>{status}</p>
           <p>{intakeReplyWindow}</p>
           <Link className="atelier-text-link" href="/">

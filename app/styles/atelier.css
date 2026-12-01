@@ -234,16 +234,30 @@ body {
   display: none;
 }
 .skip-link {
-  position: fixed;
-  top: -100px;
-  left: 20px;
-  background: var(--cream);
-  color: var(--burgundy);
-  padding: 15px;
-  z-index: 100;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .skip-link:focus {
+  position: fixed;
   top: 10px;
+  left: 20px;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 15px;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--cream);
+  color: var(--burgundy);
 }
 /* A cinematic opening, with typography and the sculpture sharing the stage. */
 .atelier-hero {
