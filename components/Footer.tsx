@@ -43,6 +43,7 @@ export function Footer() {
       </Link>
       <div className="atelier-footer-bottom">
         <span>© {new Date().getFullYear()} Parkside Advisory Group, LLC</span>
+        <span className="footer-imagery-note">Some imagery on this site is AI-generated.</span>
         <Link href="/privacy">Privacy policy</Link>
       </div>
     </footer>

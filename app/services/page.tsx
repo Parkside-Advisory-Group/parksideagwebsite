@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
 import { LineArrow } from "../../components/LineArrow";
-import { TradePhoto } from "../../components/TradePhoto";
+import { ScenePhoto } from "../../components/ScenePhoto";
 import { offers, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
@@ -37,13 +37,14 @@ export default function ServicesPage() {
     <main>
       <JsonLd data={structuredData} />
       <section className="page-hero cine-page-hero">
-        <TradePhoto
+        <ScenePhoto
           className="page-hero-photo"
-          name="wrenches"
-          alt="Wrenches and pliers hanging in a shop rack."
-          width={1200}
-          height={800}
+          name="control-room-night"
+          alt=""
+          width={2400}
+          height={1350}
           priority
+          fill
         />
         <div className="page-hero-shade" aria-hidden="true" />
         <div className="container">

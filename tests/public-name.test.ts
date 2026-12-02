@@ -4,6 +4,7 @@ import { join, relative } from "node:path";
 import test from "node:test";
 
 const roots = ["app", "components", "lib", "public"];
+const extraFiles = ["CREDITS.md"];
 const textExtensions = new Set([
   ".css",
   ".html",
@@ -39,6 +40,11 @@ function collect(directory: string): string[] {
 
 test("rendered pages and public files do not name the owner", () => {
   const hits: string[] = [];
+  for (const extra of extraFiles) {
+    const source = readFileSync(join(process.cwd(), extra), "utf8");
+    if (namePattern.test(extra)) hits.push(`${extra} (filename)`);
+    if (namePattern.test(source)) hits.push(extra);
+  }
   for (const root of roots) {
     for (const path of collect(join(process.cwd(), root))) {
       const name = path.slice(path.lastIndexOf("/") + 1);

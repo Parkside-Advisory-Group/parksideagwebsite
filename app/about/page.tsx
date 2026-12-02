@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
 import { BookingLink } from "../../components/BookingLink";
+import { ScenePhoto } from "../../components/ScenePhoto";
 import { goodFit, notYet, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
@@ -51,6 +52,16 @@ export default function AboutPage() {
     <main>
       <JsonLd data={structuredData} />
       <section className="page-hero dark-band cine-page-hero">
+        <ScenePhoto
+          className="page-hero-photo"
+          name="office-dusk"
+          alt=""
+          width={2400}
+          height={1350}
+          priority
+          fill
+        />
+        <div className="page-hero-shade" aria-hidden="true" />
         <div className="container split">
           <div>
             <p className="eyebrow">About</p>

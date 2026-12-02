@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../../components/JsonLd";
-import { TradePhoto } from "../../../components/TradePhoto";
+import { ScenePhoto } from "../../../components/ScenePhoto";
 import { primaryCta } from "../../../lib/content";
 import { createRouteMetadata } from "../../../lib/metadata";
 import { createPageStructuredData, siteUrl } from "../../../lib/structured-data";
@@ -51,13 +51,14 @@ export default function ContractorsPage() {
     <main className="contractors-page">
       <JsonLd data={structuredData} />
       <section className="contractors-hero">
-        <TradePhoto
+        <ScenePhoto
           className="page-hero-photo"
-          name="van"
-          alt="A white work van parked on a city street."
-          width={1400}
-          height={928}
+          name="job-site-dawn"
+          alt=""
+          width={2400}
+          height={1350}
           priority
+          fill
         />
         <div className="page-hero-shade" aria-hidden="true" />
         <p className="eyebrow">Contractors</p>

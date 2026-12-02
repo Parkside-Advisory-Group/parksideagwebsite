@@ -21,6 +21,7 @@
 @import "./styles/ledger.css";
 @import "./styles/redesign.css";
 @import "./styles/pass3.css";
+@import "./styles/spacing.css";
 
 /*
  * Semantic Parkside tokens exposed to Tailwind utilities (bg-ink, text-gold…).
@@ -89,7 +90,21 @@
 
   /* Rhythm */
   --max: 1440px;
-  --gutter: clamp(24px, 5vw, 88px);
+  --gutter: clamp(20px, 5vw, 48px);
+  --card-pad: clamp(20px, 2.4vw + 12px, 32px);
+  --card-pad-lg: clamp(24px, 3vw + 12px, 40px);
+  --callout-pad-y: 18px;
+  --callout-pad-x: clamp(20px, 3vw, 28px);
+  --pill-pad-y: 7px;
+  --pill-pad-x: 14px;
+  --pill-pad-y-lg: 9px;
+  --pill-pad-x-lg: 16px;
+  --row-gap: 14px;
+  --tap-min: 44px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
   --nav-height: 96px;
   --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-plot: cubic-bezier(0.65, 0, 0.35, 1);

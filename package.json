@@ -10,7 +10,8 @@
     "monitor:canonical-host": "node scripts/verify-canonical-host.mjs",
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "test:browser": "node scripts/verify-astra.mjs"
+    "test:browser": "node scripts/verify-astra.mjs",
+    "test:spacing": "tsx --test tests/spacing.spec.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

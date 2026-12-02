@@ -3,10 +3,11 @@ import Link from "next/link";
 import { JsonLd } from "../components/JsonLd";
 import { TrackedLink } from "../components/TrackedLink";
 import { LedgerMotion } from "../components/LedgerMotion";
+import { HeroAmbient } from "../components/HeroAmbient";
 import { HeroShift, RevealOnScroll } from "../components/HeroShift";
 import { CountFigure } from "../components/CountFigure";
 import { PhoneNote, PipelineBoard, StallCompare, TrustStrip } from "../components/HomeScenes";
-import { TradePhoto } from "../components/TradePhoto";
+import { ScenePhoto } from "../components/ScenePhoto";
 import { WorkflowExplorer } from "../components/experience/WorkflowExplorer";
 import { CompactReadiness } from "../components/CompactReadiness";
 import { heroCta, heroHeadline, offers, type Offer } from "../lib/content";
@@ -60,18 +61,7 @@ export default function HomePage() {
       <RevealOnScroll />
       <section className="atelier-hero ledger-hero cine-hero" aria-labelledby="hero-title">
         <HeroShift>
-          <picture>
-            <source srcSet="/photos/hero.avif" type="image/avif" />
-              <img
-              src="/photos/hero.webp"
-              alt="A white work van on a city street, graded for a dark hero."
-              width={1400}
-              height={928}
-              sizes="100vw"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
+          <HeroAmbient />
         </HeroShift>
         <div className="cine-shade" aria-hidden="true" />
         <div className="ledger-copy">
@@ -134,11 +124,11 @@ export default function HomePage() {
         </ol>
       </section>
 
-      <TradePhoto
-        className="home-photo"
-        name="bench"
-        alt="Hand tools on a worn workbench: a hammer, pliers, a wrench, and a tape measure."
-        width={1200}
+      <ScenePhoto
+        className="scene-office"
+        name="office-dusk"
+        alt="A small office lit at dusk, seen through tall windows"
+        width={1600}
         height={900}
       />
 
