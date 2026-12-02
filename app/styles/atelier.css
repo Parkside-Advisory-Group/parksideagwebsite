@@ -2,7 +2,7 @@
    Locked original palette; physical gold, warm paper, and burgundy architecture. */
 :root {
   --max: 1440px;
-  --gutter: clamp(24px, 5vw, 88px);
+  --gutter: clamp(20px, 5vw, 48px);
   --nav-height: 96px;
 }
 body {

@@ -71,7 +71,7 @@ main:not(.atelier-home) :is(.panel, .card, .compact-card, .blueprint-card) {
   border: 0;
   border-top: 1px solid var(--rule-strong);
   box-shadow: none;
-  padding: clamp(24px, 3vw, 40px) 0;
+  padding: var(--card-pad);
 }
 
 main:not(.atelier-home) .card:hover {
@@ -97,7 +97,7 @@ main:not(.atelier-home) .answer-panel {
   background: transparent;
   border: 0;
   border-left: 1px solid var(--gold);
-  padding: 0 0 0 clamp(24px, 3vw, 44px);
+  padding: var(--callout-pad-y) var(--callout-pad-x);
 }
 main:not(.atelier-home) .answer-panel p {
   color: var(--burgundy);
@@ -163,14 +163,14 @@ main:not(.atelier-home) .intake-proof-panel {
   background: transparent;
   border: 0;
   border-top: 1px solid var(--rule);
-  padding: 28px 0;
+  padding: var(--card-pad);
 }
 main:not(.atelier-home) :is(.intake-form, .estimator-form) {
   background: transparent;
   border: 0;
   box-shadow: none;
   gap: 28px;
-  padding: 0;
+  padding: var(--card-pad);
 }
 /* Inputs must remain stationary while the visitor focuses or scrolls them. */
 main:not(.atelier-home) .intake-form {
@@ -181,7 +181,7 @@ main:not(.atelier-home) :is(.form-section, .estimator-section) {
   border: 0;
   border-top: 1px solid var(--rule-strong);
   gap: 24px;
-  padding: 28px 0 8px;
+  padding: var(--card-pad);
 }
 main:not(.atelier-home) .form-section-header {
   border: 0;
@@ -298,7 +298,7 @@ main:not(.atelier-home) .field-note-card {
   background: transparent;
   border: 0;
   border-top: 1px solid var(--rule-strong);
-  padding: 28px 0 0;
+  padding: var(--card-pad);
   gap: 20px;
 }
 main:not(.atelier-home) .field-note-card::before {

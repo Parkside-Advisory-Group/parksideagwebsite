@@ -1,0 +1,333 @@
+/* One spacing scale for every filled box, pill, and safe area. */
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+.container {
+  padding-inline: max(var(--gutter), var(--safe-l)) max(var(--gutter), var(--safe-r));
+}
+
+.atelier-header {
+  height: calc(var(--nav-height) + var(--safe-t));
+  padding-top: var(--safe-t);
+}
+
+.atelier-header-inner {
+  margin-inline: max(var(--gutter), var(--safe-l)) max(var(--gutter), var(--safe-r));
+}
+
+.atelier-footer {
+  padding-bottom: calc(28px + var(--safe-b));
+}
+
+.atelier-footer-bottom > span.footer-imagery-note {
+  display: inline;
+  color: #dad6cd;
+}
+
+.estimator-result {
+  padding-bottom: calc(var(--card-pad) + var(--safe-b));
+}
+
+.cine-hero.ledger-hero,
+.contractors-hero,
+main:not(.atelier-home) .page-hero {
+  padding-inline: max(var(--gutter), var(--safe-l)) max(var(--gutter), var(--safe-r));
+}
+
+main:not(.atelier-home) .page-hero .container {
+  padding-inline: 0;
+}
+
+.panel,
+.card,
+.compact-card,
+.blueprint-card,
+.intake-proof-panel,
+.field-note-card,
+.answer-panel,
+.compare-card,
+.price-board li,
+.pipeline > div,
+.phone {
+  padding: var(--card-pad);
+}
+
+.security-disclaimer {
+  padding: var(--callout-pad-y) var(--callout-pad-x);
+}
+
+main:not(.atelier-home) :is(.panel, .card, .compact-card, .blueprint-card),
+main:not(.atelier-home) .intake-proof-panel,
+main:not(.atelier-home) .field-note-card,
+main:not(.atelier-home) .answer-panel,
+main:not(.atelier-home) .intake-form,
+main:not(.atelier-home) :is(.form-section, .estimator-section) {
+  padding: var(--card-pad);
+}
+
+main:not(.atelier-home) .intake-form::before {
+  content: none;
+  display: none;
+}
+
+main:not(.atelier-home) .intake-form {
+  border-top: 3px solid var(--burgundy);
+}
+
+main:not(.atelier-home) :is(.form-section, .estimator-section) {
+  border-top: 0;
+  background: transparent;
+}
+
+.ledger-line > span,
+.compare-head strong,
+.ledger-before,
+.ledger-after {
+  padding: var(--pill-pad-y) var(--pill-pad-x);
+  border-radius: 18px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.ledger-line > span {
+  padding: var(--pill-pad-y-lg) var(--pill-pad-x-lg);
+}
+
+.cine-hero .ledger-sheet {
+  padding: var(--card-pad);
+}
+
+.ledger-rows > div {
+  padding-block: var(--row-gap) 28px;
+}
+
+.pipeline h3 {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.pipeline p {
+  padding: 20px;
+}
+
+.phone-note {
+  padding: 20px 22px;
+}
+
+.audit-checklist li {
+  padding: 20px var(--card-pad) 20px 36px;
+}
+
+#workflow-detail.workflow-stage {
+  padding: var(--card-pad-lg);
+}
+
+.atelier-header-cta,
+.atelier-button,
+.btn,
+.trust-strip li {
+  min-height: var(--tap-min);
+}
+
+.atelier-desktop-nav a,
+.atelier-menu-panel a,
+.atelier-footer a,
+.card a,
+.text-link,
+.field-note-card a,
+.price-board li {
+  padding: 28px;
+}
+
+.price-board a,
+summary,
+.atelier-menu-toggle {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+}
+
+.atelier-brand {
+  min-height: var(--tap-min);
+}
+
+.atelier-footer-top div {
+  gap: 8px;
+}
+
+.checkbox-row {
+  min-height: var(--tap-min);
+}
+
+.checkbox-row input {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  flex: none;
+}
+
+main:not(.atelier-home) .page-hero .panel :is(p, h2, li) {
+  background: transparent;
+}
+
+main:not(.atelier-home) .option-card {
+  padding: 20px;
+}
+
+main:not(.atelier-home) .option-card span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+main:not(.atelier-home) .checkbox-row input {
+  width: var(--tap-min);
+  height: var(--tap-min);
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+.hero-photo picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.page-hero-photo picture,
+.scene-office picture {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.page-hero-photo picture {
+  height: 100%;
+}
+
+.hero-still,
+.hero-ambient {
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  clip-path: inset(0 50% 0 0);
+}
+
+.hero-pause {
+  position: absolute;
+  z-index: 4;
+  right: max(16px, var(--safe-r));
+  bottom: max(16px, var(--safe-b));
+  min-height: var(--tap-min);
+  padding: 8px 16px;
+  border: 1px solid rgba(243, 241, 236, 0.72);
+  border-radius: 999px;
+  background: rgba(20, 19, 17, 0.72);
+  color: #f3f1ec;
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+
+.scene-office {
+  margin: 0 var(--gutter) 0;
+}
+
+.scene-office img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 20px;
+}
+
+.page-hero-photo img {
+  object-position: 70% center;
+}
+
+@media (max-width: 760px) {
+  .hero-still,
+  .hero-ambient {
+    object-position: 70% 50%;
+  }
+
+  .scene-office img {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (max-width: 430px) {
+  .cine-hero .ledger-sheet {
+    transform: rotate(-1deg);
+  }
+}
+
+@media (max-width: 1200px) {
+  .workflow-model {
+    display: grid;
+    height: auto;
+    margin: 16px 0 0;
+    perspective: none;
+    gap: 12px;
+  }
+
+  .model-node,
+  .node-first,
+  .node-second,
+  .node-third {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    transform: none;
+    padding: 16px 18px;
+  }
+
+  .model-orbit,
+  .model-path,
+  .model-particle {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  :root {
+    --nav-height: 56px;
+  }
+
+  .atelier-header {
+    height: calc(56px + var(--safe-t));
+  }
+
+  .atelier-brand-sub {
+    display: none;
+  }
+
+  .cine-hero.ledger-hero {
+    min-height: 0;
+    padding-top: calc(56px + var(--safe-t) + 12px);
+  }
+
+  .cine-hero h1 {
+    font-size: clamp(28px, 9vh, 48px);
+  }
+}

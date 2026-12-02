@@ -1,27 +1,33 @@
 # Photo credits
 
-Three photographs. Each one is graded warmer and slightly desaturated, then saved as AVIF and WebP. No faces.
+The photographs on this site are generated illustrations. They depict no real company, site, or person. Distant figures are anonymous and are not the team.
 
-## Hand tools on a bench
+## Industrial plant at dusk
 
-Used on the home page, below the fold.
+Used as the home hero, behind the headline.
 
-- Photographer: energepic.com
-- Source: https://www.pexels.com/photo/tool-set-on-plank-175039/
-- License: [Pexels License](https://www.pexels.com/license/)
+Generated with Higgsfield (GPT Image 2.6) for Parkside Advisory Group on 2026-12-01. AI-generated illustrative imagery; depicts no real company, site, or person.
 
-## Wrenches and pliers on a rack
+## Ambient hero loop
 
-Used on the services page, below the fold.
+A 5 second muted loop of the home hero, played on wide screens with a fine pointer.
 
-- Source: https://unsplash.com/photos/1530124566582-a618bc2615dc
-- License: [Unsplash License](https://unsplash.com/license/)
-- The photographer's name is not stored in the image file. The Unsplash photo page is the source of record.
+Generated with Higgsfield (Seedance 2.5) from the hero still. 5 s, muted, looping.
 
-## White work van
+## Control room at night
 
-Used on the home hero, graded darker, and again on the contractors page.
+Used behind the services headline.
 
-- Photographer: Simberto Brauserich
-- Source: https://www.pexels.com/photo/white-delivery-van-parked-on-roadside-11040957/
-- License: [Pexels License](https://www.pexels.com/license/)
+Generated with Higgsfield (GPT Image 2.6) for Parkside Advisory Group on 2026-12-01. AI-generated illustrative imagery; depicts no real company, site, or person.
+
+## Office at dusk
+
+Used below the fold on the home page, and behind the about headline.
+
+Generated with Higgsfield (GPT Image 2.6) for Parkside Advisory Group on 2026-12-01. AI-generated illustrative imagery; depicts no real company, site, or person.
+
+## Job site at first light
+
+Used behind the contractors headline.
+
+Generated with Higgsfield (GPT Image 2.6) for Parkside Advisory Group on 2026-12-01. AI-generated illustrative imagery; depicts no real company, site, or person.

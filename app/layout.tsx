@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Footer } from "../components/Footer";
@@ -7,6 +7,12 @@ import { JsonLd } from "../components/JsonLd";
 import { SiteAnalytics } from "../components/SiteAnalytics";
 import { contactEmail } from "../lib/content";
 import { createSitewideStructuredData } from "../lib/structured-data";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: {
