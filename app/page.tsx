@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { JsonLd } from "../components/JsonLd";
 import { TrackedLink } from "../components/TrackedLink";
 import { LedgerMotion } from "../components/LedgerMotion";
 import { HeroAmbient } from "../components/HeroAmbient";
-import { HeroShift, RevealOnScroll } from "../components/HeroShift";
-import { CountFigure } from "../components/CountFigure";
-import { PhoneNote, PipelineBoard, StallCompare, TrustStrip } from "../components/HomeScenes";
-import { ScenePhoto } from "../components/ScenePhoto";
-import { WorkflowExplorer } from "../components/experience/WorkflowExplorer";
-import { CompactReadiness } from "../components/CompactReadiness";
-import { heroCta, heroHeadline, offers, type Offer } from "../lib/content";
+import { HeroShift } from "../components/HeroShift";
+import { LineArrow } from "../components/LineArrow";
+import { TrustStrip } from "../components/HomeScenes";
+import { Reveal } from "../components/owned/Reveal";
+import { StallCheck } from "../components/owned/StallCheck";
+import { CheckBand, Ladder, MethodGrid, NotForYou, ProofBlock, Timeline } from "../components/owned/Sections";
+import { heroCta, heroHeadline, heroSubhead } from "../lib/content";
 import { createRouteMetadata } from "../lib/metadata";
 import {
   createHomeBreadcrumbItems,
@@ -21,10 +20,12 @@ import {
   siteUrl,
 } from "../lib/structured-data";
 
+const description =
+  "Most work isn't lost. It stalls. Take the free Stall Check, then get one workflow owned and running in 30 days. For firms in Northwest Indiana and Chicagoland.";
+
 export const metadata: Metadata = createRouteMetadata({
   title: "AI & Workflow Help for NWI & Chicagoland Firms | Parkside",
-  description:
-    "Most work isn't lost. It stalls. Parkside finds where estimates, follow-ups and handoffs stall for 5–75 person firms in Northwest Indiana and Chicagoland.",
+  description,
   path: "/",
 });
 
@@ -33,118 +34,77 @@ const structuredData = createPageStructuredData({
   path: "/",
   name: "Parkside Advisory Group",
   description:
-    "Parkside finds where estimates, follow-ups and handoffs stall for owner-led firms of 5–75 people, puts a name on each one, and uses simple AI to do the chasing.",
+    "Parkside finds where work stalls, puts a name on every next step, and uses simple AI to do the chasing. One workflow, running in 30 days.",
   breadcrumbItems: createHomeBreadcrumbItems(),
-  mainEntity: [
-    referenceNode(professionalServiceId),
-    referenceNode(offerCatalogId),
-  ],
+  mainEntity: [referenceNode(professionalServiceId), referenceNode(offerCatalogId)],
 });
 
-const priceOrder = ["snapshot", "security-check", "blueprint", "build"] as const;
-
-function PriceFigure({ offer }: { offer: Offer }) {
-  if (offer.id === "security-check") return <CountFigure value={500} />;
-  if (offer.id === "blueprint") return <CountFigure value={1500} />;
-  if (offer.id === "build") return <span>Quoted</span>;
-  return <span>Free</span>;
-}
-
 export default function HomePage() {
-  const priced = priceOrder
-    .map((id) => offers.find((offer) => offer.id === id))
-    .filter((offer): offer is Offer => Boolean(offer));
-
+  const [lead, tail] = heroHeadline.split(" It stalls.");
   return (
-    <main className="atelier-home">
+    <main className="atelier-home px-home">
       <JsonLd data={structuredData} />
-      <RevealOnScroll />
-      <section className="atelier-hero ledger-hero cine-hero" aria-labelledby="hero-title">
+      <Reveal />
+      <section className="atelier-hero ledger-hero cine-hero px-hero" aria-labelledby="hero-title">
         <HeroShift>
           <HeroAmbient />
         </HeroShift>
-        <div className="cine-shade" aria-hidden="true" />
-        <div className="ledger-copy">
-          <p className="atelier-label">Northwest Indiana / Chicagoland</p>
-          <h1 id="hero-title">
-            {heroHeadline.replace(" It stalls.", "")}
+        <div className="cine-shade px-hero-shade" aria-hidden="true" />
+        <div className="ledger-copy px-hero-copy">
+          <p className="px-eyebrow light">Northwest Indiana / Chicagoland</p>
+          <h1 id="hero-title" className="px-hero-title">
+            {lead}
+            {tail}
             <br />
             <em>It stalls.</em>
           </h1>
-          <div className="hero-description">
-            <p>
-              We find where your estimates, follow-ups and handoffs stall, put a name on each one, and let simple AI do
-              the chasing.
-            </p>
-            <div className="hero-actions">
-              <TrackedLink
-                className="atelier-button"
-                href="/intake"
-                eventName="snapshot_cta_click"
-                eventProperties={{ location: "home_hero", href: "/intake" }}
-              >
-                {heroCta}
-              </TrackedLink>
-              <TrackedLink
-                className="atelier-button cine-ghost"
-                href="#workflow-readiness"
-                eventName="estimator_cta_click"
-                eventProperties={{ location: "home_hero", href: "#workflow-readiness" }}
-              >
-                Find your stall
-              </TrackedLink>
-            </div>
+          <p className="px-hero-sub">{heroSubhead}</p>
+          <div className="px-actions">
+            <TrackedLink
+              className="px-button"
+              href="#stall-check"
+              eventName="stall_check_cta_click"
+              eventProperties={{ location: "home_hero" }}
+            >
+              {heroCta} <LineArrow />
+            </TrackedLink>
+            <TrackedLink
+              className="px-button is-ghost"
+              href="/method"
+              eventName="method_cta_click"
+              eventProperties={{ location: "home_hero" }}
+            >
+              See the method
+            </TrackedLink>
           </div>
         </div>
         <LedgerMotion />
       </section>
 
       <TrustStrip />
-      <StallCompare />
-      <PipelineBoard />
-      <PhoneNote />
 
-      <section className="cine-band cine-prices" id="approach" aria-labelledby="prices-title">
-        <div className="cine-intro">
-          <h2 id="prices-title">
-            What it <em>costs.</em>
-          </h2>
+      <MethodGrid />
+
+      <section className="px-section px-checkzone" id="stall-check" aria-labelledby="check-title">
+        <div className="px-wrap px-checkzone-grid">
+          <header className="px-head px-reveal">
+            <p className="px-eyebrow light">Free Stall Check</p>
+            <h2 id="check-title" className="px-title">
+              Where does yours <em>stall?</em>
+            </h2>
+            <p className="px-sub">Six taps. One first move. No sign-up.</p>
+          </header>
+          <div className="px-reveal">
+            <StallCheck location="home" headingLevel="h3" />
+          </div>
         </div>
-        <ol className="price-board">
-          {priced.map((offer) => (
-            <li key={offer.id}>
-              <p className="price-figure">
-                <PriceFigure offer={offer} />
-              </p>
-              <h3>{offer.name}</h3>
-              <p>{offer.summary}</p>
-              <Link href={offer.href}>{offer.name}</Link>
-            </li>
-          ))}
-        </ol>
       </section>
 
-      <ScenePhoto
-        className="scene-office"
-        name="office-dusk"
-        alt="A small office lit at dusk, seen through tall windows"
-        width={1600}
-        height={900}
-      />
-
-      <section className="atelier-capabilities atelier-pad" id="capabilities">
-        <h2>
-          Four <em>workflows.</em>
-        </h2>
-        <WorkflowExplorer />
-      </section>
-
-      <section className="atelier-readiness atelier-pad" id="workflow-readiness" aria-labelledby="readiness-title">
-        <h2 id="readiness-title">
-          Where does your work <em>stall?</em>
-        </h2>
-        <CompactReadiness />
-      </section>
+      <Timeline />
+      <ProofBlock />
+      <Ladder />
+      <NotForYou />
+      <CheckBand location="home_footer" />
     </main>
   );
 }

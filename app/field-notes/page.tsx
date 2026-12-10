@@ -58,8 +58,8 @@ export default function FieldNotesPage() {
         <div className="container narrow-container reveal-on-scroll">
           <h2 className="section-title">Start with one workflow.</h2>
           <div className="button-row">
-            <Link className="btn" href="/intake">
-              Book a free Snapshot
+            <Link className="btn" href="/stall-check">
+              Start the free Stall Check
             </Link>
           </div>
         </div>

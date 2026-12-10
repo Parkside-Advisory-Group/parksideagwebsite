@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   heroHeadline,
   intakeReplyWindow,
+  methodMoves,
   offers,
   primaryCta,
   securityCheckDisclaimer
@@ -11,17 +12,18 @@ import {
 const disclaimer =
   "The AI-Ready Security Check is a practical operations and risk review. It is not a penetration test, audit, or certification. It is not legal, compliance, or insurance advice, and it does not guarantee against a breach. The client's IT provider or a qualified security firm should carry out any IT changes.";
 
-test("the offer ladder keeps the approved names, fees, and security disclaimer", () => {
+test("the offer ladder keeps the approved names, fees, method, and security disclaimer", () => {
   assert.equal(heroHeadline, "Most work isn't lost. It stalls.");
-  assert.equal(primaryCta, "Book a free Snapshot");
+  assert.equal(primaryCta, "Start the free Stall Check");
   assert.deepEqual(
     offers.map((offer) => offer.name),
-    ["Snapshot", "Security Check", "Blueprint", "Build"]
+    ["Stall Check", "Security Check", "Blueprint", "First Workflow", "Keep Running", "Done-for-you Build"]
   );
-  assert.equal(offers[0].feeLabel, "Free");
-  assert.equal(offers[1].feeLabel, "$500");
-  assert.equal(offers[2].feeLabel, "$1,500");
-  assert.equal(offers[3].feeLabel, "Quoted after the Blueprint");
+  assert.deepEqual(
+    offers.map((offer) => offer.feeLabel),
+    ["Free", "Free", "$750–$1,500", "$4,000–$8,000 fixed", "$1,000–$2,500/mo", "$15,000–$40,000 / 90 days"]
+  );
+  assert.deepEqual(methodMoves.map((move) => move.name), ["Spot", "Own", "Chase", "Check"]);
   assert.equal(securityCheckDisclaimer, disclaimer);
   assert.equal(intakeReplyWindow, "We reply within 2 business days.");
 });

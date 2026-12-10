@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
-import { BLUEPRINT_FEE_USD, blueprintTerms, primaryCta } from "../../lib/content";
+import { BLUEPRINT_FEE_RANGE_USD, blueprintTerms, formatUsdRange, guarantee, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
   createPageBreadcrumbItems,
@@ -12,15 +12,12 @@ import {
   siteUrl
 } from "../../lib/structured-data";
 
-const blueprintFee = BLUEPRINT_FEE_USD.toLocaleString("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0
-});
+const blueprintFee = formatUsdRange(BLUEPRINT_FEE_RANGE_USD);
+const [blueprintLow, blueprintHigh] = BLUEPRINT_FEE_RANGE_USD;
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Blueprint $1,500 for NWI firms",
-  description: `A ${blueprintFee} Blueprint for one workflow, for firms in Northwest Indiana and Chicagoland. Build is quoted after. You keep the plan.`,
+  title: "Blueprint for NWI firms",
+  description: `A ${blueprintFee} Blueprint for one workflow, for firms in Northwest Indiana and Chicagoland. Credited toward First Workflow. You keep the plan.`,
   path: "/blueprint"
 });
 
@@ -35,8 +32,13 @@ const blueprintService = {
   url: `${siteUrl}/blueprint`,
   offers: {
     "@type": "Offer",
-    price: BLUEPRINT_FEE_USD,
     priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice: blueprintLow,
+      maxPrice: blueprintHigh,
+      priceCurrency: "USD"
+    },
     description: `Blueprint, ${blueprintFee}.`
   }
 };
@@ -61,15 +63,15 @@ export default function BlueprintPage() {
         <div className="container">
           <p className="eyebrow light">Blueprint</p>
           <h1 className="page-title">A plan for one workflow.</h1>
-          <p className="lede">Blueprint {blueprintFee}. Build is quoted after.</p>
+          <p className="lede">Blueprint {blueprintFee}. Credited toward First Workflow.</p>
           <p>{blueprintTerms}</p>
           <p className="lede">You keep the plan, whether we build it or not.</p>
           <div className="button-row">
             <Link className="btn" href="/intake?interest=blueprint">
               Request the Blueprint
             </Link>
-            <Link className="btn secondary" href="/security-check">
-              See the Security Check
+            <Link className="btn secondary" href="/pricing">
+              See all pricing
             </Link>
           </div>
         </div>
@@ -81,8 +83,9 @@ export default function BlueprintPage() {
               <li key={point}>{point}</li>
             ))}
           </ul>
+          <p className="lede" style={{ marginTop: 28 }}>{guarantee}</p>
           <div className="button-row" style={{ marginTop: 36 }}>
-            <Link className="btn" href="/intake">
+            <Link className="btn" href="/stall-check">
               {primaryCta}
             </Link>
           </div>

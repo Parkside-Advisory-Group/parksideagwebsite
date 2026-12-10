@@ -7,6 +7,7 @@ import { BookingLink } from "./BookingLink";
 import { contactEmail, intakeReplyWindow } from "../lib/content";
 import { STRONG_STARTING_SCORE, frequencyPhrase, readEstimatorContext } from "../lib/opportunity/estimator";
 import { intakeReceivedMessages, readIntakeInterest } from "../lib/schemas/intake.schema";
+import { STALL_CHECK_SOURCE, readStallContext } from "../lib/stall-check/engine";
 
 interface IntakeQuery {
   [key: string]: string | string[] | undefined;
@@ -73,10 +74,13 @@ function querySource(query: IntakeQuery): { get(name: string): string | null } {
 export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: IntakeIntro }) {
   const interest = readIntakeInterest(query.interest);
   const estimatorContext = useMemo(() => readEstimatorContext(querySource(query)), [query]);
+  const stallContext = useMemo(() => readStallContext(querySource(query)), [query]);
   const [formState, setFormState] = useState<IntakeFormState>(() => ({
     ...initialState,
     toolsUsed: estimatorContext?.state.tools.join(", ") ?? "",
-    frequencyOfIssue: estimatorContext ? frequencyPhrase(estimatorContext.state.frequency) : "",
+    frequencyOfIssue: estimatorContext
+      ? frequencyPhrase(estimatorContext.state.frequency)
+      : stallContext?.frequency ?? "",
   }));
   const [companyWebsite, setCompanyWebsite] = useState("");
   const [status, setStatus] = useState("");
@@ -110,7 +114,7 @@ export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: Int
 
   async function submitIntake(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    const source = estimatorContext ? "opportunity-estimator" : "intake";
+    const source = estimatorContext ? "opportunity-estimator" : stallContext ? STALL_CHECK_SOURCE : "intake";
     track("snapshot_form_submit_attempt", { source });
     setPhase("sending");
     setStatus("");
@@ -127,6 +131,7 @@ export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: Int
           interest,
           ...(estimatorContext?.state.teamSize ? { teamSize: estimatorContext.state.teamSize } : {}),
           ...(estimatorContext ? { growthContext: estimatorContext.summary } : {}),
+          ...(!estimatorContext && stallContext ? { growthContext: stallContext.summary } : {}),
         }),
       });
       const payload: unknown = await response.json();
@@ -203,6 +208,14 @@ export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: Int
         </div>
       ) : null}
 
+      {!estimatorContext && stallContext ? (
+        <div className="estimator-context" role="status">
+          <p>
+            From your Stall Check: it stalls at {stallContext.result.stepName}. {stallContext.result.headline}
+          </p>
+        </div>
+      ) : null}
+
       <div className="intake-honeypot" aria-hidden="true">
         <label htmlFor="company-website">Company website</label>
         <input
@@ -247,7 +260,13 @@ export function IntakeAdvisor({ query, intro }: { query: IntakeQuery; intro: Int
             id="primary-pain"
             value={formState.primaryPain}
             onChange={(event) => updateField("primaryPain", event.target.value)}
-            placeholder={estimatorContext?.workflowLabel ? `${estimatorContext.workflowLabel}: ` : undefined}
+            placeholder={
+              estimatorContext?.workflowLabel
+                ? `${estimatorContext.workflowLabel}: `
+                : stallContext
+                  ? `${stallContext.result.workflowLabel}: `
+                  : undefined
+            }
             required
           />
         </Field>

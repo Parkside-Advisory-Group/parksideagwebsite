@@ -19,16 +19,10 @@ import {
   siteUrl
 } from "../../lib/structured-data";
 
-const checkFee = SECURITY_CHECK_FEE_USD.toLocaleString("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0
-});
-
 export const metadata: Metadata = createRouteMetadata({
-  title: `Security Check for NWI, ${checkFee}`,
+  title: "Free Security Check for NWI firms",
   description:
-    "The $500 Security Check takes about two weeks and three short sessions. Firms in Northwest Indiana and Chicagoland get a written list of what to fix first.",
+    "The free Security Check takes about two weeks and three short sessions. Firms in Northwest Indiana and Chicagoland get a written list of what to fix first.",
   path: "/security-check"
 });
 
@@ -67,7 +61,7 @@ export default function SecurityCheckPage() {
         <div className="container">
           <p className="eyebrow">AI-Ready Security Check</p>
           <h1 className="page-title">See the risk before you automate.</h1>
-          <p className="lede">Security Check, {checkFee}. A clear list of what to fix first.</p>
+          <p className="lede">Free. A clear list of what to fix first.</p>
           <p>{securityCheckTerms}</p>
           <div className="button-row">
             <Link className="btn" href="/intake?interest=security-check">
@@ -85,7 +79,7 @@ export default function SecurityCheckPage() {
           </ul>
           <p className="security-disclaimer">{securityCheckDisclaimer}</p>
           <div className="button-row" style={{ marginTop: 36 }}>
-            <Link className="btn" href="/intake">
+            <Link className="btn" href="/stall-check">
               {primaryCta}
             </Link>
           </div>

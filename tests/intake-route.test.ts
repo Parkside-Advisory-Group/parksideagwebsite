@@ -148,8 +148,8 @@ test("each interest sets the source, subject, and message", async () => {
     {
       interest: "snapshot",
       source: "intake:snapshot",
-      subject: "[Snapshot] New request: Prospect Co",
-      message: "Got it. We will reply by email to set up your free Snapshot.",
+      subject: "[Stall Check] New request: Prospect Co",
+      message: "Got it. We will reply by email to set up your call.",
       tier: "not-paid"
     },
     {
@@ -279,7 +279,7 @@ test("POST /api/intake replaces CRLF in the business name with a space", async (
     assert.ok(emailed);
     const email = JSON.parse(emailed.body) as { subject: string };
     assert.equal(email.subject.includes("\r") || email.subject.includes("\n"), false);
-    assert.equal(email.subject, "[Snapshot] New request: Prospect Co Bcc: evil@example.com");
+    assert.equal(email.subject, "[Stall Check] New request: Prospect Co Bcc: evil@example.com");
   } finally {
     globalThis.fetch = originalFetch;
     restoreEnv(previous);

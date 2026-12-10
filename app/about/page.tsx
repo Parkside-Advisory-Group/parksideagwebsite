@@ -35,7 +35,7 @@ const structuredData = createPageStructuredData({
 const beliefs = [
   {
     title: "How we work",
-    body: "A free Snapshot on one workflow. A Blueprint when you want it written down. A Build inside the tools you already use. Stop at any step."
+    body: "A free Stall Check first. Then one workflow, owned and running in 30 days. Spot, Own, Chase, Check. Stop at any step."
   },
   {
     title: "Who we work with",
@@ -74,12 +74,12 @@ export default function AboutPage() {
             </p>
             <p>Based in Crown Point, Indiana. Northwest Indiana, Chicagoland, and remote.</p>
             <div className="button-row">
-              <Link className="btn" href="/intake">
+              <Link className="btn" href="/stall-check">
                 {primaryCta}
               </Link>
               <BookingLink className="btn ghost" />
             </div>
-            <p>A free Snapshot. One workflow.</p>
+            <p>A free Stall Check. One workflow.</p>
           </div>
         </div>
       </section>

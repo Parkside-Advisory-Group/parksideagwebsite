@@ -85,7 +85,7 @@ export default async function FieldNotePage({ params }: FieldNotePageProps) {
 
             <div className="article-cta">
               <p>
-                Want this looked at for your shop? <Link href="/intake">Book a free Snapshot.</Link>
+                Want to find your stall? <Link href="/stall-check">Take the free Stall Check.</Link>
               </p>
             </div>
           </div>

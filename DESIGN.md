@@ -42,3 +42,7 @@ Photographs are full-bleed. Product cards carry a layered shadow.
 ## Motion
 
 The ledger changes once from Stalled to Has an owner, then holds. Prices count up once. The hero photograph shifts on scroll. Cards lift a few pixels on hover. Pipeline cards nudge once. Transform and opacity only. No loops. `prefers-reduced-motion` shows the finished state.
+
+## Rebuild layer (Dec 2026)
+
+`app/styles/owned.css` holds the Stall Check, method, timeline, ladder and closing band. Every selector is scoped to `main.px-home` / `main.px-page` so the older layers cannot override it. Display type is Geist 700 at 44–132px with one Instrument Serif italic phrase; amber marks the accent phrase and every number. Cards carry a layered shadow; the featured rung and the fourth move are full burgundy. Sections rise once as they enter; the Day 0–30 line draws once. `prefers-reduced-motion` shows the finished state.

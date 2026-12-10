@@ -15,7 +15,9 @@ These instructions apply to all code generation, refactoring, and review work in
 - `current-site/` was intentionally removed after the Snapshot-funnel clean sweep; use `source-docs/` and current app code as references.
 - Treat `source-docs/` as the brand source of truth. The actual folder is `source-docs/guidelines/`.
 - Do not publicly describe Parkside as small, solo, boutique, freelancer, side project, beta, experimental, or new.
-- Do not publish fixed pricing.
+- Publish the approved offer ladder (Dec 9, 2026) as ranges from `lib/content.ts`: Stall Check and Security Check free, Blueprint $750–$1,500 (credited), First Workflow $4,000–$8,000 fixed, Keep Running $1,000–$2,500/month, Done-for-you Build $15,000–$40,000 per 90 days. Do not invent other prices.
+- The method is "Spot, Own, Chase, Check" (the Owned Workflow). No borrowed jargon, scale claims, fake scarcity, invented stats, or testimonials; examples stay labeled illustrative.
+- The free Stall Check (`lib/stall-check/engine.ts`) is rules-based. It must work with no model or API key and must not send answers anywhere until the visitor books.
 - Do not promise exact savings or guaranteed technical feasibility.
 - Keep implementation practical and launchable; avoid admin portals, dashboards, auth, payments, or CRM complexity until requested.
 
@@ -24,4 +26,14 @@ These instructions apply to all code generation, refactoring, and review work in
 - No magic numbers or hardcoded business logic where a named constant is more readable.
 - Logic is DRY at the appropriate scope.
 - UI feels premium, clear, native, and accessible.
-- Intake prevents empty submissions, pricing promises, and credential requests.
+- Intake prevents empty submissions, pricing promises beyond the published ranges, and credential requests.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

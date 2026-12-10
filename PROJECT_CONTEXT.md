@@ -2,12 +2,16 @@
 
 This project is for Parkside Advisory Group.
 
-The goal is to create a launchable conversion site and intake flow for the baseline path:
+The goal is a launchable conversion site built around a free front door and a published ladder (approved Dec 9, 2026):
 
-1. Snapshot (free)
-2. Security Check ($500)
-3. Blueprint ($1,500)
-4. Build (quoted after the Blueprint)
+1. Stall Check (free, on-site, rules-based; returns where work stalls and one first move)
+2. Security Check (free)
+3. Blueprint ($750–$1,500, credited toward First Workflow)
+4. First Workflow ($4,000–$8,000 fixed; owned and running in 30 days; day-14 and day-30 milestones)
+5. Keep Running ($1,000–$2,500/month; a new workflow every 60 days)
+6. Done-for-you Build ($15,000–$40,000 per 90 days)
+
+Method: Spot, Own, Chase, Check (the Owned Workflow).
 
 Brand source files are located in `/source-docs`.
 
@@ -39,7 +43,7 @@ The public tone should feel:
 
 The build should prioritize:
 
-- Snapshot requests
+- Stall Check starts and booked calls
 - clean architecture
 - conversion-focused copy
 - analytics instrumentation
@@ -61,8 +65,8 @@ Do not overbuild:
 
 Primary website conversion goal:
 
-Book a free Snapshot.
+Start the free Stall Check.
 
 Secondary conversion goal:
 
-Educate the visitor enough to understand the Snapshot → Blueprint → implementation path.
+Book a 20-minute call, and understand the Stall Check → Blueprint → First Workflow → Keep Running path.

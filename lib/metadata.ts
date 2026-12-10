@@ -23,7 +23,7 @@ interface RouteMetadataInput {
 export function createRouteMetadata(input: RouteMetadataInput): Metadata {
   const url = absoluteUrl(input.path);
   const title = input.path === "/" ? input.title : `${input.title} | ${titleSuffix}`;
-  const imagePath = ["/services", "/security-check", "/blueprint", "/about"].includes(input.path)
+  const imagePath = ["/security-check", "/blueprint", "/about"].includes(input.path)
     ? `${input.path}/opengraph-image`
     : "/opengraph-image";
   const imageAlt = input.imageAlt ?? defaultImageAlt;
