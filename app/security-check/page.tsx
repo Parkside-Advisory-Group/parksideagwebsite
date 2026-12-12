@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
+import { Reveal } from "../../components/owned/Reveal";
+import { PageHero } from "../../components/owned/PageHero";
+import { CheckBand } from "../../components/owned/Sections";
+import { LineArrow } from "../../components/LineArrow";
 import {
   SECURITY_CHECK_FEE_USD,
   offers,
@@ -53,38 +57,66 @@ const structuredData = createPageStructuredData({
   extraNodes: [service]
 });
 
+const facts: Array<[string, string]> = [
+  ["Free", "No fee"],
+  ["2 weeks", "About"],
+  ["3", "Short sessions"],
+];
+
 export default function SecurityCheckPage() {
   return (
-    <main>
+    <main className="px-page">
       <JsonLd data={structuredData} />
-      <section className="page-hero">
-        <div className="container">
-          <p className="eyebrow">AI-Ready Security Check</p>
-          <h1 className="page-title">See the risk before you automate.</h1>
-          <p className="lede">Free. A clear list of what to fix first.</p>
-          <p>{securityCheckTerms}</p>
-          <div className="button-row">
-            <Link className="btn" href="/intake?interest=security-check">
-              Request the Security Check
+      <Reveal />
+      <PageHero
+        id="security-title"
+        eyebrow="AI-Ready Security Check"
+        title={<>See the risk <em>before you automate.</em></>}
+        sub="Free. A clear list of what to fix first."
+        tone="amber"
+        actions={
+          <>
+            <Link className="px-button" href="/intake?interest=security-check">
+              Request the Security Check <LineArrow />
             </Link>
-          </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <ul className="audit-checklist">
-            {securityCheckDeliverables.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="security-disclaimer">{securityCheckDisclaimer}</p>
-          <div className="button-row" style={{ marginTop: 36 }}>
-            <Link className="btn" href="/stall-check">
+            <Link className="px-button is-ghost" href="/stall-check">
               {primaryCta}
             </Link>
+          </>
+        }
+        aside={
+          <div className="px-scan" aria-label="What we look at">
+            <p className="px-scan-title">What we look at</p>
+            <ol>
+              {securityCheckDeliverables.map((item, index) => (
+                <li key={item} style={{ animationDelay: `${index * 0.35}s` }}>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  {item}
+                </li>
+              ))}
+            </ol>
           </div>
+        }
+      />
+      <section className="px-section" aria-labelledby="security-terms">
+        <div className="px-wrap">
+          <header className="px-head px-reveal">
+            <p className="px-eyebrow">How it runs</p>
+            <h2 id="security-terms" className="px-title">Short. <em>Plain.</em></h2>
+            <p className="px-sub">{securityCheckTerms}</p>
+          </header>
+          <dl className="px-stats px-reveal">
+            {facts.map(([value, label]) => (
+              <div key={value}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="px-fineprint px-reveal">{securityCheckDisclaimer}</p>
         </div>
       </section>
+      <CheckBand location="security_footer" />
     </main>
   );
 }

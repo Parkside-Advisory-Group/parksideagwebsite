@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
 import { Reveal } from "../../components/owned/Reveal";
+import { Lanterns } from "../../components/owned/Lanterns";
 import { StallCheck } from "../../components/owned/StallCheck";
 import { methodMoves } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
@@ -27,7 +28,8 @@ export default function StallCheckPage() {
     <main className="px-page px-checkpage">
       <JsonLd data={structuredData} />
       <Reveal />
-      <section className="px-section px-checkzone is-page" aria-labelledby="stall-check-title">
+      <section className="px-section px-checkzone px-night is-page" aria-labelledby="stall-check-title">
+        <Lanterns />
         <div className="px-wrap px-checkzone-grid">
           <header className="px-head">
             <p className="px-eyebrow light">Free · About two minutes</p>

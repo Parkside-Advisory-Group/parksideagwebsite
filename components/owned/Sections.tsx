@@ -12,11 +12,20 @@ import { LineArrow } from "../LineArrow";
 import { TrackedLink } from "../TrackedLink";
 
 /** Spot. Own. Chase. Check. Four cards, numbered. */
-export function MethodGrid({ titleId = "method-title", level = "h2" }: { titleId?: string; level?: "h1" | "h2" }) {
+export function MethodGrid({
+  titleId = "method-title",
+  level = "h2",
+  bare = false,
+}: {
+  titleId?: string;
+  level?: "h1" | "h2";
+  bare?: boolean;
+}) {
   const Heading = level;
   return (
-    <section className="px-section px-method" aria-labelledby={titleId}>
+    <section className="px-section px-method" aria-labelledby={bare ? undefined : titleId} aria-label={bare ? "The four moves" : undefined}>
       <div className="px-wrap">
+        {bare ? null : (
         <header className="px-head px-reveal">
           <p className="px-eyebrow">The Owned Workflow</p>
           <Heading id={titleId} className="px-title">
@@ -24,6 +33,7 @@ export function MethodGrid({ titleId = "method-title", level = "h2" }: { titleId
           </Heading>
           <p className="px-sub">Four moves. Every workflow we fix runs on them.</p>
         </header>
+        )}
         <ol className="px-moves">
           {methodMoves.map((move, index) => (
             <li key={move.id} className="px-move px-reveal" style={{ transitionDelay: `${index * 80}ms` }}>
@@ -211,5 +221,17 @@ export function ProofBlock() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Four plain facts under the hero. */
+export function TrustRow() {
+  const items = ["Crown Point, Indiana", "NWI and Chicagoland", "Free first look", "Reply in 2 business days"];
+  return (
+    <ul className="px-trust px-wrap" aria-label="How we work with you">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }

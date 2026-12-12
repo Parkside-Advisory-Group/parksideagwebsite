@@ -436,9 +436,6 @@
     flex-direction: column;
   }
 
-  .intake-shell > .intake-form {
-    order: -1;
-  }
 }
 
 .intake-shell.is-sent {

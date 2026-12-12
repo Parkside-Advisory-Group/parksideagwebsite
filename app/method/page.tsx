@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "../../components/JsonLd";
 import { Reveal } from "../../components/owned/Reveal";
+import { FlowBoard } from "../../components/owned/FlowBoard";
+import { PageHero } from "../../components/owned/PageHero";
 import { CheckBand, MethodGrid, NotForYou, Timeline } from "../../components/owned/Sections";
 import { createRouteMetadata } from "../../lib/metadata";
 import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
@@ -25,9 +27,17 @@ export default function MethodPage() {
     <main className="px-page">
       <JsonLd data={structuredData} />
       <Reveal />
-      <div className="px-page-top">
-        <MethodGrid level="h1" titleId="method-page-title" />
-      </div>
+      <PageHero
+        id="method-page-title"
+        eyebrow="The Owned Workflow"
+        title={<>Spot. Own. <em>Chase. Check.</em></>}
+        sub="Flip the switch. Watch what stalls."
+      >
+        <div className="px-wrap px-pagehero-board">
+          <FlowBoard location="method_hero" />
+        </div>
+      </PageHero>
+      <MethodGrid bare />
       <section className="px-section px-principles" aria-labelledby="principles-title">
         <div className="px-wrap px-split">
           <header className="px-head px-reveal">

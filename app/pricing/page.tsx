@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "../../components/JsonLd";
 import { Reveal } from "../../components/owned/Reveal";
+import { Lanterns } from "../../components/owned/Lanterns";
 import { CheckBand, Ladder, NotForYou, Timeline } from "../../components/owned/Sections";
 import { offers } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
@@ -42,7 +43,8 @@ export default function PricingPage() {
     <main className="px-page">
       <JsonLd data={structuredData} />
       <Reveal />
-      <div className="px-page-top">
+      <div className="px-page-top px-night">
+        <Lanterns />
         <Ladder level="h1" titleId="pricing-title" />
       </div>
       <Timeline />

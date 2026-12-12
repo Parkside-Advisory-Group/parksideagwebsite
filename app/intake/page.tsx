@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "../../components/JsonLd";
+import { Lanterns } from "../../components/owned/Lanterns";
 import { IntakeAdvisor } from "../../components/IntakeAdvisor";
 import { securityCheckDisclaimer } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
@@ -70,9 +71,10 @@ export default async function IntakePage({
     interest === "security-check" || interest === "blueprint" ? introductions[interest] : introductions.snapshot;
 
   return (
-    <main className="cine-intake">
+    <main className="px-page px-intake">
       <JsonLd data={structuredData} />
-      <section className="page-hero">
+      <section className="px-night px-intake-zone">
+        <Lanterns />
         <IntakeAdvisor query={query} intro={intro} />
       </section>
     </main>

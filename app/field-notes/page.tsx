@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
+import { Reveal } from "../../components/owned/Reveal";
+import { PageHero } from "../../components/owned/PageHero";
+import { CheckBand } from "../../components/owned/Sections";
+import { LineArrow } from "../../components/LineArrow";
 import { publishedFieldNotes } from "../../lib/field-notes";
 import { createRouteMetadata } from "../../lib/metadata";
 import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
@@ -25,45 +29,35 @@ const structuredData = createPageStructuredData({
 
 export default function FieldNotesPage() {
   return (
-    <main>
+    <main className="px-page">
       <JsonLd data={structuredData} />
-      <section className="page-hero field-notes-hero">
-        <div className="container narrow-container">
-          <p className="eyebrow">Field Notes</p>
-          <h1 className="page-title">Notes from the work.</h1>
-          <p className="lede">Follow-up, estimates, reporting, and handoffs.</p>
+      <Reveal />
+      <PageHero
+        id="notes-title"
+        eyebrow="Field Notes"
+        title={<>Notes from <em>the work.</em></>}
+        sub="Follow-up, estimates, reporting and handoffs."
+      />
+      <section className="px-section" aria-label="All notes">
+        <div className="px-wrap">
+          <ol className="px-cards is-3">
+            {notes.map((note, index) => (
+              <li className="px-card is-note px-reveal" key={note.slug} style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
+                <span className="px-card-kicker">{note.category}</span>
+                <h2>
+                  <Link href={`/field-notes/${note.slug}`}>{note.title}</Link>
+                </h2>
+                <p>{note.description}</p>
+                <p className="px-card-meta">
+                  <span>{note.date}</span>
+                  <span>{note.readTime}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-
-      <section className="section">
-        <div className="container field-notes-grid">
-          {notes.map((note) => (
-            <article className="field-note-card reveal-on-scroll" key={note.slug}>
-              <p className="eyebrow">{note.category}</p>
-              <h2>{note.title}</h2>
-              <p>{note.description}</p>
-              <div className="field-note-meta">
-                <span>{note.date}</span>
-                <span>{note.readTime}</span>
-              </div>
-              <Link className="text-link" href={`/field-notes/${note.slug}`}>
-                Read the note
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section dark-band home-final-cta">
-        <div className="container narrow-container reveal-on-scroll">
-          <h2 className="section-title">Start with one workflow.</h2>
-          <div className="button-row">
-            <Link className="btn" href="/stall-check">
-              Start the free Stall Check
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CheckBand location="field_notes_footer" />
     </main>
   );
 }

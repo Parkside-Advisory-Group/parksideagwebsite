@@ -23,6 +23,7 @@
 @import "./styles/pass3.css";
 @import "./styles/spacing.css";
 @import "./styles/owned.css";
+@import "./styles/header-v2.css";
 
 /*
  * Semantic Parkside tokens exposed to Tailwind utilities (bg-ink, text-gold…).
