@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { publishedFieldNotes } from "../lib/field-notes";
 
-const revised = new Date("2026-12-01");
+const revised = new Date("2026-12-09");
 import { absoluteUrl } from "../lib/structured-data";
 
 const routes = [
   "/",
-  "/services",
+  "/stall-check",
+  "/method",
+  "/pricing",
   "/blueprint",
   "/security-check",
   "/use-cases",
@@ -14,7 +16,6 @@ const routes = [
   "/field-notes",
   "/about",
   "/intake",
-  "/opportunity-estimator",
   "/privacy"
 ];
 

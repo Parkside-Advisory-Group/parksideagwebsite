@@ -111,12 +111,12 @@ test("the business is based in Crown Point, with a fixed Blueprint price and no 
   assert.equal(serialized.includes("sameAs"), false);
   assert.equal(serialized.includes("\"Person\""), false);
   assert.equal(serialized.includes("founder"), false);
-  assert.equal(serialized.includes("minPrice"), false);
   assert.equal(/from \$1,500/i.test(serialized), false);
   assert.match(serialized, /Northwest Indiana and Chicagoland/);
-  assert.match(serialized, /"price":1500/);
+  assert.match(serialized, /"minPrice":750,"maxPrice":1500/);
+  assert.match(serialized, /"minPrice":4000,"maxPrice":8000/);
   for (const offer of offers) {
-    const node = createOfferServiceNode(offer, "/services") as JsonObject;
+    const node = createOfferServiceNode(offer, "/pricing") as JsonObject;
     assert.deepEqual(node.audience, { "@type": "Audience", audienceType: offer.bestFor });
     assert.match(JSON.stringify(node.areaServed), /Northwest Indiana and Chicagoland/);
   }

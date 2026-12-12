@@ -1,6 +1,8 @@
 import {
-  BLUEPRINT_FEE_USD,
-  SECURITY_CHECK_FEE_USD,
+  BLUEPRINT_FEE_RANGE_USD,
+  DONE_FOR_YOU_RANGE_USD,
+  FIRST_WORKFLOW_FEE_RANGE_USD,
+  KEEP_RUNNING_MONTHLY_RANGE_USD,
   type Offer,
   type UseCase
 } from "./content";
@@ -112,18 +114,7 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
         "@type": "OfferCatalog",
         "@id": offerCatalogId,
         name: "Parkside services",
-        itemListElement: [
-          { "@type": "Offer", price: 0, priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Snapshot" } },
-          { "@type": "Offer", price: SECURITY_CHECK_FEE_USD, priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Security Check" } },
-          {
-            "@type": "Offer",
-            price: BLUEPRINT_FEE_USD,
-            priceCurrency: "USD",
-            description: "Blueprint, $1,500.",
-            itemOffered: { "@type": "Service", name: "Blueprint" }
-          },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Build" } }
-        ]
+        itemListElement: offerCatalogItems()
       },
       {
         "@type": "WebSite",
@@ -135,6 +126,33 @@ export function createSitewideStructuredData(contactEmail: string): StructuredDa
       }
     ]
   };
+}
+
+function rangeOffer(name: string, [low, high]: readonly [number, number], unitText?: string): JsonValue {
+  return {
+    "@type": "Offer",
+    priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice: low,
+      maxPrice: high,
+      priceCurrency: "USD",
+      ...(unitText ? { unitText } : {})
+    },
+    itemOffered: { "@type": "Service", name }
+  };
+}
+
+/** The published offer ladder as schema.org offers. */
+export function offerCatalogItems(): JsonValue[] {
+  return [
+    { "@type": "Offer", price: 0, priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Stall Check" } },
+    { "@type": "Offer", price: 0, priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Security Check" } },
+    rangeOffer("Blueprint", BLUEPRINT_FEE_RANGE_USD),
+    rangeOffer("First Workflow", FIRST_WORKFLOW_FEE_RANGE_USD),
+    rangeOffer("Keep Running", KEEP_RUNNING_MONTHLY_RANGE_USD, "MONTH"),
+    rangeOffer("Done-for-you Build", DONE_FOR_YOU_RANGE_USD)
+  ];
 }
 
 /** Builds page-level JSON-LD that ties route-specific content to the Parkside organization. */

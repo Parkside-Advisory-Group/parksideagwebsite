@@ -11,17 +11,18 @@ export function Footer() {
         </p>
         <div>
           <span className="atelier-label">Explore</span>
-          <Link href="/services">What we do</Link>
+          <Link href="/method">Method</Link>
+          <Link href="/pricing">Pricing</Link>
           <Link href="/about">About</Link>
           <Link href="/field-notes">Field notes</Link>
           <Link href="/use-cases">Use cases</Link>
         </div>
         <div>
           <span className="atelier-label">Start here</span>
-          <Link href="/intake">{primaryCta}</Link>
-          <Link href="/opportunity-estimator">Find your stall</Link>
+          <Link href="/stall-check">{primaryCta}</Link>
           <Link href="/security-check">Security Check</Link>
-          <Link href="/blueprint">The Blueprint</Link>
+          <Link href="/blueprint">Blueprint</Link>
+          <Link href="/intake">Book a call</Link>
           <Link href="/use-cases/contractors">For contractors</Link>
         </div>
         <div>

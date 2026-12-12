@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
-import { BLUEPRINT_FEE_USD, blueprintTerms, primaryCta } from "../../lib/content";
+import { Reveal } from "../../components/owned/Reveal";
+import { PageHero } from "../../components/owned/PageHero";
+import { CheckBand } from "../../components/owned/Sections";
+import { LineArrow } from "../../components/LineArrow";
+import { BLUEPRINT_FEE_RANGE_USD, blueprintTerms, formatUsdRange, guarantee, primaryCta } from "../../lib/content";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
   createPageBreadcrumbItems,
@@ -12,15 +16,12 @@ import {
   siteUrl
 } from "../../lib/structured-data";
 
-const blueprintFee = BLUEPRINT_FEE_USD.toLocaleString("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0
-});
+const blueprintFee = formatUsdRange(BLUEPRINT_FEE_RANGE_USD);
+const [blueprintLow, blueprintHigh] = BLUEPRINT_FEE_RANGE_USD;
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Blueprint $1,500 for NWI firms",
-  description: `A ${blueprintFee} Blueprint for one workflow, for firms in Northwest Indiana and Chicagoland. Build is quoted after. You keep the plan.`,
+  title: "Blueprint for NWI firms",
+  description: `A ${blueprintFee} Blueprint for one workflow, for firms in Northwest Indiana and Chicagoland. Credited toward First Workflow. You keep the plan.`,
   path: "/blueprint"
 });
 
@@ -35,8 +36,13 @@ const blueprintService = {
   url: `${siteUrl}/blueprint`,
   offers: {
     "@type": "Offer",
-    price: BLUEPRINT_FEE_USD,
     priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice: blueprintLow,
+      maxPrice: blueprintHigh,
+      priceCurrency: "USD"
+    },
     description: `Blueprint, ${blueprintFee}.`
   }
 };
@@ -53,41 +59,77 @@ const structuredData = createPageStructuredData({
   extraNodes: [blueprintService]
 });
 
+const planRows: Array<[string, string, string]> = [
+  ["Estimate sent", "Estimator", "Follow up in 48 hours"],
+  ["Customer calls back", "Office lead", "Same day"],
+  ["Job approved", "Project manager", "Schedule within a week"],
+  ["Invoice", "Owner signs off", "Before it goes out"],
+];
+
 export default function BlueprintPage() {
   return (
-    <main>
+    <main className="px-page">
       <JsonLd data={structuredData} />
-      <section className="page-hero dark-band">
-        <div className="container">
-          <p className="eyebrow light">Blueprint</p>
-          <h1 className="page-title">A plan for one workflow.</h1>
-          <p className="lede">Blueprint {blueprintFee}. Build is quoted after.</p>
-          <p>{blueprintTerms}</p>
-          <p className="lede">You keep the plan, whether we build it or not.</p>
-          <div className="button-row">
-            <Link className="btn" href="/intake?interest=blueprint">
-              Request the Blueprint
+      <Reveal />
+      <PageHero
+        id="blueprint-title"
+        eyebrow="Blueprint"
+        title={<>A plan for <em>one workflow.</em></>}
+        sub={`${blueprintFee}. Credited toward First Workflow.`}
+        actions={
+          <>
+            <Link className="px-button" href="/intake?interest=blueprint">
+              Request the Blueprint <LineArrow />
             </Link>
-            <Link className="btn secondary" href="/security-check">
-              See the Security Check
+            <Link className="px-button is-ghost" href="/pricing">
+              See all pricing
             </Link>
-          </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <ul className="audit-checklist">
-            {points.map((point) => (
-              <li key={point}>{point}</li>
+          </>
+        }
+        aside={
+          <figure className="px-sheet" aria-label="Illustrative Blueprint page">
+            <figcaption>
+              <span>Blueprint · Workflow 01</span>
+              <span className="px-sheet-tag">Illustrative</span>
+            </figcaption>
+            <div className="px-sheet-head" aria-hidden="true">
+              <span>Step</span><span>Owner</span><span>Next</span>
+            </div>
+            <ul>
+              {planRows.map(([step, owner, next]) => (
+                <li key={step}>
+                  <span>{step}</span>
+                  <strong>{owner}</strong>
+                  <em>{next}</em>
+                </li>
+              ))}
+            </ul>
+            <p className="px-sheet-foot">A person decides at every step.</p>
+          </figure>
+        }
+      />
+      <section className="px-section" aria-labelledby="blueprint-get">
+        <div className="px-wrap">
+          <header className="px-head px-reveal">
+            <p className="px-eyebrow">What you get</p>
+            <h2 id="blueprint-get" className="px-title">Yours to <em>keep.</em></h2>
+            <p className="px-sub">You keep the plan, whether we build it or not.</p>
+          </header>
+          <ol className="px-cards is-3">
+            {points.map((point, index) => (
+              <li className="px-card px-reveal" key={point} style={{ transitionDelay: `${index * 80}ms` }}>
+                <span className="px-card-num" aria-hidden="true">0{index + 1}</span>
+                <h3>{point}</h3>
+              </li>
             ))}
-          </ul>
-          <div className="button-row" style={{ marginTop: 36 }}>
-            <Link className="btn" href="/intake">
-              {primaryCta}
-            </Link>
+          </ol>
+          <div className="px-terms px-reveal">
+            <p><strong>{blueprintFee}</strong> {blueprintTerms}</p>
+            <p><strong>Our promise.</strong> {guarantee}</p>
           </div>
         </div>
       </section>
+      <CheckBand location="blueprint_footer" />
     </main>
   );
 }

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import { useCases } from "../../lib/content";
 import Link from "next/link";
 import { JsonLd } from "../../components/JsonLd";
-import { primaryCta, useCases } from "../../lib/content";
+import { Reveal } from "../../components/owned/Reveal";
+import { PageHero } from "../../components/owned/PageHero";
+import { CheckBand } from "../../components/owned/Sections";
+import { LineArrow } from "../../components/LineArrow";
 import { createRouteMetadata } from "../../lib/metadata";
 import {
   createPageBreadcrumbItems,
@@ -33,47 +37,41 @@ const structuredData = createPageStructuredData({
 
 export default function UseCasesPage() {
   return (
-    <main>
+    <main className="px-page">
       <JsonLd data={structuredData} />
-      <section className="page-hero">
-        <div className="container">
-          <p className="eyebrow">Use cases</p>
-          <h1 className="page-title">Six places work stalls.</h1>
-          <p className="lede">Pick the one your team feels most.</p>
-        </div>
-      </section>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container grid-3">
-          {useCases.map((useCase) => (
-            <article className="card" key={useCase.title}>
-              <span className="meta">{useCase.category}</span>
-              <h2>{useCase.title}</h2>
-              <p>{useCase.description}</p>
-              <ul className="plain-list">
-                {useCase.signals.map((signal) => (
-                  <li key={signal}>{signal}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <h2 className="section-title">One trade, in detail.</h2>
-          <p className="lede">Contractors have their own page. Illustrative. Not a client result.</p>
-          <Link className="atelier-text-link" href="/use-cases/contractors">
-            For contractors
+      <Reveal />
+      <PageHero
+        id="use-cases-title"
+        eyebrow="Use cases"
+        title={<>Six places <em>work stalls.</em></>}
+        sub="Pick the one your team feels most."
+      />
+      <section className="px-section" aria-label="Where work stalls">
+        <div className="px-wrap">
+          <ol className="px-cards is-3">
+            {useCases.map((useCase, index) => (
+              <li className="px-card is-case px-reveal" key={useCase.title} style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
+                <span className="px-card-kicker">{useCase.category}</span>
+                <h2>{useCase.title}</h2>
+                <p>{useCase.description}</p>
+                <ul>
+                  {useCase.signals.map((signal) => (
+                    <li key={signal}>{signal}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <Link className="px-feature px-reveal" href="/use-cases/contractors">
+            <span className="px-eyebrow light">One trade, in detail</span>
+            <strong>
+              Contractors: the handoff is <em>the leak.</em>
+            </strong>
+            <LineArrow />
           </Link>
         </div>
       </section>
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <Link className="btn" href="/intake">
-            {primaryCta}
-          </Link>
-        </div>
-      </section>
+      <CheckBand location="use_cases_footer" />
     </main>
   );
 }

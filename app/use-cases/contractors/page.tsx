@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "../../../components/JsonLd";
-import { ScenePhoto } from "../../../components/ScenePhoto";
+import { Reveal } from "../../../components/owned/Reveal";
+import { PageHero } from "../../../components/owned/PageHero";
+import { CheckBand } from "../../../components/owned/Sections";
+import { LineArrow } from "../../../components/LineArrow";
 import { primaryCta } from "../../../lib/content";
 import { createRouteMetadata } from "../../../lib/metadata";
 import { createPageStructuredData, siteUrl } from "../../../lib/structured-data";
@@ -48,73 +51,93 @@ const example = [
 
 export default function ContractorsPage() {
   return (
-    <main className="contractors-page">
+    <main className="px-page">
       <JsonLd data={structuredData} />
-      <section className="contractors-hero">
-        <ScenePhoto
-          className="page-hero-photo"
-          name="job-site-dawn"
-          alt=""
-          width={2400}
-          height={1350}
-          priority
-          fill
-        />
-        <div className="page-hero-shade" aria-hidden="true" />
-        <p className="eyebrow">Contractors</p>
-        <h1>The handoff is <em>the leak.</em></h1>
-        <p className="lede">
-          Roofing, HVAC, plumbing, electrical, and remodeling shops in Northwest Indiana and Chicagoland. The work is
-          in the field. The stall is usually the handoff back to the office.
-        </p>
-        <Link className="btn" href="/intake">
-          {primaryCta}
-        </Link>
-      </section>
-
-      <section className="contractors-stalls" aria-labelledby="stalls-title">
-        <h2 id="stalls-title">Three stalls we see in the trades.</h2>
-        <p>
-          This is the shape of the work, not a client result. A crew can be excellent and still lose the next job in
-          the gap between the truck and the desk.
-        </p>
-        <ol>
-          {stalls.map((stall, index) => (
-            <li key={stall.title}>
-              <span>0{index + 1}</span>
-              <div>
+      <Reveal />
+      <PageHero
+        id="contractors-title"
+        eyebrow="Contractors"
+        title={<>The handoff is <em>the leak.</em></>}
+        sub="The work is in the field. The stall is the trip back to the office."
+        actions={
+          <Link className="px-button" href="/stall-check">
+            {primaryCta} <LineArrow />
+          </Link>
+        }
+        aside={
+          <figure className="px-ticket" aria-label="Illustrative: one missed call, overnight">
+            <figcaption>
+              <span>One missed call</span>
+              <span>Illustrative</span>
+            </figcaption>
+            <ol>
+              <li data-tone="warn">
+                <time>6:42 PM</time>
+                <strong>Call missed</strong>
+                <span>Crew on a roof. No owner.</span>
+              </li>
+              <li>
+                <time>7:55 AM</time>
+                <strong>Owner named</strong>
+                <span>The office lead has the callback.</span>
+              </li>
+              <li data-tone="good">
+                <time>9:10 AM</time>
+                <strong>Estimate booked</strong>
+                <span>A person made the call.</span>
+              </li>
+            </ol>
+          </figure>
+        }
+      >
+        <div className="px-wrap">
+          <ul className="px-trades" aria-label="Trades we work with">
+            {["Roofing", "HVAC", "Plumbing", "Electrical", "Remodeling"].map((trade) => (
+              <li key={trade}>{trade}</li>
+            ))}
+          </ul>
+        </div>
+      </PageHero>
+      <section className="px-section" aria-labelledby="stalls-title">
+        <div className="px-wrap">
+          <header className="px-head px-reveal">
+            <p className="px-eyebrow">Not a client result</p>
+            <h2 id="stalls-title" className="px-title">Three stalls <em>we see.</em></h2>
+            <p className="px-sub">A great crew can still lose the next job between the truck and the desk.</p>
+          </header>
+          <ol className="px-cards is-3">
+            {stalls.map((stall, index) => (
+              <li className="px-card px-reveal" key={stall.title} style={{ transitionDelay: `${index * 80}ms` }}>
+                <span className="px-card-num" aria-hidden="true">0{index + 1}</span>
                 <h3>{stall.title}</h3>
                 <p>{stall.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
-
-      <section className="contractors-path" aria-labelledby="path-title">
-        <p className="eyebrow">Illustrative example</p>
-        <h2 id="path-title">A missed call, then a callback.</h2>
-        <p>Not a client result. One after-hours call. The next morning it has an owner.</p>
-        <ol>
-          {example.map((item) => (
-            <li key={item.step}>
-              <span>{item.step}</span>
-              <div>
+      <section className="px-section px-night px-path" aria-labelledby="path-title">
+        <div className="px-wrap">
+          <header className="px-head px-reveal">
+            <p className="px-eyebrow light">Illustrative example · Not a client result</p>
+            <h2 id="path-title" className="px-title">A missed call, <em>then a callback.</em></h2>
+            <p className="px-sub">One after-hours call. By morning it has an owner.</p>
+          </header>
+          <ol className="px-steps px-reveal">
+            {example.map((item) => (
+              <li key={item.step}>
+                <span>{item.step}</span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p>
-          Parkside works with owner-led firms of 5–75 people. The service area is Northwest Indiana and Chicagoland,
-          and remote when the work allows it. We start with one workflow: the missed call, the quiet estimate, or the
-          note that never makes it back. No passwords, and no promise that a tool will fix a missing owner.
-        </p>
-        <Link className="btn" href="/intake">
-          {primaryCta}
-        </Link>
+              </li>
+            ))}
+          </ol>
+          <p className="px-path-note px-reveal">
+            Owner-led firms, 5–75 people. One workflow first. No passwords.
+          </p>
+        </div>
       </section>
+      <CheckBand location="contractors_footer" />
     </main>
   );
 }

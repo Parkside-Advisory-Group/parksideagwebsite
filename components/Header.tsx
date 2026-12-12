@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const navigation = [
-  { href: "/services", label: "What we do" },
+  { href: "/method", label: "Method" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
   { href: "/field-notes", label: "Field notes" },
 ];
@@ -116,16 +117,16 @@ export function Header() {
         </nav>
         <Link
           className="atelier-header-cta"
-          href="/intake"
+          href="/stall-check"
           onClick={() => {
-            navigate("Book a free Snapshot", "/intake");
-            track("snapshot_cta_click", {
+            navigate("Free Stall Check", "/stall-check");
+            track("stall_check_cta_click", {
               location: "header",
-              href: "/intake",
+              href: "/stall-check",
             });
           }}
         >
-          Book a free Snapshot <span aria-hidden="true"><LineArrow /></span>
+          Free Stall Check <span aria-hidden="true"><LineArrow /></span>
         </Link>
         <button
           ref={menuButton}
@@ -149,11 +150,11 @@ export function Header() {
         >
           {[
             ...navigation,
-            { href: "/use-cases", label: "Use cases" },
-            { href: "/opportunity-estimator", label: "Find your stall" },
+            { href: "/stall-check", label: "Free Stall Check" },
             { href: "/security-check", label: "Security Check" },
-            { href: "/blueprint", label: "The Blueprint" },
-            { href: "/intake", label: "Book a free Snapshot" },
+            { href: "/blueprint", label: "Blueprint" },
+            { href: "/use-cases", label: "Use cases" },
+            { href: "/intake", label: "Book a call" },
           ].map((item) => (
             <Link
               key={item.href}

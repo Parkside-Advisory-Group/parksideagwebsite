@@ -6,7 +6,7 @@ export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
 /** Type-only social card. The mark is the existing light logo, unchanged. */
-export async function renderOgCard(headline: string, detail = "Free Snapshot · Security Check · Blueprint") {
+export async function renderOgCard(headline: string, detail = "Free Stall Check · Spot, Own, Chase, Check") {
   const [font, mark] = await Promise.all([
     readFile(join(process.cwd(), "app/fonts/InstrumentSerif-Regular.ttf")),
     readFile(join(process.cwd(), "public/brand/marks/parkside-mark.svg")),

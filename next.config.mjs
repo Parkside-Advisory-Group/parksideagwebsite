@@ -55,6 +55,16 @@ const nextConfig = {
         source: "/growth-audit",
         destination: "/intake",
         statusCode: 301
+      },
+      {
+        source: "/services",
+        destination: "/pricing",
+        statusCode: 301
+      },
+      {
+        source: "/opportunity-estimator",
+        destination: "/stall-check",
+        statusCode: 301
       }
     ];
   },

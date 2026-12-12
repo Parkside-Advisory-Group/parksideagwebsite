@@ -7,12 +7,13 @@ const base = process.env.BASE_URL ?? "http://127.0.0.1:3017";
 
 const routes = [
   "/",
-  "/services",
+  "/pricing",
+  "/method",
   "/about",
   "/privacy",
   "/intake",
   "/security-check",
-  "/opportunity-estimator",
+  "/stall-check",
   "/blueprint",
   "/use-cases",
   "/use-cases/contractors",
