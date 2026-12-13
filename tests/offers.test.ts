@@ -21,9 +21,9 @@ test("the offer ladder keeps the approved names, fees, method, and security disc
   );
   assert.deepEqual(
     offers.map((offer) => offer.feeLabel),
-    ["Free", "Free", "$750–$1,500", "$4,000–$8,000 fixed", "$1,000–$2,500/mo", "$15,000–$40,000 / 90 days"]
+    ["Free", "Free", "$1,500–$3,000", "$4,000–$8,000 fixed", "$1,000–$2,500/mo", "$15,000–$40,000 / 90 days"]
   );
-  assert.deepEqual(methodMoves.map((move) => move.name), ["Spot", "Own", "Chase", "Check"]);
+  assert.deepEqual(methodMoves.map((move) => move.name), ["Map", "Cut", "Chase", "Check"]);
   assert.equal(securityCheckDisclaimer, disclaimer);
   assert.equal(intakeReplyWindow, "We reply within 2 business days.");
 });

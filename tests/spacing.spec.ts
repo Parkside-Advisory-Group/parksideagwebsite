@@ -50,6 +50,14 @@ const chipSelector = [
   ".ledger-who",
   ".intake-honeypot",
   ".skip-link",
+  ".px-button",
+  ".px-card-kicker",
+  ".px-rung-flag",
+  ".px-sheet-tag",
+  ".px-flow",
+  ".px-check",
+  ".px-trades li",
+  ".px-steps li > span",
 ].join(",");
 
 type Report = {
@@ -127,6 +135,8 @@ const measure = `function measure(chips) {
       if (!(el instanceof HTMLElement)) continue;
       if (el.tagName === "A" && el.parentElement && el.parentElement.tagName === "P") continue;
       if (el.closest(".skip-link, .intake-honeypot, [aria-hidden='true']")) continue;
+      // A checkbox inside its label row is tapped through the whole label.
+      if (el.tagName === "INPUT" && el.closest("label")) continue;
       const rect = el.getBoundingClientRect();
       if (rect.width < 1 || rect.height < 1) continue;
       const small = Math.min(rect.width, rect.height);

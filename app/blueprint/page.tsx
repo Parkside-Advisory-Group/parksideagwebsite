@@ -20,8 +20,8 @@ const blueprintFee = formatUsdRange(BLUEPRINT_FEE_RANGE_USD);
 const [blueprintLow, blueprintHigh] = BLUEPRINT_FEE_RANGE_USD;
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "Blueprint for NWI firms",
-  description: `A ${blueprintFee} Blueprint for one workflow, for firms in Northwest Indiana and Chicagoland. Credited toward First Workflow. You keep the plan.`,
+  title: "Blueprint: map one workflow",
+  description: `A ${blueprintFee} Blueprint: two maps of one workflow, today and fixed, signed off before anything is built. For firms in Northwest Indiana and Chicagoland.`,
   path: "/blueprint"
 });
 
@@ -29,7 +29,7 @@ const blueprintService = {
   "@type": "Service",
   "@id": `${siteUrl}/blueprint#blueprint`,
   name: "Blueprint",
-  description: "A plan for one workflow, with an owner on every step.",
+  description: "Two maps of one workflow: as it runs today, and with the waste cut. Signed off before anything is built.",
   provider: { "@id": organizationId },
   serviceType: "Blueprint",
   areaServed: serviceAreaPlace(),
@@ -47,23 +47,23 @@ const blueprintService = {
   }
 };
 
-const points = ["Owners and next steps", "What to build first", "Where a person decides"];
+const points = ["Today's map", "The fixed map", "Your sign-off"];
 
 const structuredData = createPageStructuredData({
   id: `${siteUrl}/blueprint#webpage`,
   path: "/blueprint",
   name: "Blueprint",
-  description: "A plan for one workflow.",
+  description: "Two maps of one workflow.",
   breadcrumbItems: createPageBreadcrumbItems("Blueprint", "/blueprint"),
   mainEntity: referenceNode(`${siteUrl}/blueprint#blueprint`),
   extraNodes: [blueprintService]
 });
 
 const planRows: Array<[string, string, string]> = [
-  ["Estimate sent", "Estimator", "Follow up in 48 hours"],
-  ["Customer calls back", "Office lead", "Same day"],
-  ["Job approved", "Project manager", "Schedule within a week"],
-  ["Invoice", "Owner signs off", "Before it goes out"],
+  ["Re-type the lead", "By hand", "Cut"],
+  ["Look up the price", "Every time", "Cut"],
+  ["Review the estimate", "Required check", "Keep"],
+  ["Follow-up call", "Memory", "AI drafts"],
 ];
 
 export default function BlueprintPage() {
@@ -74,8 +74,8 @@ export default function BlueprintPage() {
       <PageHero
         id="blueprint-title"
         eyebrow="Blueprint"
-        title={<>A plan for <em>one workflow.</em></>}
-        sub={`${blueprintFee}. Credited toward First Workflow.`}
+        title={<>Map it <em>before you build.</em></>}
+        sub={`${blueprintFee}. Two maps. Credited toward First Workflow.`}
         actions={
           <>
             <Link className="px-button" href="/intake?interest=blueprint">
@@ -87,13 +87,13 @@ export default function BlueprintPage() {
           </>
         }
         aside={
-          <figure className="px-sheet" aria-label="Illustrative Blueprint page">
+          <figure className="px-sheet" aria-label="Illustrative workflow map">
             <figcaption>
-              <span>Blueprint · Workflow 01</span>
+              <span>Workflow map · Estimates</span>
               <span className="px-sheet-tag">Illustrative</span>
             </figcaption>
             <div className="px-sheet-head" aria-hidden="true">
-              <span>Step</span><span>Owner</span><span>Next</span>
+              <span>Step</span><span>Today</span><span>Fixed</span>
             </div>
             <ul>
               {planRows.map(([step, owner, next]) => (
@@ -104,7 +104,7 @@ export default function BlueprintPage() {
                 </li>
               ))}
             </ul>
-            <p className="px-sheet-foot">A person decides at every step.</p>
+            <p className="px-sheet-foot">You sign off before we build.</p>
           </figure>
         }
       />
@@ -113,7 +113,7 @@ export default function BlueprintPage() {
           <header className="px-head px-reveal">
             <p className="px-eyebrow">What you get</p>
             <h2 id="blueprint-get" className="px-title">Yours to <em>keep.</em></h2>
-            <p className="px-sub">You keep the plan, whether we build it or not.</p>
+            <p className="px-sub">You keep the maps, whether we build or not.</p>
           </header>
           <ol className="px-cards is-3">
             {points.map((point, index) => (

@@ -8,9 +8,9 @@ import { createRouteMetadata } from "../../lib/metadata";
 import { createPageBreadcrumbItems, createPageStructuredData, siteUrl } from "../../lib/structured-data";
 
 export const metadata: Metadata = createRouteMetadata({
-  title: "The method: Spot, Own, Chase, Check",
+  title: "The method: Map, Cut, Chase, Check",
   description:
-    "Spot where work stalls. Own every next step. Let simple AI chase. A person checks. One workflow, running in 30 days.",
+    "Map the work. Cut the waste. Then AI does the busywork and a person approves. One workflow, running in 30 days.",
   path: "/method",
 });
 
@@ -18,7 +18,7 @@ const structuredData = createPageStructuredData({
   id: `${siteUrl}/method#webpage`,
   path: "/method",
   name: "The Owned Workflow",
-  description: "Spot, Own, Chase, Check.",
+  description: "Map, Cut, Chase, Check.",
   breadcrumbItems: createPageBreadcrumbItems("Method", "/method"),
 });
 
@@ -30,8 +30,8 @@ export default function MethodPage() {
       <PageHero
         id="method-page-title"
         eyebrow="The Owned Workflow"
-        title={<>Spot. Own. <em>Chase. Check.</em></>}
-        sub="Flip the switch. Watch what stalls."
+        title={<>Map. Cut. <em>Chase. Check.</em></>}
+        sub="Fix the process. Then add AI."
       >
         <div className="px-wrap px-pagehero-board">
           <FlowBoard location="method_hero" />
@@ -42,14 +42,14 @@ export default function MethodPage() {
         <div className="px-wrap px-split">
           <header className="px-head px-reveal">
             <h2 id="principles-title" className="px-title">
-              People own it. <em>AI chases.</em>
+              Fix it first. <em>Then AI.</em>
             </h2>
           </header>
           <ul className="px-principle-list px-reveal">
-            <li><strong>One workflow at a time.</strong> Fix one. Then the next.</li>
-            <li><strong>Your tools.</strong> We build inside what you already use.</li>
-            <li><strong>A person decides.</strong> AI drafts and reminds. It doesn&apos;t sign off.</li>
-            <li><strong>You own it.</strong> The workflow, the plan and the notes stay yours.</li>
+            <li><strong>Waste goes first.</strong> No AI on a broken process.</li>
+            <li><strong>You sign off.</strong> Nothing gets built until you approve the map.</li>
+            <li><strong>A person decides.</strong> AI drafts and reminds. It doesn&apos;t send.</li>
+            <li><strong>You own it.</strong> The maps and the workflow stay yours.</li>
           </ul>
         </div>
       </section>

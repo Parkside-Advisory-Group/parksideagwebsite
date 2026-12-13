@@ -1,11 +1,11 @@
 /**
  * The free Stall Check. Rules only: no model, no network, nothing stored.
- * Answers map to the step of the Owned Workflow (Spot, Own, Chase, Check)
+ * Answers map to the step of the Owned Workflow (Map, Cut, Chase, Check)
  * where the visitor's work stalls, one first move, and the rung we'd start on.
  */
 import { frequencyPhrase } from "../opportunity/estimator";
 
-export type StallStep = "spot" | "own" | "chase" | "check";
+export type StallStep = "map" | "cut" | "chase" | "check";
 export type StartingRung = "first-workflow" | "blueprint" | "keep-running" | "not-yet";
 
 export interface StallOption {
@@ -120,11 +120,11 @@ const workflowNouns: Record<string, string> = {
   "broad-ai": "job",
 };
 
-const stepNames: Record<StallStep, string> = { spot: "Spot", own: "Own", chase: "Chase", check: "Check" };
+const stepNames: Record<StallStep, string> = { map: "Map", cut: "Cut", chase: "Chase", check: "Check" };
 
 const rungLines: Record<StartingRung, string> = {
   "first-workflow": "First Workflow: one fix, owned and running in 30 days.",
-  blueprint: "Blueprint: a written plan for one workflow first.",
+  blueprint: "Blueprint: map one workflow before anything is built.",
   "keep-running": "Keep Running: you have the basics. Add a workflow every 60 days.",
   "not-yet": "Not yet. Try the first move on your own. Come back when it repeats.",
 };
@@ -152,18 +152,18 @@ function labelFor(key: keyof StallAnswers, value: string): string {
 
 /** Finds the first broken move, in method order. */
 export function findStallStep(answers: StallAnswers): StallStep {
-  if (answers.workflow === "broad-ai") return "spot";
-  if (answers.owner !== "clear-owner") return "own";
+  if (answers.workflow === "broad-ai") return "map";
+  if (answers.owner !== "clear-owner") return "cut";
   if (answers.chase === "memory") return "chase";
   return "check";
 }
 
 function firstMoveFor(step: StallStep, noun: string, answers: StallAnswers): string {
   switch (step) {
-    case "spot":
-      return "Pick the one job that repeats most. Write down where it waits this week.";
-    case "own":
-      return `Put one name on the next step of every ${noun}. Today, not next month.`;
+    case "map":
+      return "Pick the job that repeats most. Watch it run once and write down every step.";
+    case "cut":
+      return `Put one name on the next step of every ${noun}. Drop one step nobody needs.`;
     case "chase":
       return `Set a reminder that fires when a ${noun} sits two days. Stop relying on memory.`;
     case "check":
@@ -175,9 +175,9 @@ function firstMoveFor(step: StallStep, noun: string, answers: StallAnswers): str
 
 function headlineFor(step: StallStep, noun: string): string {
   switch (step) {
-    case "spot":
-      return "You haven't picked the stall yet.";
-    case "own":
+    case "map":
+      return "You haven't mapped the stall yet.";
+    case "cut":
       return `Your ${noun}s wait for an owner.`;
     case "chase":
       return `Your ${noun}s wait on someone's memory.`;
@@ -199,7 +199,7 @@ export function runStallCheck(answers: StallAnswers): StallResult {
 
   let rung: StartingRung;
   if (lowStakes) rung = "not-yet";
-  else if (step === "spot") rung = "blueprint";
+  else if (step === "map") rung = "blueprint";
   else if (step === "check" && answers.review === "weekly" && answers.chase === "automatic") rung = "keep-running";
   else rung = "first-workflow";
 

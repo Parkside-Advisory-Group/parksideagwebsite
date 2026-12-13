@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = createRouteMetadata({
   title: "Pricing",
   description:
-    "Stall Check and Security Check are free. Blueprint $750–$1,500. First Workflow $4,000–$8,000 fixed, running in 30 days. Keep Running from $1,000 a month.",
+    "Stall Check and Security Check are free. Blueprint $1,500–$3,000. First Workflow $4,000–$8,000 fixed, running in 30 days. Keep Running from $1,000 a month.",
   path: "/pricing",
 });
 
@@ -33,7 +33,7 @@ const structuredData = createPageStructuredData({
 
 const faqs: Array<[string, string]> = [
   ["Why a range?", "The price depends on the workflow. You get a fixed number in writing before you pay."],
-  ["What if it doesn't work?", "By day 14 you have the stall found, owners named and a plan in writing, or we refund the Blueprint."],
+  ["What if it doesn't work?", "By day 14 you have both maps and a plan you've signed, or we refund the Blueprint."],
   ["Do we need new software?", "Usually not. We build in the tools you already use."],
   ["Can we stop?", "Yes. Each step stands on its own. Keep Running is month to month after three months."],
 ];

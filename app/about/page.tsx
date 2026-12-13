@@ -37,7 +37,7 @@ const structuredData = createPageStructuredData({
 const beliefs = [
   {
     title: "Where we start",
-    body: "A free Stall Check first. Then one workflow, owned and running in 30 days. Spot, Own, Chase, Check. Stop at any step."
+    body: "A free Stall Check first. Then one workflow, owned and running in 30 days. Map, Cut, Chase, Check. Stop at any step."
   },
   {
     title: "Who we work with",
@@ -45,7 +45,7 @@ const beliefs = [
   },
   {
     title: "What we believe",
-    body: "Work goes quiet when nobody owns the next step. We put a name on it. A person still decides."
+    body: "Fix the process first. Then add AI. A person still decides."
   }
 ];
 

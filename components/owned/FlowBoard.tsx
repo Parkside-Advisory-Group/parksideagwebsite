@@ -9,6 +9,8 @@ import {
   STATION_NAMES,
   STATION_ORDER,
   STATION_T,
+  CUT_LIFETIME_S,
+  WEAK_STATIONS,
   countFlow,
   createFlow,
   giveOwner,
@@ -82,6 +84,8 @@ const TALL: Layout = {
 };
 
 const SAMPLES = 400;
+/** On the phone board, at most this many stalled cards stack at one station. */
+const TALL_STACK_MAX = 3;
 const COLORS = {
   paper: "#f3f1ec",
   amber: "#e0a23a",
@@ -160,8 +164,8 @@ interface FlowBoardProps {
 }
 
 /**
- * The Flow Board: a small living firm drawn in code. Jobs move through Spot, Own, Chase and Check.
- * Switch the method off and watch work stall; click a stalled job to give it an owner.
+ * The Flow Board: a small living firm drawn in code. Jobs move through Map, Cut, Chase and Check.
+ * With the method on, wasted steps are cut before AI touches the work. Switch it off and watch work stall.
  */
 export function FlowBoard({ startOn = false, location, compact = false }: FlowBoardProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -247,6 +251,8 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
 
     const resize = () => {
       const width = wrap.clientWidth;
+      // A hidden or collapsed board has nothing to paint yet.
+      if (width <= 0) return;
       const nextLayout = width < 560 ? TALL : width >= 960 ? XL : WIDE;
       if (nextLayout !== layout) {
         layout = nextLayout;
@@ -267,7 +273,7 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
       const flow = flowRef.current;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (backdrop) ctx.drawImage(backdrop, 0, 0);
+      if (backdrop && backdrop.width > 0 && backdrop.height > 0) ctx.drawImage(backdrop, 0, 0);
       ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
 
       // Moving center line
@@ -299,7 +305,7 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
       // Stations
       STATION_ORDER.forEach((id, index) => {
         const p = road.at(STATION_T[id]);
-        const weak = !flow.methodOn && (id === "own" || id === "chase");
+        const weak = !flow.methodOn && WEAK_STATIONS.includes(id);
         const pulse = 0.5 + 0.5 * Math.sin(time * 2 + index);
         const halo = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, 70);
         halo.addColorStop(0, weak ? "rgba(224, 82, 90, 0.28)" : `rgba(224, 162, 58, ${0.22 + pulse * 0.12})`);
@@ -342,6 +348,37 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
       const ordered = flow.jobs.slice().sort((a, b) => (a.state === "stalled" ? -1 : 0) - (b.state === "stalled" ? -1 : 0) || b.t - a.t);
       for (const job of ordered) {
         const p = road.at(job.t);
+        if (layout === TALL && job.state !== "stalled") {
+          // The phone board keeps moving work as lanterns on the road; only stalled jobs get name cards.
+          ctx.globalAlpha = Math.max(0, job.fade);
+          const r = job.state === "quiet" ? 5 : 8;
+          const lantern = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * 3.2);
+          lantern.addColorStop(0, job.state === "quiet" ? "rgba(120, 120, 120, 0.35)" : "rgba(224, 162, 58, 0.45)");
+          lantern.addColorStop(1, "rgba(224, 162, 58, 0)");
+          ctx.fillStyle = lantern;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = job.state === "quiet" ? "rgba(90, 90, 90, 0.8)" : job.checked ? COLORS.amber : job.owner ? COLORS.wine : COLORS.paper;
+          ctx.fill();
+          if (job.owner && job.state !== "quiet") {
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = COLORS.amber;
+            ctx.stroke();
+          }
+          if (job.flash < 0.9 && job.state === "moving" && job.passed >= 0) {
+            const k = job.flash / 0.9;
+            ctx.strokeStyle = "rgba(224, 162, 58, " + (1 - k) + ")";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 10 + k * 30, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          continue;
+        }
         const h = layout.cardH;
         ctx.font = `700 ${layout.font}px ${family}`;
         const labelText = job.state === "stalled" ? `${job.label} !` : job.label;
@@ -349,12 +386,14 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
         const w = Math.max(layout.cardW * 0.8, ctx.measureText(labelText).width + h * 0.9 + (hasBadge ? h - 2 : 0));
         let up = job.id % 2 === 0;
         let lift = 18;
+        let slot = 0;
         if (job.state === "stalled") {
           // Stalled work piles up at the station, one card above the next.
-          const slot = queue.get(job.passed) ?? 0;
+          slot = queue.get(job.passed) ?? 0;
           queue.set(job.passed, slot + 1);
           up = true;
           lift = 30 + slot * (h + 8);
+          if (layout === TALL && slot >= TALL_STACK_MAX) continue;
         } else {
           // Keep cards from sitting on top of each other: try the other side, then lift.
           const clash = (u: boolean, l: number) => {
@@ -377,7 +416,11 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
           // On the tall board, stalls pile up toward the middle so names stay readable.
           x = p.x < layout.width / 2 ? p.x + 30 : p.x - w - 30;
         }
-        const y = up ? p.y - h - lift : p.y + lift;
+        let y = up ? p.y - h - lift : p.y + lift;
+        if (layout === TALL && job.state === "stalled") {
+          // A short column beside the station, centered on it, so stalls never climb into the stage above.
+          y = p.y - h / 2 + (slot - 1) * (h + 8);
+        }
         placed.push({ x, y });
         const alpha = job.fade;
         ctx.globalAlpha = Math.max(0, alpha);
@@ -451,10 +494,69 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
       }
       hitsRef.current = hits;
 
+      // On the phone board, say how many more are stuck instead of stacking them.
+      if (layout === TALL) {
+        queue.forEach((count, passed) => {
+          if (count <= TALL_STACK_MAX) return;
+          const p = road.at(STATION_T[STATION_ORDER[passed]]);
+          ctx.font = "700 " + (layout.font - 2) + "px " + family;
+          ctx.fillStyle = COLORS.crimson;
+          ctx.textAlign = p.x < layout.width / 2 ? "left" : "right";
+          ctx.textBaseline = "middle";
+          const lx = p.x < layout.width / 2 ? p.x + 34 : p.x - 34;
+          ctx.fillText("+" + (count - TALL_STACK_MAX) + " more stuck", lx, p.y + 2 * (layout.cardH + 8) + 4);
+        });
+      }
+
+      // Cut steps: wasted work peels off the road, struck through, and fades.
+      for (const cut of flow.cuts) {
+        const k = cut.age / CUT_LIFETIME_S;
+        const p = road.at(cut.t);
+        const size = layout.font - 2;
+        ctx.font = "600 " + size + "px " + family;
+        const tw = ctx.measureText(cut.text).width;
+        const cw = tw + 20;
+        const ch = size + 12;
+        let cx = p.x + cut.side * (36 + k * 46) - cw / 2;
+        let cy = p.y - ch / 2 - 18 - k * 30 + (cut.side < 0 ? 26 : 0);
+        if (layout === TALL) {
+          // On the phone board the station name sits to one side; cut steps peel off the other way.
+          const labelFont = "700 " + (layout.font + 5) + "px " + family;
+          const prevFont = ctx.font;
+          ctx.font = labelFont;
+          const nameW = ctx.measureText(STATION_NAMES.cut).width;
+          ctx.font = prevFont;
+          const nameOnLeft =
+            p.x < layout.width / 2 ? p.x - 46 - nameW - 12 >= 4 : p.x + 46 + nameW + 12 > layout.width - 4;
+          const away = nameOnLeft ? 1 : -1;
+          cx = p.x + away * (44 + k * 40) - (away > 0 ? 0 : cw);
+          cy = p.y - ch / 2 - 34 - k * 26 + (cut.side < 0 ? ch + 6 : 0);
+        }
+        ctx.globalAlpha = Math.max(0, 1 - k * k);
+        roundRect(ctx, cx, cy, cw, ch, ch / 2);
+        ctx.fillStyle = "#2b1215";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(224, 82, 90, 0.85)";
+        ctx.stroke();
+        ctx.fillStyle = "rgba(243, 241, 236, 0.92)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(cut.text, cx + cw / 2, cy + ch / 2 + 1);
+        const strike = Math.min(1, k * 3);
+        ctx.strokeStyle = COLORS.crimson;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx + 8, cy + ch / 2);
+        ctx.lineTo(cx + 8 + (cw - 16) * strike, cy + ch / 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
       // Station names sit on top so moving cards never hide them.
       STATION_ORDER.forEach((id, index) => {
         const p = road.at(STATION_T[id]);
-        const weak = !flow.methodOn && (id === "own" || id === "chase");
+        const weak = !flow.methodOn && WEAK_STATIONS.includes(id);
         const size = layout.font + 5;
         ctx.font = `700 ${size}px ${family}`;
         const text = STATION_NAMES[id];
@@ -574,9 +676,9 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
           <i aria-hidden="true" /> Sample board · {clock}
         </span>
         <dl className="px-flow-counts">
-          <div>
-            <dt>Moving</dt>
-            <dd>{counts.moving}</dd>
+          <div data-tone="good">
+            <dt>Steps cut</dt>
+            <dd>{counts.stepsCut}</dd>
           </div>
           <div data-tone="warn">
             <dt>Stalled</dt>
@@ -598,7 +700,7 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
           className="px-flow-canvas"
           onClick={onCanvasClick}
           role="img"
-          aria-label={`Illustrative board of a firm's open work moving through Spot, Own, Chase and Check. The method is ${methodOn ? "on" : "off"}. ${counts.moving} jobs moving, ${counts.stalled} stalled, ${counts.closed} closed, ${counts.quiet} went quiet.`}
+          aria-label={`Illustrative board of a firm's open work moving through Map, Cut, Chase and Check. The method is ${methodOn ? "on" : "off"}. ${counts.stepsCut} wasted steps cut, ${counts.moving} jobs moving, ${counts.stalled} stalled, ${counts.closed} closed, ${counts.quiet} went quiet.`}
         />
       </div>
       <div className="px-flow-foot">
@@ -607,7 +709,7 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
             No method
           </button>
           <button type="button" aria-pressed={methodOn} onClick={() => toggle(true)}>
-            Spot, Own, Chase, Check
+            Map, Cut, Chase, Check
           </button>
         </div>
         <button
@@ -616,7 +718,7 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
           onClick={() => rescue()}
           disabled={counts.stalled === 0}
         >
-          {counts.stalled ? "Give a stalled job an owner" : "Nothing stalled"}
+          {counts.stalled ? "Fix a stalled job" : "Nothing stalled"}
         </button>
       </div>
       <ol className="px-flow-log" aria-label="What just happened">
@@ -627,7 +729,7 @@ export function FlowBoard({ startOn = false, location, compact = false }: FlowBo
           </li>
         ))}
       </ol>
-      <p className="px-flow-note">Illustrative. Not client data. Tap a red job to give it an owner.</p>
+      <p className="px-flow-note">Illustrative. Not client data. Tap a red job to fix it.</p>
     </div>
   );
 }
