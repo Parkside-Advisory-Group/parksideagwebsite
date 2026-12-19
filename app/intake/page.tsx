@@ -55,7 +55,7 @@ const introductions = {
   blueprint: {
     eyebrow: "Blueprint",
     title: "Request the Blueprint.",
-    lede: "Blueprint $750–$1,500. Credited toward First Workflow.",
+    lede: "Blueprint $1,500–$3,000. Credited toward First Workflow.",
     next: ["About two weeks.", "You get a written plan for one workflow.", "You keep the plan, whether we build it or not."]
   }
 } as const;

@@ -39,9 +39,9 @@ export const contactEmail = "info@parksideag.com";
 export const heroHeadline = "Most work isn't lost. It stalls.";
 export const heroSubhead = "Find where yours does. Free, in two minutes.";
 
-/** Approved offer ladder, Dec 9, 2026. Ranges are published; scope is fixed in writing before you pay. */
+/** Offer ladder (Dec 9, 2026; Blueprint re-priced as the mapping engagement, Dec 12, 2026). Ranges are published; scope is fixed in writing before you pay. */
 export const SECURITY_CHECK_FEE_USD = 0;
-export const BLUEPRINT_FEE_RANGE_USD = [750, 1500] as const;
+export const BLUEPRINT_FEE_RANGE_USD = [1500, 3000] as const;
 export const FIRST_WORKFLOW_FEE_RANGE_USD = [4000, 8000] as const;
 export const KEEP_RUNNING_MONTHLY_RANGE_USD = [1000, 2500] as const;
 export const DONE_FOR_YOU_RANGE_USD = [15000, 40000] as const;
@@ -49,7 +49,7 @@ export const FIRST_WORKFLOW_DAYS = 30;
 export const NEW_WORKFLOW_EVERY_DAYS = 60;
 export const DONE_FOR_YOU_TERM_DAYS = 90;
 
-/** Formats a whole-dollar range, e.g. "$750–$1,500". */
+/** Formats a whole-dollar range, e.g. "$1,500–$3,000". */
 export function formatUsdRange([low, high]: readonly [number, number]): string {
   const usd = (value: number) =>
     value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -76,22 +76,22 @@ export const securityCheckDeliverables = [
 
 export const securityCheckTerms = "Free. About two weeks. Three short sessions.";
 
-export const blueprintTerms = "About two weeks. Credited in full toward First Workflow.";
+export const blueprintTerms = "About two weeks. You sign off before anything is built. Credited in full toward First Workflow.";
 
 export interface MethodMove {
-  id: "spot" | "own" | "chase" | "check";
+  id: "map" | "cut" | "chase" | "check";
   name: string;
   line: string;
   detail: string;
 }
 
-/** The Owned Workflow. Four moves, in order. */
+/** The Owned Workflow. Four moves, in order: fix the process, then add AI. */
 export const methodName = "The Owned Workflow";
 export const methodMoves: MethodMove[] = [
-  { id: "spot", name: "Spot", line: "Find where the work stalls.", detail: "One workflow. The exact step where it waits." },
-  { id: "own", name: "Own", line: "Put a name on every next step.", detail: "Every step has a person. The plan is in writing." },
-  { id: "chase", name: "Chase", line: "Let simple AI do the follow-up.", detail: "Reminders, nudges and handoffs, sent on time." },
-  { id: "check", name: "Check", line: "A person decides. We review what ran.", detail: "You approve what matters. We check the results." },
+  { id: "map", name: "Map", line: "See the work as it runs today.", detail: "Every step. Where it waits." },
+  { id: "cut", name: "Cut", line: "Cut the waste. Name an owner.", detail: "You sign off before we build." },
+  { id: "chase", name: "Chase", line: "Then AI does the busywork.", detail: "It gathers, drafts and reminds." },
+  { id: "check", name: "Check", line: "A person approves what goes out.", detail: "Tested on your past jobs first." },
 ];
 
 export interface Milestone {
@@ -102,14 +102,14 @@ export interface Milestone {
 
 /** First Workflow timeline. */
 export const firstWorkflowMilestones: Milestone[] = [
-  { day: "Day 0–7", title: "Find the stall", line: "One workflow picked and scored." },
-  { day: "Day 14", title: "Name the owners", line: "Every step has a person. The plan is in writing." },
-  { day: "Day 30", title: "Running", line: "AI chases. A person decides. First results shown." },
+  { day: "Day 0–7", title: "Map it", line: "One workflow, as it runs today." },
+  { day: "Day 14", title: "Cut and sign off", line: "Waste out. You approve the new map." },
+  { day: "Day 30", title: "Running", line: "AI does the busywork. A person approves." },
   { day: "Day 31", title: "The next one", line: "Workflow two can start." },
 ];
 
 export const guarantee =
-  "By day 14 you have the stall found, an owner on every step and a written plan. If not, we refund the Blueprint. You show up to the sessions; we do the rest.";
+  "By day 14 you have both maps and a plan you've signed. If not, we refund the Blueprint.";
 
 export const notForYou = [
   "You want a tool demo, not a fix.",
@@ -141,9 +141,9 @@ export const offers: Offer[] = [
     name: "Blueprint",
     feeLabel: formatUsdRange(BLUEPRINT_FEE_RANGE_USD),
     href: "/blueprint",
-    summary: "A written plan for one workflow. Credited toward First Workflow.",
-    bestFor: "When you're ready to pick what to build.",
-    outcomes: ["Owners and next steps", "What to build first", "Where a person decides"]
+    summary: "One workflow, mapped. Today's version and the fixed one.",
+    bestFor: "Before anything gets built.",
+    outcomes: ["Today's map", "The fixed map", "Your sign-off"]
   },
   {
     id: "first-workflow",

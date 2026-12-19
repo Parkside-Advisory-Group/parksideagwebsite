@@ -2452,3 +2452,23 @@ main:is(.px-home, .px-page) .px-terms { grid-template-columns: 1fr; }
   main:is(.px-home, .px-page) .px-scan::before { display: none; }
   main:is(.px-home, .px-page) .px-scan li::after { animation: none !important; }
 }
+
+/* Process foundation pass (Dec 12, 2026) */
+main:is(.px-home, .px-page) .px-intake-zone .intake-form .notice { padding: 16px 20px; }
+@media (max-width: 430px) {
+  footer .atelier-footer-top a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 760px) {
+  main:is(.px-home, .px-page) .px-compare-row > span { padding: 16px 10px; }
+  main:is(.px-home, .px-page) .px-compare-row > span:first-child { padding-left: 20px; }
+  main:is(.px-home, .px-page) .px-compare-row > span:last-child { padding-right: 20px; }
+  main:is(.px-home, .px-page) .px-stats div { padding: 26px 24px; }
+}
+main:is(.px-home, .px-page) .px-intake-zone .intake-form .notice { padding: 20px 22px; }
+header .atelier-desktop-nav a { min-width: 44px; justify-content: center; }
+main:is(.px-home, .px-page) .px-compare-row > span.is-after { padding-left: 16px; padding-right: 20px; }
+main:is(.px-home, .px-page) .px-stats div { padding: 34px; }
+@media (max-width: 760px) { main:is(.px-home, .px-page) .px-stats div { padding: 26px 24px; } }
+header .atelier-desktop-nav a { display: inline-flex; align-items: center; }
+main.px-page h2 > a[href^="/field-notes/"] { display: inline-block; min-height: 44px; padding: 8px 0; }
+footer .atelier-footer-top a { min-width: 44px; }

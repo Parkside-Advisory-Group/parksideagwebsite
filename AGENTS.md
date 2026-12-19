@@ -15,8 +15,8 @@ These instructions apply to all code generation, refactoring, and review work in
 - `current-site/` was intentionally removed after the Snapshot-funnel clean sweep; use `source-docs/` and current app code as references.
 - Treat `source-docs/` as the brand source of truth. The actual folder is `source-docs/guidelines/`.
 - Do not publicly describe Parkside as small, solo, boutique, freelancer, side project, beta, experimental, or new.
-- Publish the approved offer ladder (Dec 9, 2026) as ranges from `lib/content.ts`: Stall Check and Security Check free, Blueprint $750–$1,500 (credited), First Workflow $4,000–$8,000 fixed, Keep Running $1,000–$2,500/month, Done-for-you Build $15,000–$40,000 per 90 days. Do not invent other prices.
-- The method is "Spot, Own, Chase, Check" (the Owned Workflow). No borrowed jargon, scale claims, fake scarcity, invented stats, or testimonials; examples stay labeled illustrative.
+- Publish the approved offer ladder (Dec 9, 2026) as ranges from `lib/content.ts`: Stall Check and Security Check free, Blueprint $1,500–$3,000 (the two-map mapping engagement, credited; re-priced Dec 12, 2026, pending owner OK), First Workflow $4,000–$8,000 fixed, Keep Running $1,000–$2,500/month, Done-for-you Build $15,000–$40,000 per 90 days. Do not invent other prices.
+- The method is "Map, Cut, Chase, Check" (the Owned Workflow): fix the process before adding AI. Keep site copy short; mapping depth lives in sales and delivery materials. No borrowed jargon, scale claims, fake scarcity, invented stats, or testimonials; examples stay labeled illustrative.
 - The free Stall Check (`lib/stall-check/engine.ts`) is rules-based. It must work with no model or API key and must not send answers anywhere until the visitor books.
 - Do not promise exact savings or guaranteed technical feasibility.
 - Keep implementation practical and launchable; avoid admin portals, dashboards, auth, payments, or CRM complexity until requested.

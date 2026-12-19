@@ -6,7 +6,7 @@ import { FlowBoard } from "../components/owned/FlowBoard";
 import { Lanterns } from "../components/owned/Lanterns";
 import { Reveal } from "../components/owned/Reveal";
 import { StallCheck } from "../components/owned/StallCheck";
-import { CheckBand, Ladder, MethodGrid, NotForYou, ProofBlock, Timeline, TrustRow } from "../components/owned/Sections";
+import { CheckBand, Ladder, MethodGrid, ProofBlock, Timeline, TrustRow } from "../components/owned/Sections";
 import { heroCta, heroHeadline, heroSubhead } from "../lib/content";
 import { createRouteMetadata } from "../lib/metadata";
 import {
@@ -19,7 +19,7 @@ import {
 } from "../lib/structured-data";
 
 const description =
-  "Most work isn't lost. It stalls. Take the free Stall Check, then get one workflow owned and running in 30 days. For firms in Northwest Indiana and Chicagoland.";
+  "Most work isn't lost. It stalls. We map the work, cut the waste, then add AI. Free Stall Check to start. For firms in Northwest Indiana and Chicagoland.";
 
 export const metadata: Metadata = createRouteMetadata({
   title: "AI & Workflow Help for NWI & Chicagoland Firms | Parkside",
@@ -32,7 +32,7 @@ const structuredData = createPageStructuredData({
   path: "/",
   name: "Parkside Advisory Group",
   description:
-    "Parkside finds where work stalls, puts a name on every next step, and uses simple AI to do the chasing. One workflow, running in 30 days.",
+    "Parkside maps where work stalls, cuts the waste, then uses simple AI for the busywork while a person approves. One workflow, running in 30 days.",
   breadcrumbItems: createHomeBreadcrumbItems(),
   mainEntity: [referenceNode(professionalServiceId), referenceNode(offerCatalogId)],
 });
@@ -100,7 +100,6 @@ export default function HomePage() {
       <Timeline />
       <ProofBlock />
       <Ladder />
-      <NotForYou />
       <CheckBand location="home_footer" />
     </main>
   );

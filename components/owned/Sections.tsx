@@ -11,7 +11,7 @@ import {
 import { LineArrow } from "../LineArrow";
 import { TrackedLink } from "../TrackedLink";
 
-/** Spot. Own. Chase. Check. Four cards, numbered. */
+/** Map. Cut. Chase. Check. Four cards, numbered. */
 export function MethodGrid({
   titleId = "method-title",
   level = "h2",
@@ -29,9 +29,9 @@ export function MethodGrid({
         <header className="px-head px-reveal">
           <p className="px-eyebrow">The Owned Workflow</p>
           <Heading id={titleId} className="px-title">
-            Spot. Own. <em>Chase. Check.</em>
+            Map. Cut. <em>Chase. Check.</em>
           </Heading>
-          <p className="px-sub">Four moves. Every workflow we fix runs on them.</p>
+          <p className="px-sub">Fix the process. Then add AI.</p>
         </header>
         )}
         <ol className="px-moves">
@@ -190,10 +190,10 @@ export function CheckBand({ location }: { location: string }) {
 /** One honest proof block. Illustrative until a client says otherwise. */
 export function ProofBlock() {
   const rows: Array<[string, string, string]> = [
-    ["Estimate", "No date", "On the board"],
+    ["Re-type the lead", "By hand", "Cut"],
+    ["Look up the price again", "Every time", "Cut"],
     ["Owner", "Nobody", "Office lead"],
-    ["Next step", "None", "Call today"],
-    ["Follow-up", "If someone remembers", "Reminder at 48 hours"],
+    ["Follow-up", "If someone remembers", "AI drafts. A person sends."],
   ];
   return (
     <section className="px-section px-proof" aria-labelledby="proof-title">
@@ -201,9 +201,9 @@ export function ProofBlock() {
         <header className="px-head px-reveal">
           <p className="px-eyebrow">Illustrative example · Not a client result</p>
           <h2 id="proof-title" className="px-title">
-            Same job. <em>New owner.</em>
+            Cut first. <em>Then AI.</em>
           </h2>
-          <p className="px-sub">The fix is a name on the next step, and a nudge that never forgets.</p>
+          <p className="px-sub">Same job. Fewer steps. A person still signs off.</p>
         </header>
         <div className="px-compare px-reveal" role="table" aria-label="One estimate, before and after">
           <div className="px-compare-row is-head" role="row">

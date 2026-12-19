@@ -19,9 +19,9 @@ test("the Stall Check needs every answer and uses no network or model", () => {
 });
 
 test("the stall lands on the first broken move, in method order", () => {
-  assert.equal(runStallCheck({ ...base, workflow: "broad-ai" }).step, "spot");
-  assert.equal(runStallCheck({ ...base, owner: "no-owner" }).step, "own");
-  assert.equal(runStallCheck({ ...base, owner: "shared-owner", chase: "memory" }).step, "own");
+  assert.equal(runStallCheck({ ...base, workflow: "broad-ai" }).step, "map");
+  assert.equal(runStallCheck({ ...base, owner: "no-owner" }).step, "cut");
+  assert.equal(runStallCheck({ ...base, owner: "shared-owner", chase: "memory" }).step, "cut");
   assert.equal(runStallCheck({ ...base, chase: "memory" }).step, "chase");
   assert.equal(runStallCheck(base).step, "check");
 });
@@ -41,7 +41,7 @@ test("the result carries one first move and an intake link built from answers, n
   assert.equal(/score=|readiness=/.test(result.intakeHref), false);
   const params = new URL(result.intakeHref, "https://example.com").searchParams;
   const context = readStallContext(params);
-  assert.equal(context?.result.step, "own");
+  assert.equal(context?.result.step, "cut");
   params.set("owner", "<script>");
   assert.equal(readStallContext(params), null);
 });
